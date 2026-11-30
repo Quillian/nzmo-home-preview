@@ -164,7 +164,7 @@ test('MAF gallery submits the selected project and shares the product layout',as
   await expect(page).toHaveURL(/\/maf\/skulptury\/$/);
   await expect(page.locator('.cover.cover--page h1')).toBeVisible();
   await expect(page.locator('#izdeliya .k3__card')).toHaveCount(4);
-  await expect(page.locator('#raboty [data-stage-thumb]')).toHaveCount(10);
+  await expect(page.locator('#raboty [data-stage-thumb]')).toHaveCount(8);
   await expect(page.locator('#raboty + #dostavka .maf-delivery__offer')).toBeVisible();
   await expect(page.locator('a[href="/maf/gorodskaya-mebel/"]')).toHaveCount(0);
   await expect(page.locator('#dostavka')).toContainText('0 ₽');
@@ -233,8 +233,8 @@ test('cleanroom doors expose variants, project photos and one configured enquiry
   await expect(page.locator('[data-kd="kd-dver-odna"] img')).toHaveAttribute('src', '/img/ngu-cleanroom-dver-s-oknom-800.webp');
   await expect(page.locator('#proekty + #dostavka')).toBeAttached();
   await page.locator('[data-stage-next]').click();
-  await expect(page.locator('[data-stage-count]')).toHaveText('2 / 3');
-  await expect(page.locator('[data-stage-spec]')).toHaveText('Распашная дверь с прямоугольным окном');
+  await expect(page.locator('[data-stage-count]')).toHaveText('2 / 4');
+  await expect(page.locator('[data-stage-spec]')).toHaveText('Одностворчатая дверь с прямоугольным смотровым окном');
   await page.locator('[data-kd="kd-dver-otkat"]').click();
   const detail=page.locator('dialog[open]');
   await expect(detail.getByRole('heading')).toHaveText('Раздвижная');
