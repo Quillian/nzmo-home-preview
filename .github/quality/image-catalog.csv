@@ -33,44 +33,44 @@ img/asm-clipin_sb_a-1000.png,3a7a5fd1b9cf45cd4f206baa99a23eae2b18e5406380ebd7454
 img/asm-clipin_sb_a-500.png,ccb87d4808f849829224b3615340d5c062f8b20e11eeb65c2b8f74ece9066a71,142969,1,potolki/kassetnye/clip-in/index.html,"Узел A: двухуровневый соединитель, стрингер типа т и кассета",0,0
 img/asm-clipin_sb_b-1000.png,ee0964fc1c9d090f1153cf2ddb7d4c85439862e077f4ef72a5fc3c0da3f01e45,348117,1,potolki/kassetnye/clip-in/index.html,"Узел B: анкерный подвес на профиле 60×27, стрингер и кассета",0,0
 img/asm-clipin_sb_b-500.png,5d736be394282f4c192ebcac6a6c91b2886439b62990d56bc23a3208245da054,112724,1,potolki/kassetnye/clip-in/index.html,"Узел B: анкерный подвес на профиле 60×27, стрингер и кассета",0,0
-img/asm-colr_sb-1400.png,319f91dbbef6280c141b16ee7adcdfde682cdf3a134c5a201414d6be350e6b0e,1443458,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — сборочный чертёж, узлы A, B, C, D",0,0
+img/asm-colr_sb-1400.png,319f91dbbef6280c141b16ee7adcdfde682cdf3a134c5a201414d6be350e6b0e,1443458,0,,,0,0
 img/asm-colr_sb-2600.png,e69389a71ebf65083a41d284a4d4aaac46d645884833399abbfc016dcb898522,1568023,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — сборочный чертёж, узлы A, B, C, D",0,0
 img/asm-colr_sb_a-1000.png,6921a06b788c3d64b197a87f0cf626da9c2c946903eb0f1813b6866fe4baebe6,396872,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Узел A: подвес, профиль 60×27 и пояс",0,0
-img/asm-colr_sb_a-500.png,e77a4aaaee4b0125ef3f9df8f8551a0892e1000314e86a094a36ef2ef9fabc9e,119823,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Узел A: подвес, профиль 60×27 и пояс",0,0
+img/asm-colr_sb_a-500.png,e77a4aaaee4b0125ef3f9df8f8551a0892e1000314e86a094a36ef2ef9fabc9e,119823,0,,,0,0
 img/asm-colr_sb_b-1000.png,1e452c6cfa27d5457abd054179adac3ff311c4a243d9646347e97178b21c04a1,184461,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел B: кассеты и горизонтальная заглушка,0,0
-img/asm-colr_sb_b-500.png,913d1020202369925a10846e6dc2ff14f639847fd45e89b5c5b0b8bd88647190,65457,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел B: кассеты и горизонтальная заглушка,0,0
+img/asm-colr_sb_b-500.png,913d1020202369925a10846e6dc2ff14f639847fd45e89b5c5b0b8bd88647190,65457,0,,,0,0
 img/asm-colr_sb_c-1000.png,c805b9b2ca1aae02adc59eb35327719efb198a41c85d7972bbee5aec83f08a70,92361,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел C: вертикальная и квадратная заглушки в русте,0,0
-img/asm-colr_sb_c-500.png,07e8e57ee39e9fd68c1d72c0cb6c46be0979ef52312a2e24c8041ad6af25b4aa,39855,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел C: вертикальная и квадратная заглушки в русте,0,0
+img/asm-colr_sb_c-500.png,07e8e57ee39e9fd68c1d72c0cb6c46be0979ef52312a2e24c8041ad6af25b4aa,39855,0,,,0,0
 img/asm-colr_sb_d-1000.png,0a75c9403c092110f550a74086b973c467ba39f54c9d4d46a5fbe5d986cc62e0,322387,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел D: разрез по стыку кассет,0,0
-img/asm-colr_sb_d-500.png,12e1d797b2b90bbbba980c727f5996802b08824e83c168e59b3949142a611d9f,101180,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел D: разрез по стыку кассет,0,0
-img/asm-colsq_sb-1400.png,d8fe27b409f7b9cd449c9b22ca84f7196713187c9cd941767334b13f902067eb,367511,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — сборочный чертёж, узлы A, B, G, K",0,0
+img/asm-colr_sb_d-500.png,12e1d797b2b90bbbba980c727f5996802b08824e83c168e59b3949142a611d9f,101180,0,,,0,0
+img/asm-colsq_sb-1400.png,d8fe27b409f7b9cd449c9b22ca84f7196713187c9cd941767334b13f902067eb,367511,0,,,0,0
 img/asm-colsq_sb-2600.png,e77a7e1682ab790dcbba98f6cf6592884a13742aa558968cd58c9af294548cf3,544077,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — сборочный чертёж, узлы A, B, G, K",0,0
 img/asm-colsq_sb_a-1000.png,d1576dafb5189d108e8e7c2124b49cee0831ef97e213cc6152ad911f83a4a208,172483,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел A: подвес на колонне,0,0
-img/asm-colsq_sb_a-500.png,100108fcd0236f207378134403ed3a8dcc4a22a9fed61ef2a1c87997a2016a45,63597,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел A: подвес на колонне,0,0
+img/asm-colsq_sb_a-500.png,100108fcd0236f207378134403ed3a8dcc4a22a9fed61ef2a1c87997a2016a45,63597,0,,,0,0
 img/asm-colsq_sb_b-1000.png,6af2e2bf95d66ed3155357bc4af2375abf065bf5b9e0f128bd5bfa76b330d19c,381331,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел B: профиль knauf на подвесе,0,0
-img/asm-colsq_sb_b-500.png,28590bdf91d5678b94c72720690281644329766e901d47e434b09fba0c5ebb0e,118510,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел B: профиль knauf на подвесе,0,0
+img/asm-colsq_sb_b-500.png,28590bdf91d5678b94c72720690281644329766e901d47e434b09fba0c5ebb0e,118510,0,,,0,0
 img/asm-colsq_sb_g-1000.png,6a3e1fd36cc76da171568d91e409a25462db96f41c217c43d41ef90ff2449cca,249022,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел G: горизонтальная заглушка упирается в плинтус,0,0
-img/asm-colsq_sb_g-500.png,8f93391ad80357ec3c437a618603f51696af0e3ee4cde8f59ae6632667f5e43b,85802,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел G: горизонтальная заглушка упирается в плинтус,0,0
+img/asm-colsq_sb_g-500.png,8f93391ad80357ec3c437a618603f51696af0e3ee4cde8f59ae6632667f5e43b,85802,0,,,0,0
 img/asm-colsq_sb_k-1000.png,c1041660013434fe7e4d8b4768e7e81657d134603238b0fccfb421f196f5d5ff,147250,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел K: кассета надета на заглушку,0,0
-img/asm-colsq_sb_k-500.png,2b1fca6f04799ebfded5269c6df8dc60c6138cfd1815545a4a78560bc917ccec,59276,1,steny-i-kolonny/oblicovka-kolonn/index.html,Узел K: кассета надета на заглушку,0,0
-img/asm-gml_dep_sb-1400.png,d70d633b4941014873de005f75f2efc353feef84695191c18267ea9a1e748eed,265136,1,chistye-pomeshcheniya/gml-paneli/index.html,"ГМЛ-панели — сборочный чертёж, узлы A, B, B, B, B, B, B, C",0,0
-img/asm-gml_dep_sb-2600.png,0a22eff9e2135f26573adfc5f658f63f6680fdb719431238cd21e7b5c121420c,389408,1,chistye-pomeshcheniya/gml-paneli/index.html,"ГМЛ-панели — сборочный чертёж, узлы A, B, B, B, B, B, B, C",0,0
+img/asm-colsq_sb_k-500.png,2b1fca6f04799ebfded5269c6df8dc60c6138cfd1815545a4a78560bc917ccec,59276,0,,,0,0
+img/asm-gml_dep_sb-1400.png,d70d633b4941014873de005f75f2efc353feef84695191c18267ea9a1e748eed,265136,0,,,0,0
+img/asm-gml_dep_sb-2600.png,0a22eff9e2135f26573adfc5f658f63f6680fdb719431238cd21e7b5c121420c,389408,1,chistye-pomeshcheniya/gml-paneli/index.html,"ГМЛ-панели — сборочный чертёж, узлы A, B и C",0,0
 img/asm-gml_dep_sb_a-1000.png,841e04f15ae51d3e903e2935f21a3a12ec72a566c2e348d4636b0142896a9243,374206,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел A: подвес и профиль 60×27,0,0
-img/asm-gml_dep_sb_a-500.png,01f82cfa36931b5f81d7b09087f03c1a6079b6d3fc8f1b2a6f72cdf1e23e4a2e,108612,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел A: подвес и профиль 60×27,0,0
+img/asm-gml_dep_sb_a-500.png,01f82cfa36931b5f81d7b09087f03c1a6079b6d3fc8f1b2a6f72cdf1e23e4a2e,108612,0,,,0,0
 img/asm-gml_dep_sb_b-1000.png,617ca5dafcb49ecff9777ff63ecb47b13882e2324d5643487d55aca4289dc035,242835,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: зависимая: скоба на профиле, соседняя панель задвигается в неё",0,0
-img/asm-gml_dep_sb_b-500.png,143cc4be59750436dbb0c1ba76667ca0af4175c73392c2d7616183977da52286,74033,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: зависимая: скоба на профиле, соседняя панель задвигается в неё",0,0
+img/asm-gml_dep_sb_b-500.png,143cc4be59750436dbb0c1ba76667ca0af4175c73392c2d7616183977da52286,74033,0,,,0,0
 img/asm-gml_dep_sb_top-1000.png,c0d3ee3a253479f8032a3b65f034bb7f09c9067e7326519386d96c14b29b5bae,42458,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: зависимая, вид сверху: стык на скобе",0,0
-img/asm-gml_dep_sb_top-500.png,55461f5592b05a902e87f6d038ca35b8498fd8d00ffab676f652f2325ea0de1f,16188,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: зависимая, вид сверху: стык на скобе",0,0
+img/asm-gml_dep_sb_top-500.png,55461f5592b05a902e87f6d038ca35b8498fd8d00ffab676f652f2325ea0de1f,16188,0,,,0,0
 img/asm-gml_ind_sb_b-1000.png,cea73d75cbb911782661c2aac31f81ba399bdef1a317ccaab91f5872aebf0aa7,177953,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: независимая: кромки на саморезах, стык закрывает вставка",0,0
-img/asm-gml_ind_sb_b-500.png,2cc58ce2e0dd68fcb279b67ff68699e3f1ad1d5cc50616d67de29cb667982829,63067,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: независимая: кромки на саморезах, стык закрывает вставка",0,0
+img/asm-gml_ind_sb_b-500.png,2cc58ce2e0dd68fcb279b67ff68699e3f1ad1d5cc50616d67de29cb667982829,63067,0,,,0,0
 img/asm-gml_ind_sb_c-1000.png,07a5526b8ceaf633de95eb5e641aae9f149bb527469ae0466df74a37df20a886,258411,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел C: стартовый профиль шр28,0,0
-img/asm-gml_ind_sb_c-500.png,5b145fbd359f71ac720911e7d1626abe8972e96ec3190f5be45412e31b656ded,86213,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел C: стартовый профиль шр28,0,0
+img/asm-gml_ind_sb_c-500.png,5b145fbd359f71ac720911e7d1626abe8972e96ec3190f5be45412e31b656ded,86213,0,,,0,0
 img/asm-gml_ind_sb_top-1000.png,7d7a6fd35113e8b4b77478cc3b69c2c2476ad08ba1b4d21150cccfd28a0ae4fa,50729,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: независимая, вид сверху: стык со вставкой",0,0
-img/asm-gml_ind_sb_top-500.png,bb742a8898e8ad1b6ef349dabd42fe0050d40b7c81053adea78959ef19840822,19699,1,chistye-pomeshcheniya/gml-paneli/index.html,"Узел B: независимая, вид сверху: стык со вставкой",0,0
+img/asm-gml_ind_sb_top-500.png,bb742a8898e8ad1b6ef349dabd42fe0050d40b7c81053adea78959ef19840822,19699,0,,,0,0
 img/asm-gml_kl_sb_b-1000.png,da4d45e43177373bcbbcf72e7d351c96ee157f856cafb3a2013eb8e0a7564c62,445128,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел B: кляймерная: кляймер на профиле,0,0
-img/asm-gml_kl_sb_b-500.png,ddeaa468d92d293db2fa5c4e9eab5736443d0ccec6f678fee642d71dbe37e8c8,137048,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел B: кляймерная: кляймер на профиле,0,0
+img/asm-gml_kl_sb_b-500.png,ddeaa468d92d293db2fa5c4e9eab5736443d0ccec6f678fee642d71dbe37e8c8,137048,0,,,0,0
 img/asm-gml_kl_sb_kl-1000.png,b2e486dfe700c152ae472a7da66c5451a5c1b8eecc6f2f733599a49a306abc79,327537,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел B: кляймерная: панели надеты на кляймер,0,0
-img/asm-gml_kl_sb_kl-500.png,928f886c59cfea0fbbe223cd39e9a86f80a97fb0ec137265c586c870ef0aa964,89352,1,chistye-pomeshcheniya/gml-paneli/index.html,Узел B: кляймерная: панели надеты на кляймер,0,0
+img/asm-gml_kl_sb_kl-500.png,928f886c59cfea0fbbe223cd39e9a86f80a97fb0ec137265c586c870ef0aa964,89352,0,,,0,0
 img/asm-grilyato_sb-1400.png,ecf11f993439f0e56b8b99eeba19711e7726c5512ef38dfe9115ba0f242615a0,289163,1,potolki/grilyato/index.html,"Потолок Грильято — сборочный чертёж, узлы A, B, C, D, E",0,0
 img/asm-grilyato_sb-2600.png,58a0a38af9b69d5612cf546c26f31d60b0adb35a7bdf625c79d3b090a3187433,640899,1,potolki/grilyato/index.html,"Потолок Грильято — сборочный чертёж, узлы A, B, C, D, E",0,0
 img/asm-grilyato_sb_a-1000.png,df24449a9ea6f9f711ab0471d83a4350b2fa4e56b8a3dbc1983b00a2cfb47469,113370,1,potolki/grilyato/index.html,Узел A: соединение несущих профилей,0,0

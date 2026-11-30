@@ -1072,3 +1072,17 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 @media (max-width:480px) {
   .cover--readable .t-display {font-size:clamp(26px,7.3vw,35px);overflow-wrap:normal;hyphens:manual}
 }
+
+/* Keep kit drawings and their captions together in the scrolling product card. */
+.kd__info:has(.kd__kit:not([hidden])) .kd__more{display:none}
+.kd__info:has(.kd__kit:not([hidden])) .kd__panes{flex:none}
+.kd__kit:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:18px 20px;align-items:start}
+.kd__kit>:not(figure),.kd__kit .kd__diagram--assembly{grid-column:1/-1}
+.kd__kit>p,.kd__kit>ol,.kd__kit>ul,.kd__kit>h4{margin-block:0}
+.kd__kit .kd__diagram{min-width:0;margin:0}
+.kd__kit .kd__diagram a{display:grid;place-items:center;min-width:0;background:white;cursor:zoom-in}
+.kd__kit .kd__diagram img{width:100%;height:clamp(150px,26dvh,224px);object-fit:contain;background:white}
+.kd__kit .kd__diagram--assembly img{height:clamp(210px,39dvh,340px)}
+.kd__kit .kd__diagram figcaption{font:400 14px/1.45 var(--font-text);margin:8px 0 0;overflow-wrap:anywhere}
+.kd--spec .kd__in:has(.kd__kit:not([hidden])){overflow:hidden;max-height:calc(100dvh - 32px)}
+.kd--spec .kd__info:has(.kd__kit:not([hidden])){min-height:0;overflow-y:auto;overscroll-behavior:contain}

@@ -769,3 +769,25 @@ test('shared Grilyato selection keeps its size, shade, price and enquiry', async
   await dialog.locator('[data-kd-cta]').first().click();
   await expect(page.getByRole('dialog', {name:'Рассчитать проект'}).locator('[name=config]')).toHaveValue(/под дерево.*75 × 75.*Морёный дуб/);
 });
+
+
+test('a plate rail configuration can be shared and sent with the same visible parameters', async ({page}) => {
+  await page.goto('http://127.0.0.1:8765/potolki/reechnye/#kd-reechnye-plate');
+  const card = page.locator('#kd-reechnye-plate');
+  await card.getByRole('button', {name:'150 × 10', exact:true}).click();
+  await card.getByRole('button', {name:'RAL 7024 графит', exact:true}).click();
+  const share = card.getByRole('link', {name:'Скопировать ссылку на комплектацию'});
+  const recipient = await page.context().newPage();
+  await recipient.goto(await share.getAttribute('href'));
+  const restored = recipient.locator('#kd-reechnye-plate');
+  await expect(restored.getByRole('button', {name:'150 × 10', exact:true})).toHaveAttribute('aria-pressed', 'true');
+  await expect(restored.getByRole('button', {name:'RAL 7024 графит', exact:true})).toHaveAttribute('aria-pressed', 'true');
+  await restored.getByRole('button', {name:'Рассчитать мой проект'}).click();
+  const form = recipient.getByRole('dialog', {name:'Рассчитать проект'}).locator('form');
+  const config = form.getByRole('textbox', {name:'Выбранная комплектация'});
+  await expect(config).toBeVisible();
+  await expect(config).toHaveValue(/рейка пластинчатая, сечение 150 × 10, шаг 90, RAL 7024 графит/);
+  expect(await form.evaluate(f => new FormData(f).getAll('config'))).toEqual([await config.inputValue()]);
+  await expect(form.getByRole('button', {name:'Отправить параметры на расчёт'})).toBeVisible();
+  await recipient.close();
+});

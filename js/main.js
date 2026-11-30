@@ -399,6 +399,65 @@
   document.querySelectorAll("[data-kdlg]").forEach(function (dlg) {
     var ws = (dlg.dataset.ws || "m").split(","), wl = (dlg.dataset.wl || "").split("|");
     var st = { v: "0", c: dlg.dataset.c, w: ws[0], t: "ch", vo: false, co: false };   // vo — «Другое» сечение, co — свой цвет из палитры RAL: кадр остаётся от последнего стандартного
+    // Grilyato has its own canonical per-cell share URLs.
+    var share, shareTimer;
+    if (dlg.querySelector("button[data-kd-cta]") && !(dlg.id.startsWith("kd-grilyato-") && document.querySelector('script[src*="grilyato-selection.js"]'))) {
+      share = document.createElement("a");
+      share.className = "kd-share";
+      share.textContent = "Скопировать ссылку на комплектацию";
+      dlg.querySelector(".kd__cta").after(share);
+      share.addEventListener("click", async function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText(share.href);
+          share.textContent = "Ссылка скопирована";
+          clearTimeout(shareTimer);
+          shareTimer = setTimeout(function () { share.textContent = "Скопировать ссылку на комплектацию"; }, 1800);
+        } catch { window.prompt("Скопируйте ссылку на комплектацию", share.href); }
+      });
+    }
+    function updateShare() {
+      if (!share) return;
+      var params = new URLSearchParams();
+      var choice = dlg.querySelector('.kd__chips [data-v="' + st.v + '"]');
+      if (st.vo) params.set("custom", dlg.querySelector("[data-other=v]").value.trim());
+      else if (choice) params.set("variant", choice.textContent.trim());
+      var customColor = dlg.querySelector("[data-cx]");
+      if (st.co && customColor) params.set("ral", customColor.dataset.clLabel.split(" ")[1]);
+      else if (dlg.querySelector(".kd__sw [data-c]")) params.set("shade", st.c);
+      if (st.area) params.set("area", st.area);
+      share.href = location.pathname + "#" + dlg.id + (params.size ? "?" + params : "");
+    }
+    function palette(code) {
+      var pick = function (c) { st.co = !c; if (c) st.c = c; sync(); };
+      var open = function () { window.nzRal(dlg, pick, code); };
+      if (window.nzRal) open();
+      else {
+        var sc = document.createElement("script");
+        sc.src = dlg.querySelector("[data-co]").dataset.ralSrc;
+        sc.onload = open;
+        document.head.appendChild(sc);
+      }
+    }
+    function restoreSelection(params) {
+      var custom = dlg.querySelector("[data-other=v]");
+      var variant = Array.from(dlg.querySelectorAll(".kd__chips [data-v]")).find(function (b) { return b.textContent.trim() === params.get("variant"); });
+      st.vo = !!custom && params.has("custom");
+      if (st.vo) custom.value = params.get("custom");
+      st.v = variant ? variant.dataset.v : "0";
+      var shade = Array.from(dlg.querySelectorAll(".kd__sw [data-c]")).find(function (b) { return b.dataset.c === params.get("shade"); });
+      st.c = shade ? shade.dataset.c : dlg.dataset.c;
+      st.co = false;
+      var area = dlg.querySelector("[data-area]");
+      if (area) {
+        area.value = params.get("area") || area.defaultValue;
+        st.area = params.has("area") && area.validity.valid ? area.value : "";
+        if (!st.area) area.value = area.defaultValue;
+        dlg.querySelectorAll("[data-area]").forEach(function (i) { i.value = area.value; });
+      }
+      if (/^\d{4}$/.test(params.get("ral")) && dlg.querySelector("[data-co]")) palette(params.get("ral"));
+    }
     function go(d) { st.w = ws[(ws.indexOf(st.w) + d + ws.length) % ws.length]; sync(); }
     function on(el, key) { var x = el.dataset[key]; return x === undefined || x === "*" || x === st[key]; }
     function sync() {
@@ -417,6 +476,7 @@
       calc();
       dlg.querySelectorAll(".kd__tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === st.t); });
       more();
+      updateShare();
     }
     // «Ниже ещё»: колонка с текстом не влезла в окно — подсказываем, что её листают (на телефоне листается всё окно)
     var info = dlg.querySelector(".kd__info"), mb = dlg.querySelector("[data-kd-more]");
@@ -431,8 +491,7 @@
       if (b.hasAttribute("data-kd-more")) { info.scrollBy({ top: info.clientHeight * 0.7, behavior: "smooth" }); return; }
       if (b.closest(".kd__chips")) { st.vo = b.hasAttribute("data-vo"); if (!st.vo) st.v = b.dataset.v; }
       else if (b.hasAttribute("data-co")) {   // палитра RAL (ral.js): файл грузим при первом нажатии
-        var pick = function (c) { st.co = !c; if (c) st.c = c; sync(); }, ral = function () { window.nzRal(dlg, pick); };
-        if (window.nzRal) ral(); else { var sc = document.createElement("script"); sc.src = b.dataset.ralSrc; sc.onload = ral; document.head.appendChild(sc); }
+        palette();
         return;
       }
       else if (b.closest(".kd__sw")) { st.co = b.hasAttribute("data-cx"); if (!st.co) st.c = b.dataset.c; }
@@ -468,7 +527,9 @@
     dlg.addEventListener("input", function (e) { if (e.target.matches("[data-area]")) {
       st.area = e.target.validity.valid ? e.target.value : "";
       calc();
-    } });
+    }
+      updateShare();
+    });
     // листание галереи: клавиши ← → и свайп по картинке
     dlg.addEventListener("keydown", function (e) { if (e.target.matches("input")) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
     var stg = dlg.querySelector(".kd__stage"), sx = null;
@@ -477,13 +538,14 @@
       stg.addEventListener("pointerup", function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
       stg.addEventListener("dragstart", function (e) { e.preventDefault(); });
     }
-    dlg.addEventListener("close", function () { if (location.hash === "#" + dlg.id) history.replaceState(null, "", location.pathname + location.search); });
+    dlg.addEventListener("close", function () { if (!dlg.open && location.hash.split("?")[0] === "#" + dlg.id) history.replaceState(null, "", location.pathname + location.search); });
     // картинки с размерами, план и сечение лежат отдельным файлом — грузим при первом открытии
     var kst = dlg.querySelector("[data-kd-src]");
-    dlg._open = function () {
+    dlg._open = function (params) {
       if (ws[0] === "grid") {
         st.w = ws[0]; st.v = "0"; st.c = dlg.dataset.c;
       }
+      if (params && share) restoreSelection(params);
       info.scrollTop = 0; dlg.showModal(); sync();
       if (!kst || !kst.dataset.kdSrc) return;
       var url = kst.dataset.kdSrc; kst.removeAttribute("data-kd-src");
@@ -492,9 +554,15 @@
         .catch(function () { kst.dataset.kdSrc = url; });   // повторим при следующем открытии
     };
   });
-  function openKd(id) { var d = document.getElementById(id); if (d && d._open) { var active = document.querySelector("dialog.kd[open]"); if (active && active !== d) active.close(); d._open(); if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } }
+  function openKd(id, params) { var d = document.getElementById(id); if (d && d._open) { var active = document.querySelector("dialog.kd[open]"); if (active && active !== d) active.close(); d._open(params); if (!params && location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } }
   document.querySelectorAll("[data-kd]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openKd(a.dataset.kd); }); });
-  if (/^#kd-/.test(location.hash)) openKd(location.hash.slice(1));
+  function openLinkedProduct() {
+    if (!location.hash.startsWith("#kd-")) return;
+    var parts = location.hash.slice(1).split("?");
+    openKd(parts[0], parts[1] ? new URLSearchParams(parts[1]) : null);
+  }
+  window.addEventListener("hashchange", openLinkedProduct);
+  openLinkedProduct();
 
   // Мега-меню: слева направление — справа его панель с превью
   document.querySelectorAll("[data-mega]").forEach(function (m) {

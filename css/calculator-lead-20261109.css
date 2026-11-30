@@ -16,3 +16,7 @@
 .calc-lead .lead-submit{width:100%;min-height:54px;background:#1b2d42;color:#fff;border:0;border-radius:4px;font:600 16px/1.4 var(--font-text)}
 .calc-lead :focus-visible{outline:2px solid #05445e;outline-offset:3px}
 @media(max-width:500px){.calc-lead{padding:40px 22px 24px}.calc-lead h2{font-size:21px;margin-right:0}.calc-lead__summary{font-size:15px}}
+
+.calc-lead .enquiry-selection{padding:12px 16px;border-radius:4px;background:#f3f5f7;gap:3px}
+.calc-lead .enquiry-selection textarea{field-sizing:content;min-height:3em;max-height:9em;resize:none;border:0;padding:0;background:transparent;font:400 15px/1.5 var(--font-text);color:#1b2d42}
+.kd .kd-share{display:inline-flex;align-items:center;min-height:36px;margin:0 0 12px;color:#05445e;font:500 14px/1.4 var(--font-text);text-decoration:underline;text-underline-offset:3px}

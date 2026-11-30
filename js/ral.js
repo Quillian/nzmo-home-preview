@@ -51,12 +51,12 @@ window.nzRal = (function () {
       if (open) { show(); if (matchMedia("(hover:hover)").matches) q.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     }
     show();
-    return toggle;
+    return {toggle: toggle, select: function (code) { if (L.some(function (x) { return x.c === code; })) choose(code); }};
   }
   // dlg — окно вида, pick(c) — после выбора: c = data-c готового кружка или null, если встал свой кружок [data-cx]
-  return function (dlg, pick) {
+  return function (dlg, pick, code) {
     var box = dlg.querySelector("[data-ralp]");
     if (!box._t) box._t = build(dlg, box, pick);
-    box._t(box.hidden);
+    if (code) box._t.select(code); else box._t.toggle(box.hidden);
   };
 })();

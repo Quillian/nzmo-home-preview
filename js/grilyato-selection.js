@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sizes = ["50", "75", "100"];
   const dialogs = [...document.querySelectorAll("dialog[id^='kd-grilyato-']")];
   const base = new URL(location.href);
-  for (const key of ["finish", "cell", "shade", "custom"]) base.searchParams.delete(key);
+  for (const key of ["finish", "cell", "shade", "custom", "area"]) base.searchParams.delete(key);
   base.hash = "";
   let active = null;
   let restoring = false;
@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (cell && !sizes.includes(cell)) url.searchParams.set("cell", cell);
     if (custom) url.searchParams.set("custom", d.querySelector("[data-other=v]").value.trim());
     if (shade && shade !== d.dataset.c) url.searchParams.set("shade", shade);
+    if (d.dataset.shareArea) url.searchParams.set("area", d.dataset.shareArea);
     return {url, cell};
   }
 
@@ -44,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     d.querySelector(".gs-share").href = url.href;
   }
 
-  function openSelection(finish, cell, shade, custom) {
+  function openSelection(finish, cell, shade, custom, area) {
     const d = getDialog(finish);
     const chip = d && chips(d).find(b => compact(cellKey(b)) === cell);
     const customChip = d?.querySelector("[data-vo]");
@@ -69,6 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const color = [...box.querySelectorAll("[data-r]")].find(b => b.dataset.r === shade);
       if (color) color.click(); else { valid = false; d.close(); active = null; }
     }
+    const input = d.querySelector("[data-area]");
+    if (input && area) {
+      input.value = area;
+      if (input.value && input.validity.valid) input.dispatchEvent(new Event("input", {bubbles:true}));
+      else input.value = input.defaultValue;
+    }
     restoring = false;
     syncLink(d);
     return valid;
@@ -84,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
       active = null;
       return;
     }
-    if (finish && openSelection(finish, url.searchParams.get("cell") || pageSize, url.searchParams.get("shade"), url.searchParams.get("custom"))) return;
+    if (finish && openSelection(finish, url.searchParams.get("cell") || pageSize, url.searchParams.get("shade"), url.searchParams.get("custom"), url.searchParams.get("area"))) return;
     if (active?.open) active.close();
     active = null;
     const note = document.createElement("p");
@@ -117,7 +124,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     const observer = new MutationObserver(() => syncLink(d));
     for (const b of d.querySelectorAll(".kd__chips button,.kd__sw button")) observer.observe(b,{attributes:true,attributeFilter:["aria-pressed","data-cl-label"]});
-    d.addEventListener("input", () => syncLink(d));
+    d.addEventListener("input", e => {
+      if (e.target.matches("[data-area]")) d.dataset.shareArea = e.target.validity.valid ? e.target.value : "";
+      syncLink(d);
+    });
     d.addEventListener("close", () => {
       if (active !== d || d.open) return;
       active = null;

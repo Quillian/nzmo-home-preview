@@ -114,6 +114,7 @@
     const submit = form.querySelector('[data-lead-submit]');
     const echo = form.querySelector('[data-config-echo]');
     let previous;
+    let selectionField;
     const selectors = [];
     if (form.id) selectors.push('[data-enquiry-form="' + CSS.escape(form.id) + '"]');
     if (form === productForm) selectors.push('[data-kdlg] [data-kd-cta]');
@@ -124,12 +125,30 @@
       beforeOpen(body, link) {
         previous = {topic: form.elements.config?.value, content: echo ? [...echo.childNodes] : [], hidden: echo?.hidden,
           kind: form.dataset.lead, action: submit?.dataset.leadAction, label: submit?.textContent};
-        setTopic(form, link.dataset.enquiryTopic || previous.topic);
+        if (link.hasAttribute('data-kd-cta')) {
+          const original = form.elements.config;
+          const field = document.createElement('textarea');
+          field.name = original.name;
+          field.readOnly = true;
+          field.rows = 2;
+          field.value = link.dataset.enquiryTopic;
+          const label = document.createElement('label');
+          label.className = 'enquiry-selection';
+          const caption = document.createElement('span');
+          caption.textContent = 'Выбранная комплектация';
+          label.append(caption, field);
+          original.replaceWith(label);
+          form.prepend(label);
+          selectionField = {label, original};
+          if (echo) echo.hidden = true;
+        } else {
+          setTopic(form, link.dataset.enquiryTopic || previous.topic);
+        }
         const kind = link.hasAttribute('data-kd-cta') ? 'quote' : link.dataset.enquiryKind;
         if (kind && submit) {
           form.dataset.lead = kind;
           submit.textContent = submit.dataset.leadAction = form.dataset.lead === 'engineer'
-            ? 'Запросить консультацию' : 'Получить расчёт';
+            ? 'Запросить консультацию' : selectionField ? 'Отправить параметры на расчёт' : 'Получить расчёт';
         }
         form.classList.replace('cta2__form', 'calc-lead__form');
         body.replaceChildren(form);
@@ -138,6 +157,10 @@
       afterClose() {
         form.classList.replace('calc-lead__form', 'cta2__form');
         marker.after(form);
+        if (selectionField) {
+          selectionField.label.replaceWith(selectionField.original);
+          selectionField = null;
+        }
         if (form.elements.config) form.elements.config.value = previous.topic || '';
         if (echo) { echo.replaceChildren(...previous.content); echo.hidden = previous.hidden; }
         else form.querySelector('[data-config-echo]')?.remove();
