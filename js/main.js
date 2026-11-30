@@ -480,6 +480,9 @@
     // картинки с размерами, план и сечение лежат отдельным файлом — грузим при первом открытии
     var kst = dlg.querySelector("[data-kd-src]");
     dlg._open = function () {
+      if (ws[0] === "grid") {
+        st.w = ws[0]; st.v = "0"; st.c = dlg.dataset.c;
+      }
       info.scrollTop = 0; dlg.showModal(); sync();
       if (!kst || !kst.dataset.kdSrc) return;
       var url = kst.dataset.kdSrc; kst.removeAttribute("data-kd-src");
