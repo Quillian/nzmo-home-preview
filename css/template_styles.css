@@ -220,12 +220,13 @@ mark.todo{background:var(--ochre-100);color:var(--ochre-800);border-bottom:2px d
 .stage__btn i{width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
 .stage__btn--next i{transform:rotate(-135deg)}
 .filmstrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:20px}
-.filmstrip a{display:flex;flex-direction:column;gap:10px;color:var(--text-muted)}
+.filmstrip button[data-stage-thumb]{padding:0;border:0;background:transparent;font:inherit;text-align:start;cursor:pointer}
+.filmstrip :is(a,button[data-stage-thumb]){display:flex;flex-direction:column;gap:10px;color:var(--text-muted)}
 .filmstrip .th{display:block;width:100%;aspect-ratio:5/3;overflow:hidden;background:var(--steel-200);border:2px solid transparent;border-radius:var(--radius);opacity:.72;transition:opacity var(--transition),border-color var(--transition)}
 .filmstrip .th img{width:100%;height:100%;object-fit:cover}
-.filmstrip a.is-active .th,.filmstrip a:hover .th{opacity:1;border-color:var(--navy-800)}
+.filmstrip :is(a,button[data-stage-thumb]).is-active .th,.filmstrip :is(a,button[data-stage-thumb]):hover .th{opacity:1;border-color:var(--navy-800)}
 .filmstrip .lb{font-family:var(--font-tech);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.filmstrip a.is-active .lb{color:var(--text-strong)}
+.filmstrip :is(a,button[data-stage-thumb]).is-active .lb{color:var(--text-strong)}
 
 /* ---------- карточки */
 .card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--border-hair);border-radius:var(--radius);overflow:hidden;transition:box-shadow var(--transition),border-color var(--transition)}

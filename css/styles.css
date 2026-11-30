@@ -668,7 +668,7 @@ path.kd-sec{fill:none;stroke-width:3}
 /* Сцена объектов на широких экранах (21.10.2026): кадр не выше экрана, миниатюры на всю ширину при любом их числе */
 .objects .stage{width:100%;max-height:min(70vh,760px)}
 @media (min-width:1101px){.filmstrip--fit{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.filmstrip--fit .th{aspect-ratio:5/2}}
-@media (max-width:1100px){.filmstrip--fit{display:flex;overflow-x:auto;scrollbar-width:none}.filmstrip--fit::-webkit-scrollbar{display:none}.filmstrip--fit a{flex:0 0 38%}}
+@media (max-width:1100px){.filmstrip--fit{display:flex;overflow-x:auto;scrollbar-width:none}.filmstrip--fit::-webkit-scrollbar{display:none}.filmstrip--fit :is(a,button[data-stage-thumb]){flex:0 0 38%}}
 /* Заявка, тестовый вариант (реечные, 21.10.2026) */
 .cta2__in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:center}
 .cta2__t{margin:14px 0 0;font-family:var(--font-display);font-size:clamp(34px,4vw,60px);line-height:1.05;letter-spacing:-.02em;color:#fff}
@@ -874,9 +874,9 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 
 /* лента миниатюр для галереи больше 8 фото (реечные, 37 объектов): одна строка с прокруткой */
 .filmstrip--scroll{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:6px;position:relative}
-.filmstrip--scroll a{flex:0 0 calc((100% - 7*12px)/8)}
-@media (max-width:1100px){.filmstrip--scroll a{flex-basis:calc((100% - 3*12px)/4)}}
-@media (max-width:640px){.filmstrip--scroll a{flex-basis:38%}}
+.filmstrip--scroll :is(a,button[data-stage-thumb]){flex:0 0 calc((100% - 7*12px)/8)}
+@media (max-width:1100px){.filmstrip--scroll :is(a,button[data-stage-thumb]){flex-basis:calc((100% - 3*12px)/4)}}
+@media (max-width:640px){.filmstrip--scroll :is(a,button[data-stage-thumb]){flex-basis:38%}}
 .objects .stage__slide.is-contain .stage__bg{display:block}.objects .stage__slide.is-contain .stage__img{object-fit:contain}
 .kd-rail{fill:none;stroke:var(--navy-800);stroke-width:2.6;stroke-linejoin:miter}.kd-strg-ch{fill:var(--steel-300);stroke:var(--steel-700);stroke-width:1.5}.kd-hook{fill:none;stroke:var(--steel-700);stroke-width:2.2}
 
