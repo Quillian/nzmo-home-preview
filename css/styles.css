@@ -1,3 +1,4 @@
+:root{--product-preview-bg:#363a3f}
 /* НЗМО — стили контентной зоны (styles.css под Битрикс). Визуальный редактор вставляет
    чистые теги, поэтому всё стилизуется через контейнер .content. */
 .content{max-width:var(--container-narrow);font-size:16px;line-height:1.6;color:var(--text-body)}
@@ -140,7 +141,7 @@ img.jb-story__av{width:38px;height:38px;border-radius:50%;object-fit:cover;margi
 .dg4__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
 .dg4__card{display:flex;flex-direction:column;gap:8px;color:var(--text-strong);animation:dg4in .35s ease both}
 .dg4__card[hidden]{display:none}
-.dg4__ph{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);background:var(--steel-100);margin-bottom:6px}
+.dg4__ph{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius);background:var(--product-preview-bg);margin-bottom:6px}
 .dg4__ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .dg4__ph img.is-drawing{object-fit:contain;padding:12%;background:var(--white)}
 .dg4__t{font-family:var(--font-display);font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
@@ -483,7 +484,7 @@ img.jb-story__av{width:38px;height:38px;border-radius:50%;object-fit:cover;margi
 .kinds--3,.kinds--6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kinds__i{display:flex;flex-direction:column;gap:8px;color:var(--text-body)}
 a.kinds__i:hover{color:var(--text-body)}a.kinds__i:hover .kinds__t{color:var(--ochre-800)}
-.kinds__ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#F4F3F1}
+.kinds__ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:var(--product-preview-bg)}
 .kinds__ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 a.kinds__i:hover .kinds__ph img{transform:scale(1.04)}
 .kinds__tag{position:absolute;left:12px;top:12px;height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600;color:var(--text-strong)}
@@ -494,7 +495,7 @@ a.kinds__i:hover .kinds__ph img{transform:scale(1.04)}
 .kinds-vs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
 .kinds-vs__i{margin:0;display:flex;flex-direction:column;border:1px solid var(--border-hair);border-radius:10px;overflow:hidden;background:var(--white)}
 .kinds-vs__i.is-ours{border-color:var(--ochre-500);box-shadow:0 0 0 1px var(--ochre-500)}
-.kinds-vs__ph{position:relative;aspect-ratio:16/10;background:#F4F3F1}
+.kinds-vs__ph{position:relative;aspect-ratio:16/10;background:var(--product-preview-bg)}
 .kinds-vs__ph img{width:100%;height:100%;object-fit:cover}
 .kinds-vs__ph .viz,.kinds__ph .viz{position:absolute;right:12px;bottom:12px;border-color:rgba(27,45,66,.25);color:var(--text-muted);background:rgba(255,255,255,.85)}
 .kinds-vs figcaption{padding:20px 24px 24px}
@@ -530,14 +531,14 @@ a.kinds__i:hover .kinds__ph img{transform:scale(1.04)}
 .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .k3.kinds--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .k3.kinds--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.k3.kinds--2 .k3__ph{aspect-ratio:2 / 1;background:#fafaf9}
+.k3.kinds--2 .k3__ph{aspect-ratio:2 / 1;background:var(--product-preview-bg)}
 .clean-air-visual{container-type:size;display:grid;place-items:center}
 .k3.kinds--2 .clean-air-visual img,.kd__fig.clean-air-visual img{width:min(100cqw,133.333cqh);height:auto;aspect-ratio:4/3;object-fit:contain}
 .clean-air-visual--supply img{clip-path:polygon(13.9% 64%,24% 43%,25.5% 32%,55% 7%,76% 14%,81% 36%,78% 53%,85.5% 64%,50% 93%)}
 .clean-air-visual--extract img{clip-path:polygon(26% 83%,31% 58%,34% 38%,38% 11%,71% 11%,79.7% 18%,79.7% 41%,80.3% 84%)}
 .k3__card{display:flex;flex-direction:column;gap:8px;color:var(--text-body)}
 .k3__card:hover{color:var(--text-body)}
-.k3__ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:#24272C}
+.k3__ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:var(--product-preview-bg)}
 .k3__ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .k3__card:hover .k3__ph img{transform:scale(1.04)}
 .k3__more{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.94);font-size:12.5px;font-weight:600;color:var(--text-strong);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
@@ -768,7 +769,7 @@ path.kd-sec{fill:none;stroke-width:3}
   .kd__badges{left:12px;top:12px;right:60px;gap:6px}.kd__badges li{height:26px;font-size:12px;padding:0 10px}
   .kd__nav{width:40px;height:40px;margin-top:-20px}
 }
-.kd__fig{background:#1F2226}.kd__fig--light,.kd__fig.kd__fig--svg{background:#F3F2EF}.kd__fig.clean-air-visual{background:#fafaf9}
+.kd__fig{background:#1F2226}.kd__fig--light,.kd__fig.kd__fig--svg{background:#F3F2EF}.kd__fig.clean-air-visual{background:var(--product-preview-bg)}
 
 /* Заявка (21.10.2026): тёмный фон на всю ширину экрана, сливается с подвалом; форма начинается на уровне заголовка */
 .cta2{width:100%;max-width:none;border-radius:0;margin:0}
@@ -892,7 +893,7 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 .asm .asm__p figcaption{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:var(--text-strong)}
 @media (max-width:900px){.asm .asm__parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.asm .asm__parts{grid-template-columns:1fr 1fr}}
-.kinds__stub{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-tech);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);background:repeating-linear-gradient(135deg,#F4F3F1 0 14px,#EFEEEA 14px 28px)}
+.kinds__stub{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--font-tech);letter-spacing:.14em;text-transform:uppercase;color:#f1f2f3;background:var(--product-preview-bg)}
 .minst__act{flex-wrap:wrap}
 .asm--side{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
 .asm--side .asm__parts{grid-template-columns:1fr;margin-top:0}

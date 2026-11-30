@@ -1,4 +1,4 @@
-.light-card .k3__ph{background:#eaebec}
+.light-card .k3__ph{background:var(--product-preview-bg)}
 .light-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
 .light-card .light-name{font:inherit}
 .light-kelvin{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 9px;border:1px solid #dce1e5;border-radius:20px;background:#f8f9fa;color:#39495a;font:500 12px/1.15 var(--font-body,"Golos Text",sans-serif);letter-spacing:0}
