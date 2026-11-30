@@ -1,0 +1,34 @@
+/* Keep the complete photograph visible and its caption on a separate surface. */
+.objects .project-photo-stage {
+  display: grid;
+  grid-template-rows: clamp(340px, 60vh, 660px) auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: auto;
+  background: #1b2d42;
+}
+.project-photo-stage > .stage__slide {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-height: 0;
+  background: #eef0f0;
+}
+.objects .project-photo-stage .stage__slide .stage__bg,
+.objects .project-photo-stage .stage__scrim { display: none; }
+.objects .project-photo-stage .stage__img { object-fit: contain; }
+.objects .project-photo-stage .stage__bar {
+  position: static;
+  grid-area: 2 / 1;
+  align-items: center;
+  padding: 16px clamp(16px, 2.5vw, 36px);
+  gap: 12px 24px;
+}
+.project-photo-stage .stage__title { font-size: clamp(18px, 2vw, 28px); }
+.project-photo-stage .stage__spec { font-size: 15px; }
+@media (max-width: 700px) {
+  .objects .project-photo-stage { grid-template-rows: clamp(248px, 81vw, 465px) auto; }
+  .objects .project-photo-stage .stage__bar { align-items: flex-start; }
+  .project-photo-stage .stage__spec { font-size: 14px; }
+}
