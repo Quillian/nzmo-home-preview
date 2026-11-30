@@ -21,7 +21,8 @@
       event.preventDefault();
       opener = link;
       if (!dialog.isConnected) document.body.append(dialog);
-      heading.textContent = link.dataset.enquiryForm ? link.textContent.trim() : title;
+      heading.textContent = link.hasAttribute('data-kd-cta') ? 'Рассчитать проект' :
+        link.dataset.enquiryForm ? link.textContent.trim() : title;
       beforeOpen?.(body, link);
       dialog.showModal();
       document.documentElement.classList.add('calc-lead-open');
@@ -99,8 +100,12 @@
   }
 
   const registered = new Set();
-  for (const trigger of document.querySelectorAll('[data-enquiry-form]')) {
-    const form = document.getElementById(trigger.dataset.enquiryForm);
+  const productTrigger = document.querySelector('[data-kdlg] [data-kd-cta]');
+  const productForm = productTrigger && document.querySelector('#cta form[data-lead="quote"]');
+  const triggers = [...document.querySelectorAll('[data-enquiry-form]')];
+  if (productForm) triggers.push(productTrigger);
+  for (const trigger of triggers) {
+    const form = trigger === productTrigger ? productForm : document.getElementById(trigger.dataset.enquiryForm);
     if (!form || registered.has(form)) continue;
     registered.add(form);
     // Keep the contact, selected files and validation state when switching views.
@@ -109,16 +114,20 @@
     const submit = form.querySelector('[data-lead-submit]');
     const echo = form.querySelector('[data-config-echo]');
     let previous;
+    const selectors = [];
+    if (form.id) selectors.push('[data-enquiry-form="' + CSS.escape(form.id) + '"]');
+    if (form === productForm) selectors.push('[data-kdlg] [data-kd-cta]');
     registerDialog({
-      selector: '[data-enquiry-form="' + CSS.escape(form.id) + '"]',
-      titleId: form.id + '-title',
+      selector: selectors.join(','),
+      titleId: (form.id || 'product-quote') + '-title',
       title: trigger.textContent.trim(),
       beforeOpen(body, link) {
         previous = {topic: form.elements.config?.value, content: echo ? [...echo.childNodes] : [], hidden: echo?.hidden,
           kind: form.dataset.lead, action: submit?.dataset.leadAction, label: submit?.textContent};
         setTopic(form, link.dataset.enquiryTopic || previous.topic);
-        if (link.dataset.enquiryKind && submit) {
-          form.dataset.lead = link.dataset.enquiryKind;
+        const kind = link.hasAttribute('data-kd-cta') ? 'quote' : link.dataset.enquiryKind;
+        if (kind && submit) {
+          form.dataset.lead = kind;
           submit.textContent = submit.dataset.leadAction = form.dataset.lead === 'engineer'
             ? 'Запросить консультацию' : 'Получить расчёт';
         }

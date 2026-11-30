@@ -440,18 +440,16 @@
       else if (b.hasAttribute("data-kd-next")) { go(1); return; }
       else if (b.closest(".kd__tabs")) st.t = b.dataset.t;
       else if (b.hasAttribute("data-kd-cta")) {
-        e.preventDefault();
-        var vi = dlg.querySelector("[data-other=v]");
-        var cfg = dlg.querySelector('[data-cfg][data-v="' + (st.vo ? "o" : st.v) + '"]').value;
-        if (st.vo) cfg += ": " + (vi.value.trim() || "другое");
-        var cl = dlg.querySelector("[data-cl]"); if (cl) cfg += ", " + cl.textContent + (st.co ? " под заказ" : "");
-        var form = document.querySelector("#cta form[data-lead]");
-        if (form) {
-          var i = form.querySelector("[name=config]"), ec = form.querySelector("[data-config-echo]");
-          if (i) i.value = cfg; if (ec) { ec.textContent = "Считаем: " + cfg + "."; ec.hidden = false; }
-        }
-        dlg.close();
-        var c = document.getElementById("cta"); if (c) { c.scrollIntoView({ behavior: "smooth" }); var n = c.querySelector("[name=name]"); if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 500); }
+        var selected = dlg.querySelector('[data-cfg][data-v="' + (st.vo ? "o" : st.v) + '"]');
+        var cfg = selected.value;
+        if (st.vo) cfg += ": " + (dlg.querySelector("[data-other=v]").value.trim() || "другое");
+        var color = dlg.querySelector("[data-cl]");
+        if (color) cfg += ", " + color.textContent.trim() + (st.co ? " под заказ" : "");
+        var kelvin = dlg.querySelector(".kd__t .light-kelvin");
+        if (kelvin) cfg += ", " + kelvin.textContent.trim();
+        if (st.area) cfg += ", площадь " + st.area + " м²";
+        var category = document.querySelector("main h1");
+        b.dataset.enquiryTopic = (category ? category.textContent.trim() + " · " : "") + cfg;
         return;
       }
       sync();
@@ -467,7 +465,10 @@
         td.textContent = (u === "шт" ? Math.ceil(x) : Math.round(x * 10) / 10).toLocaleString("ru-RU") + " " + u;
       });
     }
-    dlg.addEventListener("input", function (e) { if (e.target.matches("[data-area]")) calc(); });
+    dlg.addEventListener("input", function (e) { if (e.target.matches("[data-area]")) {
+      st.area = e.target.validity.valid ? e.target.value : "";
+      calc();
+    } });
     // листание галереи: клавиши ← → и свайп по картинке
     dlg.addEventListener("keydown", function (e) { if (e.target.matches("input")) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
     var stg = dlg.querySelector(".kd__stage"), sx = null;

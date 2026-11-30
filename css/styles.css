@@ -776,7 +776,8 @@ path.kd-sec{fill:none;stroke-width:3}
 .cta2__in{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,120px)}
 .cta2__form{margin-top:30px;align-self:start}
 .cta2__acc{margin-top:28px}
-.kd__note a{color:var(--text-strong);font-weight:600;text-decoration:underline;text-decoration-color:var(--ochre-500);text-underline-offset:3px}
+.kd__note button[data-kd-cta]{border:0;padding:0;background:transparent;font:inherit;cursor:pointer}
+.kd__note a,.kd__note button[data-kd-cta]{color:var(--text-strong);font-weight:600;text-decoration:underline;text-decoration-color:var(--ochre-500);text-underline-offset:3px}
 
 /* Карточка вида: одно главное действие, телефон строкой (21.10.2026) */
 .kd__cta{flex-direction:column;align-items:stretch;gap:12px}

@@ -239,7 +239,11 @@ test('cleanroom doors expose variants, project photos and one configured enquiry
   const detail=page.locator('dialog[open]');
   await expect(detail.getByRole('heading')).toHaveText('Раздвижная');
   await detail.locator('[data-kd-cta]').click();
-  await expect(page.locator('#cta [name=config]')).toHaveValue('раздвижная');
+  const enquiry = page.getByRole('dialog', {name:'Рассчитать проект'});
+  await expect(enquiry.locator('[name=config]')).toHaveValue(/Двери.*раздвижная/i);
+  await expect(enquiry.locator('[data-lead-contact]')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(detail.getByRole('heading')).toHaveText('Раздвижная');
 });
 test('moving the configured enquiry keeps parameters linked to its form',async({page})=>{
   await page.goto('http://127.0.0.1:8765/ograzhdeniya/zabory-zhalyuzi/');
@@ -763,5 +767,5 @@ test('shared Grilyato selection keeps its size, shade, price and enquiry', async
   await expect(dialog.locator('.kd__price:visible b')).toHaveText(/2\s850/);
   await expect(dialog.locator('.kd__fig:visible img').first()).toHaveAttribute('src', /wood-1-w_moren/);
   await dialog.locator('[data-kd-cta]').first().click();
-  await expect(page.locator('#cta [name=config]')).toHaveValue(/под дерево.*75 × 75.*Морёный дуб/);
+  await expect(page.getByRole('dialog', {name:'Рассчитать проект'}).locator('[name=config]')).toHaveValue(/под дерево.*75 × 75.*Морёный дуб/);
 });
