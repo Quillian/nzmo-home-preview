@@ -192,7 +192,7 @@ test('product pages share delivery reviews enquiry FAQ order',async()=>{
     expect(html,file).not.toMatch(/<h2[^>]*>Объекты с этой системой<\/h2>/);
     expect(html,file).not.toMatch(/<span class="l">(?:Состав|Характеристики)<\/span>/);
     if(projects.length) expect(delivery,file).toBe(projects.at(-1)+1);
-    const rev=sections.findIndex(s=>s.includes('class="revs"'));
+    const rev=sections.findIndex(s=>s.includes('data-review-gallery'));
     expect(sections[rev+1],file).toMatch(/^<section[^>]*id="cta"/);
     const faq=sections.findIndex(s=>/^<section[^>]*id="faq"/.test(s));
     if(faq>=0){expect(faq,file).toBe(rev+2);expect(faq,file).toBe(sections.length-1);}
