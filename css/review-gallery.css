@@ -12,6 +12,8 @@
   position: relative;
   align-items: stretch;
   gap: 16px;
+  --review-fade: clamp(12px, 1.65vw, 32px);
+  mask-image: linear-gradient(to right, transparent, #000 var(--review-fade), #000 calc(100% - var(--review-fade)), transparent);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -20,8 +22,9 @@
 }
 .review-gallery__strip > .rev {
   box-sizing: border-box;
-  flex: 0 0 calc((100% - 32px) / 3);
+  flex: 0 0 calc((100% - 48px) / 4);
   min-width: 0;
+  min-height: clamp(350px, 23vw, 405px);
   scroll-snap-align: start;
 }
 .review-gallery__strip.is-looping { scroll-snap-type: none; scrollbar-width: none; }
@@ -45,10 +48,10 @@
 .review-gallery__toggle[hidden],
 .review-gallery__toggle[data-play="on"] .play-icon,
 .review-gallery__toggle[data-play="off"] .pause-icon { display: none; }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .review-gallery__strip > .rev { flex-basis: calc((100% - 16px) / 2); }
 }
 @media (max-width: 640px) {
-  .review-gallery__strip > .rev { flex-basis: 89%; padding: 18px; }
+  .review-gallery__strip > .rev { flex-basis: 89%; padding: 24px; }
   .review-gallery__head .btn { padding-inline: 12px; }
 }

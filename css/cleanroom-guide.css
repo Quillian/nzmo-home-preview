@@ -80,3 +80,15 @@
 @media(prefers-reduced-motion:reduce) {
   .room-canvas img,.room-cutout,.room-regions path { transition:none }
 }
+
+.room-products:has(> :nth-child(3)) { max-width: none; }
+@media (min-width: 1040px), (min-width: 520px) and (max-width: 850px) {
+  .room-products:has(> :nth-child(3)) .room-product {
+    grid-template-columns: minmax(60px, 30%) 1fr auto;
+    grid-template-rows: auto;
+  }
+  .room-products:has(> :nth-child(3)) .room-product img {
+    grid-column: 1;
+    width: 100%; height: 100%; min-height: 76px; object-fit: contain;
+  }
+}
