@@ -17,6 +17,27 @@
 .team-person--leader .team-person__role{font-size:15px}
 .team__group--projects{margin-top:58px;padding-top:36px;border-top:1px solid var(--border-hair)}
 .team__group--projects .team__heading{margin-bottom:clamp(24px,3vw,40px)}
-.team__group--projects .team__project-note{margin:clamp(24px,3vw,40px) 0 0;padding:clamp(18px,2.1vw,30px) clamp(20px,2.6vw,36px);border-inline-start:3px solid var(--ochre,#d1a250);background:var(--fog,#f5f6f7);color:var(--navy,#1b2d42);font-size:clamp(16px,1.3vw,19px);line-height:1.55}
+.team__group--projects .team__project-note{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  gap:clamp(12px,1.3vw,20px);
+  margin:clamp(24px,3vw,40px) 0 0;
+  color:var(--navy,#1b2d42);
+  font-size:clamp(16px,1.3vw,19px);
+  line-height:1.55;
+}
+.team__note-icon{
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:1.65em;
+  height:1.65em;
+  border:2px solid currentColor;
+  border-radius:50%;
+  color:var(--ochre,#d1a250);
+  font-weight:600;
+  line-height:1;
+}
 @media(max-width:900px){.team__grid--projects{grid-template-columns:repeat(3,minmax(0,1fr))}.team__grid{column-gap:20px}.team-person--leader .team-person__name{font-size:20px}}
 @media(max-width:600px){.people-team .t-2{margin-bottom:30px}.team__heading{font-size:16px;margin-bottom:26px}.team__grid--leaders{grid-template-columns:1fr;gap:34px}.team-person--leader .team-person__portrait{width:192px;margin-bottom:18px}.team-person--leader .team-person__name{font-size:22px}.team__grid--projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.team-person__portrait{width:min(100%,142px);margin-bottom:15px}.team-person__name{font-size:17px}.team-person__role{font-size:13px}.team__group--projects{margin-top:38px;padding-top:30px}}
