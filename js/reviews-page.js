@@ -20,5 +20,19 @@
       count.textContent = visible + ' ' + labels[plural.select(visible)];
     });
   }
+
+  const writeReview = page.querySelector('.rv-write');
+  document.addEventListener('click', event => {
+    if (!writeReview.contains(event.target) || event.target.closest('.rv-platforms a')) {
+      writeReview.open = false;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && writeReview.open) {
+      writeReview.open = false;
+      writeReview.querySelector('summary').focus();
+    }
+  });
+
   controls.hidden = false;
 })();

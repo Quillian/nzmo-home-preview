@@ -12,3 +12,17 @@
   .rv-chips { gap: 5px; }
   .rv-chips button { font-size: 13px; padding: 8px 12px; }
 }
+
+.rv-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.rv-heading h1 { margin: 0; }
+.rv-write { position: relative; }
+.rv-write summary { cursor: pointer; list-style: none; }
+.rv-write summary::-webkit-details-marker { display: none; }
+.rv-write[open] summary span { transform: rotate(180deg); }
+.rv-platforms { position: absolute; z-index: 3; top: calc(100% + 6px); right: 0; min-width: 100%; padding: 5px; background: var(--white); border: 1px solid var(--border-hair); border-radius: 10px; box-shadow: var(--shadow-card); }
+.rv-platforms a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 12px; color: var(--text-strong); white-space: nowrap; border-radius: 6px; }
+.rv-platforms a:hover, .rv-platforms a:focus-visible { background: var(--surface-page); }
+@media (max-width: 620px) {
+  .rv-heading { align-items: flex-start; flex-direction: column; }
+  .rv-platforms { left: 0; right: auto; }
+}
