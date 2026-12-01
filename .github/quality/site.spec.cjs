@@ -759,9 +759,9 @@ test('shared Grilyato selection keeps its size, shade, price and enquiry', async
   const dialog = page.locator('#kd-grilyato-wood');
   await dialog.getByRole('button', {name:'75 × 75', exact:true}).click();
   await dialog.locator('button[data-c=w_moren]').click();
-  const link = dialog.getByRole('link', {name:'Скопировать ссылку'});
-  await expect(link).toHaveAttribute('href', base + '/potolki/grilyato/yacheyka-75/?finish=wood&shade=w_moren');
-  await page.goto(await link.getAttribute('href'));
+  await expect(page).toHaveURL(/finish=wood/);
+  expect(new URL(page.url()).searchParams.get('cell')).toBe('75');
+  expect(new URL(page.url()).searchParams.get('shade')).toBe('w_moren');
   await page.reload();
   await expect(dialog.locator('.kd__chips [aria-pressed=true]')).toHaveText('75 × 75');
   await expect(dialog.locator('.kd__price:visible b')).toHaveText(/2\s850/);
@@ -776,9 +776,9 @@ test('a plate rail configuration can be shared and sent with the same visible pa
   const card = page.locator('#kd-reechnye-plate');
   await card.getByRole('button', {name:'150 × 10', exact:true}).click();
   await card.getByRole('button', {name:'RAL 7024 графит', exact:true}).click();
-  const share = card.getByRole('link', {name:'Скопировать ссылку на комплектацию'});
+  await expect(page).toHaveURL(/product=reechnye-plate/);
   const recipient = await page.context().newPage();
-  await recipient.goto(await share.getAttribute('href'));
+  await recipient.goto(page.url());
   const restored = recipient.locator('#kd-reechnye-plate');
   await expect(restored.getByRole('button', {name:'150 × 10', exact:true})).toHaveAttribute('aria-pressed', 'true');
   await expect(restored.getByRole('button', {name:'RAL 7024 графит', exact:true})).toHaveAttribute('aria-pressed', 'true');

@@ -396,42 +396,53 @@
   }
 
   // Попапы видов (грильято, рейка): вариант × цвет × вид, ленивые картинки, расчёт с выбранной конфигурацией
+  const configKeys = ["product", "variant", "custom", "shade", "ral", "area", "view", "tab"];
+  function productBase() {
+    const url = new URL(location.href);
+    if (url.searchParams.has("product")) configKeys.forEach(key => url.searchParams.delete(key));
+    if (url.hash.startsWith("#kd-")) url.hash = "";
+    return url;
+  }
+  function grilyatoDialog(d) {
+    return d.id.startsWith("kd-grilyato-") && document.querySelector('script[src*="grilyato-selection.js"]');
+  }
   document.querySelectorAll("[data-kdlg]").forEach(function (dlg) {
     var ws = (dlg.dataset.ws || "m").split(","), wl = (dlg.dataset.wl || "").split("|");
     var st = { v: "0", c: dlg.dataset.c, w: ws[0], t: "ch", vo: false, co: false };   // vo — «Другое» сечение, co — свой цвет из палитры RAL: кадр остаётся от последнего стандартного
-    // Grilyato has its own canonical per-cell share URLs.
-    var share, shareTimer;
-    if (dlg.querySelector("button[data-kd-cta]") && !(dlg.id.startsWith("kd-grilyato-") && document.querySelector('script[src*="grilyato-selection.js"]'))) {
-      share = document.createElement("a");
-      share.className = "kd-share";
-      share.textContent = "Скопировать ссылку на комплектацию";
-      dlg.querySelector(".kd__cta").after(share);
-      share.addEventListener("click", async function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        try {
-          await navigator.clipboard.writeText(share.href);
-          share.textContent = "Ссылка скопирована";
-          clearTimeout(shareTimer);
-          shareTimer = setTimeout(function () { share.textContent = "Скопировать ссылку на комплектацию"; }, 1800);
-        } catch { window.prompt("Скопируйте ссылку на комплектацию", share.href); }
-      });
-    }
+    let paletteRequest = 0, pendingRal;
     function updateShare() {
-      if (!share) return;
-      var params = new URLSearchParams();
+      if (!dlg.open || grilyatoDialog(dlg)) return;
+      const url = productBase();
+      const params = url.searchParams;
+      params.set("product", dlg.id.slice(3));
       var choice = dlg.querySelector('.kd__chips [data-v="' + st.v + '"]');
       if (st.vo) params.set("custom", dlg.querySelector("[data-other=v]").value.trim());
-      else if (choice) params.set("variant", choice.textContent.trim());
+      if (choice) params.set("variant", choice.textContent.trim());
       var customColor = dlg.querySelector("[data-cx]");
-      if (st.co && customColor) params.set("ral", customColor.dataset.clLabel.split(" ")[1]);
-      else if (dlg.querySelector(".kd__sw [data-c]")) params.set("shade", st.c);
-      if (st.area) params.set("area", st.area);
-      share.href = location.pathname + "#" + dlg.id + (params.size ? "?" + params : "");
+      if (pendingRal) params.set("ral", pendingRal);
+      else if (st.co && customColor) params.set("ral", customColor.dataset.clLabel.split(" ")[1]);
+      if (dlg.querySelector(".kd__sw [data-c]")) params.set("shade", st.c);
+      if (st.area !== undefined) params.set("area", st.area);
+      if (st.w !== ws[0]) params.set("view", st.w);
+      if (st.t !== "ch") params.set("tab", st.t);
+      if (location.href !== url.href) history.replaceState(history.state, "", url);
     }
+    function display(view, tab) {
+      st.w = ws.includes(view) ? view : ws[0];
+      st.t = Array.from(dlg.querySelectorAll(".kd__tabs [data-t]")).some(b => b.dataset.t === tab) ? tab : "ch";
+    }
+    dlg._previewSelection = () => ({variant: st.v, shade: st.c});
+    dlg._restoreDisplay = function (view, tab) { display(view, tab); sync(); };
     function palette(code) {
       var pick = function (c) { st.co = !c; if (c) st.c = c; sync(); };
-      var open = function () { window.nzRal(dlg, pick, code); };
+      const request = ++paletteRequest;
+      pendingRal = code;
+      function open() {
+        if (request !== paletteRequest) return;
+        pendingRal = undefined;
+        window.nzRal(dlg, pick, code);
+        updateShare();
+      }
       if (window.nzRal) open();
       else {
         var sc = document.createElement("script");
@@ -441,19 +452,22 @@
       }
     }
     function restoreSelection(params) {
+      paletteRequest++;
+      pendingRal = undefined;
       var custom = dlg.querySelector("[data-other=v]");
       var variant = Array.from(dlg.querySelectorAll(".kd__chips [data-v]")).find(function (b) { return b.textContent.trim() === params.get("variant"); });
       st.vo = !!custom && params.has("custom");
-      if (st.vo) custom.value = params.get("custom");
+      if (custom) custom.value = params.get("custom") || "";
+      display(params.get("view"), params.get("tab"));
       st.v = variant ? variant.dataset.v : "0";
       var shade = Array.from(dlg.querySelectorAll(".kd__sw [data-c]")).find(function (b) { return b.dataset.c === params.get("shade"); });
       st.c = shade ? shade.dataset.c : dlg.dataset.c;
       st.co = false;
       var area = dlg.querySelector("[data-area]");
       if (area) {
-        area.value = params.get("area") || area.defaultValue;
-        st.area = params.has("area") && area.validity.valid ? area.value : "";
-        if (!st.area) area.value = area.defaultValue;
+        area.value = params.get("area") ?? area.defaultValue;
+        st.area = params.has("area") && (area.value === "" || area.validity.valid) ? area.value : undefined;
+        if (st.area === undefined) area.value = area.defaultValue;
         dlg.querySelectorAll("[data-area]").forEach(function (i) { i.value = area.value; });
       }
       if (/^\d{4}$/.test(params.get("ral")) && dlg.querySelector("[data-co]")) palette(params.get("ral"));
@@ -476,6 +490,10 @@
       calc();
       dlg.querySelectorAll(".kd__tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === st.t); });
       more();
+      if (grilyatoDialog(dlg)) {
+        dlg.dataset.shareView = st.w;
+        dlg.dataset.shareTab = st.t;
+      }
       updateShare();
     }
     // «Ниже ещё»: колонка с текстом не влезла в окно — подсказываем, что её листают (на телефоне листается всё окно)
@@ -494,7 +512,7 @@
         palette();
         return;
       }
-      else if (b.closest(".kd__sw")) { st.co = b.hasAttribute("data-cx"); if (!st.co) st.c = b.dataset.c; }
+      else if (b.closest(".kd__sw")) { paletteRequest++; pendingRal = undefined; st.co = b.hasAttribute("data-cx"); if (!st.co) st.c = b.dataset.c; }
       else if (b.hasAttribute("data-kd-prev")) { go(-1); return; }
       else if (b.hasAttribute("data-kd-next")) { go(1); return; }
       else if (b.closest(".kd__tabs")) st.t = b.dataset.t;
@@ -525,7 +543,7 @@
       });
     }
     dlg.addEventListener("input", function (e) { if (e.target.matches("[data-area]")) {
-      st.area = e.target.validity.valid ? e.target.value : "";
+      st.area = e.target.validity.valid ? e.target.value : undefined;
       calc();
     }
       updateShare();
@@ -538,14 +556,18 @@
       stg.addEventListener("pointerup", function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
       stg.addEventListener("dragstart", function (e) { e.preventDefault(); });
     }
-    dlg.addEventListener("close", function () { if (!dlg.open && location.hash.split("?")[0] === "#" + dlg.id) history.replaceState(null, "", location.pathname + location.search); });
+    dlg.addEventListener("close", function () {
+      if (dlg.open || grilyatoDialog(dlg) || new URL(location.href).searchParams.get("product") !== dlg.id.slice(3)) return;
+      if (history.state?.productDialog) history.back();
+      else history.replaceState(history.state, "", productBase());
+    });
     // картинки с размерами, план и сечение лежат отдельным файлом — грузим при первом открытии
     var kst = dlg.querySelector("[data-kd-src]");
     dlg._open = function (params) {
       if (ws[0] === "grid") {
         st.w = ws[0]; st.v = "0"; st.c = dlg.dataset.c;
       }
-      if (params && share) restoreSelection(params);
+      restoreSelection(params || new URLSearchParams());
       info.scrollTop = 0; dlg.showModal(); sync();
       if (!kst || !kst.dataset.kdSrc) return;
       var url = kst.dataset.kdSrc; kst.removeAttribute("data-kd-src");
@@ -554,13 +576,34 @@
         .catch(function () { kst.dataset.kdSrc = url; });   // повторим при следующем открытии
     };
   });
-  function openKd(id, params) { var d = document.getElementById(id); if (d && d._open) { var active = document.querySelector("dialog.kd[open]"); if (active && active !== d) active.close(); d._open(params); if (!params && location.hash !== "#" + id) history.replaceState(null, "", "#" + id); } }
-  document.querySelectorAll("[data-kd]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openKd(a.dataset.kd); }); });
-  function openLinkedProduct() {
-    if (!location.hash.startsWith("#kd-")) return;
-    var parts = location.hash.slice(1).split("?");
-    openKd(parts[0], parts[1] ? new URLSearchParams(parts[1]) : null);
+  function openKd(id, params, push) {
+    const dlg = document.getElementById(id);
+    if (!dlg?._open || grilyatoDialog(dlg)) return;
+    const active = document.querySelector("dialog.kd[open]");
+    if (active && active !== dlg) active.close();
+    if (push && !active) history.pushState({productDialog:true}, "", location.href);
+    dlg._open(params);
   }
+  document.querySelectorAll("[data-kd]").forEach(a => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const dlg = document.getElementById(a.dataset.kd);
+    if (!dlg || grilyatoDialog(dlg)) return;
+    e.preventDefault();
+    openKd(dlg.id, null, true);
+  }));
+  function openLinkedProduct() {
+    const url = new URL(location.href);
+    if (url.hash.startsWith("#kd-")) {
+      const [id, query] = url.hash.slice(1).split("?");
+      openKd(id, new URLSearchParams(query), false);
+    } else if (url.searchParams.has("product")) {
+      openKd("kd-" + url.searchParams.get("product"), url.searchParams, false);
+    } else {
+      const dlg = document.querySelector("dialog.kd[open]");
+      if (dlg && !grilyatoDialog(dlg)) dlg.close();
+    }
+  }
+  window.addEventListener("popstate", openLinkedProduct);
   window.addEventListener("hashchange", openLinkedProduct);
   openLinkedProduct();
 
