@@ -1,45 +1,14 @@
-.reviews-page { color: #1b2d42; background: #fff; padding-bottom: clamp(42px, 6vw, 88px); }
-.rv-wrap { width: min(1220px, calc(100% - clamp(36px, 8vw, 130px))); margin-inline: auto; }
-.rv-crumb { font-size: 13px; color: #516074; padding-block: 22px; }
-.rv-crumb span { margin-inline: 10px; }
-.rv-crumb a, .rv-origin { color: inherit; text-underline-offset: 4px; }
-.rv-title { padding: 10px 0 25px; border-bottom: 1px solid #dae1e6; }
-.rv-title h1 { margin: 0; font: 510 clamp(35px, 4.2vw, 64px)/1.12 Bounded, sans-serif; letter-spacing: -.04em; }
-.rv-toolbar, .rv-chips, .rv-source, .rv-by { display: flex; align-items: center; }
-.rv-toolbar { justify-content: space-between; gap: 12px; padding: 20px 0; }
-.rv-chips { flex-wrap: wrap; gap: 7px; }
-.rv-chips button { font: 600 14px/1.35 "Golos Text", sans-serif; cursor: pointer; border: 1px solid #cbd4da; border-radius: 22px; background: #fff; color: #1b2d42; padding: 9px 16px; }
-.rv-chips button:hover { border-color: #92733b; }
-.rv-chips [aria-pressed=true] { background: #1b2d42; color: white; border-color: #1b2d42; }
-.rv-count { margin: 0; color: #5b6976; font-size: 14px; white-space: nowrap; }
-.rv-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
-.rv-card { padding: 24px 23px 20px; border: 1px solid #dae1e6; border-radius: 7px; display: flex; flex-direction: column; min-width: 0; }
-.rv-card.rv-feature { grid-column: span 2; background: #1b2d42; color: white; border-color: #1b2d42; }
+.reviews-page { padding-bottom: var(--section-y, 72px); }
+.reviews-page h1 { margin: 16px 0 0; }
+.rv-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv-chips button { font: 600 14px/1.35 var(--font-text); cursor: pointer; border: 1px solid var(--border-hair); border-radius: 22px; background: var(--white); color: var(--text-strong); padding: 9px 16px; }
+.rv-chips [aria-pressed=true] { background: var(--navy-800); color: var(--white); border-color: var(--navy-800); }
+.rv-chips button:hover { border-color: var(--navy-800); }
+.rv-count { margin: 0; color: var(--text-muted); font: 400 14px/1.4 var(--font-text); }
 .reviews-page [hidden] { display: none; }
-.rv-source { font-size: 13px; font-weight: 600; gap: 8px; color: #506077; }
-.rv-dot { background: #d1a250; width: 8px; height: 8px; border-radius: 50%; }
-.rv-s2 .rv-dot { background: #54a454; }
-.rv-feature .rv-source, .rv-feature .rv-by span { color: #dfe6ee; }
-.rv-card h2 { margin: 17px 0 10px; font: 510 clamp(18px, 1.45vw, 23px)/1.16 Bounded, sans-serif; letter-spacing: -.035em; color: inherit; }
-.rv-card.rv-feature h2 { font: 600 15px/1.4 "Golos Text", sans-serif; color: #eaca89; margin-bottom: 8px; letter-spacing: 0; }
-.rv-quote { font: 400 18px/1.45 "Golos Text", sans-serif; margin: 6px 0 0; }
-.rv-feature .rv-quote { font: 500 clamp(23px, 2.1vw, 33px)/1.2 Bounded, sans-serif; letter-spacing: -.025em; margin: 4px 0 15px; }
-.rv-by { margin-top: auto; padding-top: 22px; flex-wrap: wrap; gap: 3px 12px; align-items: baseline; }
-.rv-by b { font-size: 14px; }
-.rv-by span { font-size: 13px; color: #65737e; }
-.rv-origin { font-size: 13px; text-decoration: underline; text-decoration-color: #c49b58; align-self: start; margin-top: 8px; }
-.reviews-page :focus-visible { outline: 3px solid #977124; outline-offset: 3px; }
-@media (max-width: 900px) {
-  .rv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rv-card { padding: 18px; }
-}
 @media (max-width: 620px) {
-  .rv-grid { grid-template-columns: 1fr; gap: 12px; }
-  .rv-card.rv-feature { grid-column: auto; }
-  .rv-crumb { padding-block: 16px; }
-  .rv-title { padding: 4px 0 18px; }
-  .rv-toolbar { align-items: flex-start; flex-direction: column; gap: 8px; padding: 14px 0; }
+  .rv-toolbar { margin: 18px 0; }
   .rv-chips { gap: 5px; }
   .rv-chips button { font-size: 13px; padding: 8px 12px; }
-  .rv-by { padding-top: 15px; }
 }

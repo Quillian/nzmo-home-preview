@@ -2,7 +2,7 @@
   const page = document.querySelector('.reviews-page');
   const controls = page.querySelector('.rv-chips');
   const buttons = controls.querySelectorAll('button[data-filter]');
-  const cards = page.querySelectorAll('article[data-source]');
+  const cards = page.querySelectorAll('.rev[data-source]');
   const count = page.querySelector('.rv-count');
   const plural = new Intl.PluralRules('ru');
   const labels = { one: 'отзыв', few: 'отзыва', many: 'отзывов' };
