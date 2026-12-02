@@ -129,11 +129,11 @@ test('partner role opens in a dialog and follows the enquiry', async ({page}) =>
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await dialog.getByRole('link', {name: 'Отправить заявку', exact: true}).click();
-  await expect(page).toHaveURL(/\/partneram\/#cta$/);
+  await dialog.getByRole('button', {name: 'Отправить заявку', exact: true}).click();
+  await expect(page).toHaveURL(/\/partneram\/$/);
   await expect(dialog).not.toBeVisible();
-  await expect(page.locator('#cta input[name=config]')).toHaveValue('Сотрудничество — Проектным организациям');
-  await expect(page.locator('#cta [data-lead-contact]')).toBeFocused();
+  await expect(page.locator('dialog[open] input[name=config]')).toHaveValue('Сотрудничество — Проектным организациям');
+  await expect(page.locator('dialog[open] [data-lead-contact]')).toBeFocused();
 });
 test('MAF photos open in a dialog and return keyboard focus',async({page})=>{
   await page.goto('http://127.0.0.1:8765/maf/skulptury/');
@@ -726,9 +726,9 @@ test('the home offer carries the revealed code into the enquiry', async ({ brows
     expect(enquiryCode).toMatch(/^[0-9]{5}$/);
 
     await request.press('Enter');
-    await expect(page).toHaveURL(/\/produktsiya\/\?config=.*#cta$/);
-    const form = page.locator('#cta form');
-    await expect(form.locator('[data-config-echo]')).toHaveText('Считаем проект с кодом ' + enquiryCode + '.');
+    await expect(page).toHaveURL('http://127.0.0.1:8765/');
+    const form = page.locator('dialog[open] form');
+    await expect(form.locator('[data-config-echo]')).toHaveText('Тема заявки · проект с кодом ' + enquiryCode);
     await form.locator('[data-lead-contact]').fill('offer@example.com');
     await form.locator('[name=agree]').check();
     await form.locator('[data-lead-submit]').click();
@@ -778,4 +778,21 @@ test('a plate rail configuration can be shared and sent with the same visible pa
   expect(await form.evaluate(f => new FormData(f).getAll('config'))).toEqual([await config.inputValue()]);
   await expect(form.getByRole('button', {name:'Отправить параметры на расчёт'})).toBeVisible();
   await recipient.close();
+});
+
+test('installation and journal requests open on the same page with their own context', async ({page}) => {
+  for (const [path, selector, topic] of [
+    ['/potolki/grilyato/', '.minst__act button', 'Расчёт с монтажом'],
+    ['/stati/akustika-v-shkole/', '[data-enquiry-samples]', 'Образцы и выкраска'],
+  ]) {
+    const url = 'http://127.0.0.1:8765' + path;
+    await page.goto(url);
+    await page.locator(selector).click();
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog.locator('[name=contact]')).toBeVisible();
+    await expect(dialog.locator('[name=config]')).toHaveValue(new RegExp(topic));
+    await expect(page).toHaveURL(url);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(selector)).toBeFocused();
+  }
 });

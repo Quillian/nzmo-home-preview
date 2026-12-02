@@ -18,15 +18,9 @@
         history.replaceState(null, '', location.pathname + location.search + '#komu');
       }
     });
-    dialog.querySelector('[data-partner-apply]').addEventListener('click', () => {
-      const role = dialog.dataset.partnerRole;
-      form.elements.config.value = 'Сотрудничество — ' + role;
-      const summary = form.querySelector('[data-config-echo]');
-      summary.textContent = 'Направление — ' + role;
-      summary.hidden = false;
-      dialog.close();
-      requestAnimationFrame(() => form.querySelector('[data-lead-contact]').focus());
-    });
+    const apply = dialog.querySelector('[data-partner-apply]');
+    apply.dataset.enquiryTopic = 'Сотрудничество — ' + dialog.dataset.partnerRole;
+    apply.addEventListener('click', () => dialog.close());
   });
 
   const openFromHash = () => {

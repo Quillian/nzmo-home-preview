@@ -16,6 +16,7 @@
   requestUrl.searchParams.set('config', 'проект с кодом ' + offerCode);
   code.textContent = offerCode;
   requestLink.href = requestUrl.href;
+  requestLink.dataset.enquiryTopic = requestUrl.searchParams.get('config');
 
   if (!context) {
     requestLink.hidden = false;

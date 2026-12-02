@@ -1,7 +1,6 @@
 (() => {
   if (!window.HTMLDialogElement) return;
   const source = '/produktsiya/';
-  const linkSelector = 'a[data-project-enquiry]';
 
   function registerDialog({selector, titleId, title, beforeOpen, onOpen, afterClose}) {
     const dialog = document.createElement('dialog');
@@ -22,11 +21,11 @@
       opener = link;
       if (!dialog.isConnected) document.body.append(dialog);
       heading.textContent = link.hasAttribute('data-kd-cta') ? 'Рассчитать проект' :
-        link.dataset.enquiryForm ? link.textContent.trim() : title;
+        (link.classList.contains('header__cta') ? 'Посчитать проект' : link.dataset.enquiryHeading) || (link.dataset.enquiryForm ? link.textContent.trim() : title);
       beforeOpen?.(body, link);
       dialog.showModal();
       document.documentElement.classList.add('calc-lead-open');
-      onOpen(body);
+      onOpen(body, link);
     });
 
     dialog.querySelector('.calc-lead__close').addEventListener('click', () => dialog.close());
@@ -58,10 +57,38 @@
     echo.hidden = false;
   }
 
-  if (document.querySelector(linkSelector)) {
-    let formPromise;
+  const pageForm = document.querySelector('#cta form[data-lead]');
+  const cardForm = document.querySelector('.rail-project-contact form[data-lead]');
+  const pageTitle = document.querySelector('main h1')?.textContent.trim();
+  const projectLinks = 'a[href="/produktsiya/#cta"], a[href^="/produktsiya/?config="], a[href^="/servis/raschet-proekta/"], [data-project-enquiry], [data-scratch-request]';
+  if (pageForm && !pageForm.id) pageForm.id = 'page-quote';
+
+  for (const link of document.querySelectorAll(projectLinks + ', a[href="#cta"], a[href^="?config="], [data-cta-cfg], [data-partner-apply]')) {
+    if (link.matches('[data-rc-cta], [data-gc-cta], [data-kd-cta], [data-partner-open], [data-enquiry-form]')) continue;
+    const url = new URL(link.getAttribute('href') || location.href, location.href);
+    const local = link.matches('[data-partner-apply], [data-cta-cfg]') ||
+      (url.pathname === location.pathname && url.hash === '#cta' && !link.matches(projectLinks));
+    if (!local && !link.matches(projectLinks)) continue;
+    link.setAttribute('aria-haspopup', 'dialog');
+    const form = local ? pageForm : cardForm;
+    if (form) {
+      link.dataset.enquiryForm = form.id;
+      link.removeAttribute('data-project-enquiry');
+    } else {
+      link.dataset.projectEnquiry = '';
+    }
+    const topic = link.dataset.ctaCfg || url.searchParams.get('config');
+    if (topic) link.dataset.enquiryTopic = topic;
+    if (link.dataset.ctaKind) link.dataset.enquiryKind = link.dataset.ctaKind;
+    link.removeAttribute('data-cta-cfg');
+  }
+
+  function registerSharedForm(selector, title, kind) {
+    if (!document.querySelector(selector)) return;
+    let pending;
+    let loaded;
+    let activeLink;
     async function prepareForm(body) {
-      // Use the same form, consent and attachments as the full enquiry page.
       const response = await fetch(source, {credentials: 'same-origin'});
       if (!response.ok) throw new Error('Form unavailable');
       const template = document.createElement('template');
@@ -69,49 +96,42 @@
       const form = template.content.querySelector('#cta form[data-lead="quote"]');
       if (!form) throw new Error('Form unavailable');
       form.removeAttribute('id');
-      form.classList.remove('cta2__form');
-      form.classList.add('calc-lead__form');
+      form.classList.replace('cta2__form', 'calc-lead__form');
       form.elements.page.value = location.pathname;
-      if (location.pathname === '/' && form.elements.config) form.elements.config.value = '';
-      if (location.pathname !== '/' && location.pathname !== source) {
-        setTopic(form, document.querySelector('#cta [name=config]')?.value || document.querySelector('main h1')?.textContent.trim());
-      }
+      form.dataset.lead = kind;
+      const submit = form.querySelector('[data-lead-submit]');
+      if (kind === 'sample') submit.dataset.leadAction = submit.textContent = 'Запросить образцы';
       body.replaceChildren(form);
       form.dispatchEvent(new CustomEvent('nzmo:lead-init', {bubbles: true}));
       if (!form.dataset.leadReady) throw new Error('Form unavailable');
-      if (body.closest('dialog[open]')) {
-        form.querySelector('[data-lead-contact]').focus({preventScroll: true});
-      }
+      return form;
     }
     registerDialog({
-      selector: linkSelector,
-      titleId: 'project-enquiry-title',
-      title: 'Посчитать проект',
-      onOpen(body) {
-        if (!formPromise) {
-          formPromise = prepareForm(body).catch(() => {
-            body.innerHTML = '<p>Не удалось загрузить форму.</p><a class="btn btn--navy" href="/produktsiya/#cta">Перейти к расчёту</a>';
-            formPromise = null;
-          });
-        } else {
-          body.querySelector('[data-lead-contact]')?.focus({preventScroll: true});
+      selector, titleId: 'shared-enquiry-' + kind, title,
+      async onOpen(body, link) {
+        activeLink = link;
+        try {
+          pending ||= prepareForm(body);
+          const form = loaded || await pending;
+          loaded = form;
+          if (activeLink !== link || !body.closest('dialog[open]')) return;
+          const config = link.dataset.enquiryTopic ||
+            new URL(link.getAttribute('href') || location.href, location.href).searchParams.get('config');
+          const topic = config || (kind === 'sample' ? ['Образцы и выкраска', pageTitle].filter(Boolean).join(' · ') :
+            (location.pathname === '/' ? '' : pageTitle));
+          form.elements.config.value = topic || '';
+          if (topic) setTopic(form, topic);
+          else form.querySelector('[data-config-echo]').hidden = true;
+          form.querySelector('[data-lead-contact]').focus({preventScroll: true});
+        } catch {
+          pending = null;
+          body.innerHTML = '<p role="alert">Не удалось загрузить форму. Закройте окно и попробуйте ещё раз.</p>';
         }
       }
     });
   }
-
-  const cardForm = document.querySelector('.rail-project-contact form[data-lead]');
-  if (cardForm?.id) {
-    // Older entry points now open the same form as the manager card.
-    for (const link of document.querySelectorAll('a[href="#cta"], a[data-cta-cfg]')) {
-      if (link.matches('[data-enquiry-form], [data-project-enquiry], [data-gc-cta], [data-rc-cta]')) continue;
-      link.dataset.enquiryForm = cardForm.id;
-      link.setAttribute('aria-haspopup', 'dialog');
-      if (link.dataset.ctaCfg) link.dataset.enquiryTopic = link.dataset.ctaCfg;
-      if (link.dataset.ctaKind) link.dataset.enquiryKind = link.dataset.ctaKind;
-      link.removeAttribute('data-cta-cfg');
-    }
-  }
+  registerSharedForm('[data-project-enquiry]', 'Посчитать проект', 'quote');
+  registerSharedForm('[data-enquiry-samples]', 'Запросить образцы и выкраску', 'sample');
 
   const registered = new Set();
   const productTrigger = document.querySelector('[data-kdlg] [data-kd-cta]');
@@ -167,8 +187,8 @@
         const kind = link.hasAttribute('data-kd-cta') ? 'quote' : link.dataset.enquiryKind;
         if (kind && submit) {
           form.dataset.lead = kind;
-          submit.textContent = submit.dataset.leadAction = form.dataset.lead === 'engineer'
-            ? 'Запросить консультацию' : selectionField ? 'Отправить параметры на расчёт' : 'Получить расчёт';
+          submit.textContent = submit.dataset.leadAction = ({engineer: 'Запросить консультацию', album: 'Получить альбом', sample: 'Запросить образцы', partner: 'Обсудить сотрудничество', support: 'Отправить вопрос'})[kind] ||
+            link.dataset.enquiryAction || (selectionField ? 'Отправить параметры на расчёт' : 'Получить расчёт');
         }
         form.classList.replace('cta2__form', 'calc-lead__form');
         body.replaceChildren(form);
