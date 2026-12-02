@@ -32,7 +32,6 @@
 }
 
 .cover--journal-illustrated h1 {
-  max-width: 20ch;
   margin: 0;
   font-size: clamp(28px, 2.75vw, 54px);
   hyphens: auto;

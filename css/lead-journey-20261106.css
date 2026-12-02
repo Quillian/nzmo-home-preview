@@ -34,7 +34,7 @@
 .strip__form.lead-form .lead-fields>label:last-child{grid-column:1/-1}
 .lead-next{background:#f3f4f4;color:#1B2D42;padding-bottom:0}
 .lead-next__hero{padding:24px 0 48px;background:#fff}
-.lead-next__hero h1{font:500 clamp(30px,4vw,54px)/1.12 var(--font-display);letter-spacing:-.035em;max-width:1000px;margin:22px 0}
+.lead-next__hero h1{font:500 clamp(30px,4vw,54px)/1.12 var(--font-display);letter-spacing:-.035em;margin:22px 0}
 .lead-next__status{font-size:12px;font-weight:500;letter-spacing:.02em;color:#05445E;display:inline-flex;align-items:center;gap:9px;margin-top:22px}
 .lead-next__status:before{content:'';width:8px;height:8px;background:#D1A250;border-radius:50%}
 .lead-next.is-confirmed .lead-next__status:before{background:#37846a}

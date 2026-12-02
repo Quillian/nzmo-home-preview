@@ -14,7 +14,7 @@
 }
 
 .rv-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
-.rv-heading h1 { margin: 0; }
+.rv-heading h1 { flex: 1 1 auto; align-self: stretch; margin: 0; }
 .rv-actions, .rv-alternatives { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
 .rv-alternatives { gap:3px; }
 .rv-alternatives a { display:grid; place-items:center; min-height:44px; padding:0 9px; border-radius:20px; }

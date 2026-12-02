@@ -179,7 +179,10 @@ mark.todo{background:var(--ochre-100);color:var(--ochre-800);border-bottom:2px d
 .cover__scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,20,32,.94) 0%,rgba(11,20,32,.6) 48%,rgba(11,20,32,.26) 100%)}
 .cover__in{position:relative;width:100%;max-width:var(--container);margin:0 auto;padding:88px var(--gutter) 44px}
 .cover--page .cover__in{padding-top:40px}
-.cover h1{color:var(--white);max-width:18em;margin-top:22px}
+/* Page titles wrap at the edge of their text area. */
+#work-area h1{text-wrap:wrap}
+h1 .product-name{white-space:nowrap}
+.cover h1{color:var(--white);margin-top:22px}
 .cover .lead{margin-top:20px;font-size:clamp(17px,1.3vw,23px);line-height:1.45;color:var(--on-deep-muted);max-width:32em}
 .cover .btn-row{margin-top:32px}
 .cover__meta{margin-top:44px;padding-top:18px;border-top:1px solid var(--on-deep-hair);display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;font-family:var(--font-tech);font-size:13px;color:rgba(255,255,255,.78)}
@@ -188,7 +191,6 @@ mark.todo{background:var(--ochre-100);color:var(--ochre-800);border-bottom:2px d
 .cover .chips li,.section--deep .chips li,.section--navy .chips li{border-color:rgba(255,255,255,.34);color:rgba(255,255,255,.86)}
 .viz{display:inline-flex;align-items:center;height:24px;padding:0 9px;border:1px solid rgba(255,255,255,.42);border-radius:var(--radius);font-family:var(--font-tech);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);background:rgba(11,20,32,.35)}
 .page-head{background:var(--surface-page);padding:0 0 56px}
-.page-head h1{max-width:960px}
 .page-head .lead{margin-top:16px;font-size:18px;max-width:720px}
 .page-head .btn-row{margin-top:28px}
 .page-head--white{background:var(--white)}
