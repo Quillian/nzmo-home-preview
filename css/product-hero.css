@@ -1,0 +1,40 @@
+.cover__meta--offer {
+  column-gap: 16px;
+  font-family: var(--font-text);
+}
+.cover__meta--offer .price--hero {
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  align-items: baseline;
+}
+.cover__meta--offer .kinds__tag.is-stock {
+  color: var(--white);
+  background: var(--ochre-800);
+  box-shadow: inset 0 0 0 1px var(--ochre-500);
+}
+
+.page-head .cover__meta--offer, .gs-summary .cover__meta--offer {
+  border-color: var(--border-hair);
+  color: var(--text-strong);
+}
+.gs-summary .btn-row { margin-top: 32px; }
+.gs-summary .btn-row .btn { margin-bottom: 0; }
+.gs-grid > figure { grid-column: 2; grid-row: 1; }
+.gs-grid > .gs-summary { grid-column: 1; grid-row: 1; }
+.gs-summary p.lead { margin: 0; }
+.gs-summary .gs-offer-note { margin: 12px 0 0; }
+.gs-options-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 20px 0; }
+@media (max-width: 760px) {
+  .gs-grid > figure, .gs-grid > .gs-summary { grid-column: auto; grid-row: auto; }
+}
+
+@media (max-width: 600px) {
+  .cover .t-display--long-word {
+    font-size: clamp(22px, 6.5vw, 36px);
+    hyphens: manual;
+  }
+}

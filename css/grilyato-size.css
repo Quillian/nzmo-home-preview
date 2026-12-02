@@ -15,23 +15,3 @@
 
 .gs-selection-note { margin:12px 0 }
 [data-custom-cell] .kd__stage .kd__fig, [data-custom-cell] .kd__tabs, [data-custom-cell] .kd__panes { visibility:hidden }
-
-
-.cover__meta--offer {
-  column-gap: 16px;
-  font-family: var(--font-text);
-}
-.cover__meta--offer .price--hero {
-  width: auto;
-  height: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  backdrop-filter: none;
-  align-items: baseline;
-}
-.cover__meta--offer .kinds__tag.is-stock {
-  color: var(--white);
-  background: var(--ochre-800);
-  box-shadow: inset 0 0 0 1px var(--ochre-500);
-}
