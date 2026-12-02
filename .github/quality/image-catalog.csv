@@ -5660,17 +5660,17 @@ img/maf-20261109/nzmaf-uryup-gazeta-1200.webp,b11eab2543f9a741614a0868a3d3727659
 img/maf-20261109/nzmaf-uryup-gazeta-600.webp,b05a258a31b6542e3f99756f90d466248ee2bae66ae762a9d7a4fab80b74c14f,46978,0,,,0,0
 img/maf-20261110/biatlon-1440.webp,fd2add1ff61ce99225fe466ac4803c1c51b22fdd8e6bcb7a481db891350c4783,103940,1,maf/skulptury/index.html,"«Биатлонист», Ханты-Мансийск",0,0
 img/maf-20261110/biatlon-420.webp,1fe0edb156e22fe519a88379897cc9f44eaef8c7536ed577110dfb11eb11a1da,14006,1,maf/skulptury/index.html,,0,1
-img/maf-20261110/biatlon-cover-1440.webp,75df64d6b39b8d2370a950d766a6ef20d4ee39247d497768c35219af502b4c4c,129518,1,maf/skulptury/index.html,Стальная скульптура «Биатлонист» в Ханты-Мансийске,0,0
-img/maf-20261110/biatlon-cover-1920.webp,259a7a859f33bea096d3a6476bef8d1a733c38210fd7bfc9b6ff6d149bb1fbf7,181462,1,maf/skulptury/index.html,Стальная скульптура «Биатлонист» в Ханты-Мансийске,0,0
-img/maf-20261110/biatlon-cover-640.webp,895c18b259981b598c7ffb4148e7aeef409084136168e218efd55385f7d1e375,40766,1,maf/skulptury/index.html,Стальная скульптура «Биатлонист» в Ханты-Мансийске,0,0
-img/maf-20261110/biatlon-cover-960.webp,8fd5d791005b759b282987a5f1150c00268915dac992d4178d64555c0d08cd17,74874,1,maf/skulptury/index.html,Стальная скульптура «Биатлонист» в Ханты-Мансийске,0,0
+img/maf-20261110/biatlon-cover-1440.webp,75df64d6b39b8d2370a950d766a6ef20d4ee39247d497768c35219af502b4c4c,129518,0,,,0,0
+img/maf-20261110/biatlon-cover-1920.webp,259a7a859f33bea096d3a6476bef8d1a733c38210fd7bfc9b6ff6d149bb1fbf7,181462,0,,,0,0
+img/maf-20261110/biatlon-cover-640.webp,895c18b259981b598c7ffb4148e7aeef409084136168e218efd55385f7d1e375,40766,0,,,0,0
+img/maf-20261110/biatlon-cover-960.webp,8fd5d791005b759b282987a5f1150c00268915dac992d4178d64555c0d08cd17,74874,0,,,0,0
 img/maf-20261110/biatlon-detail-card.webp,4fcc898cffe4b69bb4fe9c4d6eeff8f06b75a12918278b34d11d52b463d12750,32222,1,maf/skulptury/index.html,"«Биатлонист», Ханты-Мансийск",0,0
 img/maf-20261110/biatlon-detail-detail.webp,b0e5fa25a9ddc76cd3bcd2f854b5cfb95fa1b8b7de4aa0a1c3c212d393a4fb01,98414,1,maf/skulptury/index.html,"«Биатлонист», Ханты-Мансийск",0,0
 img/maf-20261110/gazeta-1440.webp,33ac74148d631f5ea35b93ff7703ecfa0d360d0d545499c789c13f574236e09a,256422,1,maf/skulptury/index.html,"«Урюпинская газета», Урюпинск",0,0
 img/maf-20261110/gazeta-420.webp,15d50a57aff15b85c15dcd73b4e11573a206929b09fc6db5895ac904a19e0725,23890,1,maf/skulptury/index.html,,0,1
 img/maf-20261110/geometka-1440.webp,702313793a7f18f9a1019d2ef147df70cf411e781e4a8cfbd77471555f9af6a7,422702,1,maf/skulptury/index.html,"«Геометка» и шар, Новосибирск",0,0
 img/maf-20261110/geometka-420.webp,81df7c797cee6aaeff83ddae2367b43cb8ccb665f221e56b20ed72f71c7fbb95,32742,1,maf/skulptury/index.html,,0,1
-img/maf-20261110/geometka-cover-1280.webp,4c454545d3cbb34f952de58461e67c1db0a667c2fe1203b8bb2d77946c45664e,248458,1,maf/skulptury/index.html,,0,0
+img/maf-20261110/geometka-cover-1280.webp,4c454545d3cbb34f952de58461e67c1db0a667c2fe1203b8bb2d77946c45664e,248458,0,,,0,0
 img/maf-20261110/geometka-cover-1920.webp,55d5b0ff927faa640d4ba3824ac8c19f5f3ab247c62e7df3cb70d9642a35cda1,518112,0,,,0,0
 img/maf-20261110/geometka-cover-640.webp,96d4412157ae0fac09a0a4e4b6b49fef1fdc81a66dbeb7049283bd58baa28ef6,67878,0,,,0,0
 img/maf-20261110/geometka-cover-896.webp,bbaa4b4d7930fb6488e912c19f092f57155bdb256243a5a56aa5fa5749f30e44,102272,0,,,0,0
@@ -5700,6 +5700,12 @@ img/maf-20261110/tomat-katalog-360.webp,f960228a14831537ccb5da0f7be4f46dfde3b859
 img/maf-20261110/tomat-katalog-800.webp,fa47e3221a0bb7f798054bd77736eda311a4671135e6c2069e3dd805923b5dc2,167550,1,maf/skulptury/index.html,"«Томат», Сызрань",0,0
 img/maf-20261110/tomat-river-card.webp,62d8e2b15ff02ad5b1b0d8e7b3c0d2fd9b9e2332eabe9b84c4cd88085e8bccf1,93990,1,maf/skulptury/index.html,«Томат» на набережной в Сызрани,0,0
 img/maf-20261110/tomat-river-detail.webp,d5a9c23a4bc4754da8d126d715767d74c918b0810377bcacdf8073ae37056272,499252,1,maf/skulptury/index.html,«Томат» на набережной в Сызрани,0,0
+img/maf-20261202/yugorskiy-biatlonist-1440.webp,7d0363cd8218b8b7768690040c338b1f490397852fe1f80be787021fd5c804e3,76140,1,maf/skulptury/index.html,,0,0
+img/maf-20261202/yugorskiy-biatlonist-640.webp,ec9bf5c99f99d470566d2bb39657fecaff9f5b7fd319e8806f06f0a2d7dcfa79,24214,1,maf/skulptury/index.html,,0,0
+img/maf-20261202/yugorskiy-biatlonist-960.webp,307bf9fadb40db798ead85e7ba8a4ca009943cdf8bb4799270ee29e0bc47936b,43176,1,maf/skulptury/index.html,,0,0
+img/maf-20261202/yugorskiy-biatlonist-panorama-1280.webp,d8f531e5b0aa174dda9002505675cf1a8b7d67c645b1849a4beb49c037405273,64810,1,maf/skulptury/index.html,Скульптура «Югорский биатлонист» из нержавеющей стали в Ханты-Мансийске,0,0
+img/maf-20261202/yugorskiy-biatlonist-panorama-1920.webp,b04dcda4822a9fbf683e339b2553a209181b133e1555a5aa028328d7146330f7,113198,1,maf/skulptury/index.html,Скульптура «Югорский биатлонист» из нержавеющей стали в Ханты-Мансийске,0,0
+img/maf-20261202/yugorskiy-biatlonist-panorama-2688.webp,605eb2a745a2616bda32e377796968bf90783471abc532ef5f692661fef5dc24,177446,1,maf/skulptury/index.html,Скульптура «Югорский биатлонист» из нержавеющей стали в Ханты-Мансийске,0,0
 img/maf-800-clean.png,7d271bbecb1aabf3878080252158aae3f383ed20c17b2939d84d4df73cbd0106,526718,0,,,0,0
 img/mn-armstrong-t24-1400.webp,27b10c22b87ccde8a21ee754829faaf3ff9e4809992b256069bc4627e6bec251,247206,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
 img/mn-armstrong-t24-720.webp,5d37838961bfe1e00bb59d9956e420528ee4839349f3294239f880a2d3f377b9,61384,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135

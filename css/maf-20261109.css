@@ -148,15 +148,27 @@
   .maf-photo:hover img { transform: none; }
 }
 
-.sculpture-cover {background:#142639;isolation:isolate}
-.sculpture-cover .cover__img {left:auto;right:0;width:59%;object-position:50% 46%}
-.sculpture-cover .cover__scrim {background:linear-gradient(90deg,#142639 38%,rgba(20,38,57,.96) 41%,rgba(20,38,57,.5) 52%,rgba(20,38,57,.02) 70%),linear-gradient(0deg,rgba(12,25,39,.42),transparent 55%)}
-@media (max-width:700px) {
- .sculpture-cover .cover__img {width:100%;height:clamp(220px,65vw,320px);object-position:50% 40%}
- .sculpture-cover .cover__scrim {background:linear-gradient(180deg,transparent 0,transparent calc(clamp(220px,65vw,320px) - 55px),#142639 clamp(220px,65vw,320px))}
- .sculpture-cover .cover__in {padding-top:clamp(215px,63vw,310px)}
+.sculpture-cover {
+  background: #142639;
+  min-height: clamp(490px, 43vw, 840px);
+  isolation: isolate;
 }
-
-@media (min-width:701px) {
- .sculpture-cover :is(.t-display,.lead) {max-width:54%}
+.sculpture-cover .cover__img { object-position: 80% 47%; opacity: 1; }
+.sculpture-cover .cover__scrim {
+  background: linear-gradient(90deg, rgba(16, 32, 49, .94), rgba(16, 32, 49, .77) 31%, rgba(16, 32, 49, .30) 51%, transparent 65%),
+              linear-gradient(0deg, rgba(16, 32, 49, .45), transparent 25%);
+}
+@media (min-width: 961px) {
+  .sculpture-cover :is(.t-display, .lead, .cover__meta) { max-width: 48%; }
+}
+@media (max-width: 960px) {
+  .sculpture-cover { display: block; min-height: 0; }
+  .sculpture-cover picture { display: block; position: relative; }
+  .sculpture-cover .cover__img { display: block; position: static; width: 100%; height: auto; }
+  .sculpture-cover picture::after {
+    content: ""; position: absolute; inset: auto 0 0; height: 23%;
+    background: linear-gradient(transparent, #142639);
+  }
+  .sculpture-cover .cover__scrim { display: none; }
+  .sculpture-cover .cover__in { padding-top: 12px; }
 }
