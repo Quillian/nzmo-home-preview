@@ -151,20 +151,20 @@ test('MAF gallery only browses project photos and shares the product layout',asy
   await expect(page).toHaveURL(/\/maf\/skulptury\/$/);
   await expect(page.locator('.cover.cover--page h1')).toBeVisible();
   await expect(page.locator('#izdeliya .k3__card')).toHaveCount(4);
-  await expect(page.locator('#raboty [data-stage-thumb]')).toHaveCount(19);
+  await expect(page.locator('#raboty [data-stage-thumb]')).toHaveCount(17);
   await expect(page.locator('#raboty + #dostavka .maf-delivery__offer')).toBeVisible();
   await expect(page.locator('a[href="/maf/gorodskaya-mebel/"]')).toHaveCount(0);
   await expect(page.locator('#dostavka')).toContainText('0 ₽');
   const gallery = page.locator('#raboty');
   await expect(gallery.locator('a, button:not([data-stage-thumb],[data-stage-prev],[data-stage-next])')).toHaveCount(0);
   await gallery.getByRole('button', {name:'Предыдущий объект'}).click();
-  await expect(gallery.locator('[data-stage-count]')).toHaveText('19 / 19');
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('17 / 17');
   await gallery.getByRole('button', {name:'Следующий объект'}).click();
-  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 19');
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 17');
   await gallery.locator('[data-stage]').press('ArrowRight');
   await expect(gallery.locator('[data-stage-title]')).toHaveText('Фонтан с «Геометкой»');
   await gallery.locator('[data-stage-thumb]').first().click();
-  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 19');
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 17');
 });
 test('product pages share delivery reviews enquiry FAQ order',async()=>{
   const fs=require('node:fs'),path=require('node:path');

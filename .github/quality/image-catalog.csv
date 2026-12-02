@@ -5666,8 +5666,8 @@ img/maf-20261110/biatlon-cover-640.webp,895c18b259981b598c7ffb4148e7aeef40908413
 img/maf-20261110/biatlon-cover-960.webp,8fd5d791005b759b282987a5f1150c00268915dac992d4178d64555c0d08cd17,74874,0,,,0,0
 img/maf-20261110/biatlon-detail-card.webp,4fcc898cffe4b69bb4fe9c4d6eeff8f06b75a12918278b34d11d52b463d12750,32222,0,,,0,0
 img/maf-20261110/biatlon-detail-detail.webp,b0e5fa25a9ddc76cd3bcd2f854b5cfb95fa1b8b7de4aa0a1c3c212d393a4fb01,98414,0,,,0,0
-img/maf-20261110/gazeta-1440.webp,33ac74148d631f5ea35b93ff7703ecfa0d360d0d545499c789c13f574236e09a,256422,1,maf/skulptury/index.html,"«Урюпинская газета», Урюпинск",0,0
-img/maf-20261110/gazeta-420.webp,15d50a57aff15b85c15dcd73b4e11573a206929b09fc6db5895ac904a19e0725,23890,1,maf/skulptury/index.html,,0,1
+img/maf-20261110/gazeta-1440.webp,33ac74148d631f5ea35b93ff7703ecfa0d360d0d545499c789c13f574236e09a,256422,0,,,0,0
+img/maf-20261110/gazeta-420.webp,15d50a57aff15b85c15dcd73b4e11573a206929b09fc6db5895ac904a19e0725,23890,0,,,0,0
 img/maf-20261110/geometka-1440.webp,702313793a7f18f9a1019d2ef147df70cf411e781e4a8cfbd77471555f9af6a7,422702,0,,,0,0
 img/maf-20261110/geometka-420.webp,81df7c797cee6aaeff83ddae2367b43cb8ccb665f221e56b20ed72f71c7fbb95,32742,0,,,0,0
 img/maf-20261110/geometka-cover-1280.webp,4c454545d3cbb34f952de58461e67c1db0a667c2fe1203b8bb2d77946c45664e,248458,0,,,0,0
@@ -5725,7 +5725,7 @@ img/maf-portfolio/panno-palatka.webp,1a5e931d017092a2bac81fcc06aa7838c6681fd4b0f
 img/maf-portfolio/polirovannaya-stal.webp,85de42f53c396ce9bb2a57925fe8038a9049d6a4d6ff788956a03c29e812b2fc,83506,0,,,0,0
 img/maf-portfolio/skulptura-semya.webp,e90d770ab27ca6a23774c1cf58c651147374079a5b74f50dc9d76b47182880d0,112312,1,maf/skulptury/index.html,Семья — Анапа. Скульптурная группа у родильного дома,0,0
 img/maf-portfolio/soldat-bronza-faktura.webp,1430a6969a637e1d12c36b4aa94a194812b7b2bc34e9de4de3480077be0a627b,21092,0,,,0,0
-img/maf-portfolio/soldat-novogorny-arhiv.webp,c192a8dd34ec306d8249d5e2ec2f5c18015eb24b060f495fc4356cb6335cf0d0,51846,1,maf/skulptury/index.html,"Бронзовый памятник, Новогорный | Готовая бронзовая фигура солдата с птицей, Новогорный",0,1
+img/maf-portfolio/soldat-novogorny-arhiv.webp,c192a8dd34ec306d8249d5e2ec2f5c18015eb24b060f495fc4356cb6335cf0d0,51846,1,maf/skulptury/index.html,"Готовая бронзовая фигура солдата с птицей, Новогорный",0,0
 img/maf-portfolio/soldat-patina-v-tsekhe.webp,834e0c1d66dc5daf1a46c86596bb6cbd364213596290ed5f6565c0ba81ed0c9d,129504,1,maf/skulptury/index.html,Бронзовая фигура солдата с птицей после патинирования в цехе,0,0
 img/maf-portfolio/soldat-posle-patiny-small.webp,ed7a6987564235c083dd46ef29ac5ee99c506bffe8883f6b93cd9b74af2a1f1d,45518,0,,,0,0
 img/maf-portfolio/soldat-posle-patiny.webp,4222754ea8da8720311490d00ca3b766fdce5ca2e411fd9eff3d4395391908e8,185346,0,,,0,0
@@ -6493,7 +6493,7 @@ img/portfolio-project-sportivnaya-1-800.webp,aac40ab61038ca4011c6f2f1555aaf47ce8
 img/portfolio-project-sportivnaya-2-1600.webp,738a0efb1bf389956c89be68ef39095b1c7d55291b9deddd5170286277bc2a1a,145472,1,obekty/index.html,Силуэт спортсмена в облицовке,0,0
 img/portfolio-project-sportivnaya-2-360.webp,138a41e67e5270a454621ca5cb2ad1b1fc4b5e9887b5b148fa1cc1a3e79f2cf1,15070,1,obekty/index.html,,0,1
 img/portfolio-project-sportivnaya-2-800.webp,1bddd9da9a4ba102d7129aef7f99461521dc4842656d664676b3e00e99036d37,46018,1,obekty/index.html,Силуэт спортсмена в облицовке,0,0
-img/portfolio-project-stela-uryupinsk-dec02-1-1600.webp,99105d0a2aac5ce928d6d5acc76f8b6823fa4f3daaa6333989143676b759d9b2,274278,2,maf/skulptury/index.html | obekty/index.html,Стела с фразами об Урюпинске — Урюпинск. Ажурные надписи на изогнутом металле,0,0
+img/portfolio-project-stela-uryupinsk-dec02-1-1600.webp,99105d0a2aac5ce928d6d5acc76f8b6823fa4f3daaa6333989143676b759d9b2,274278,2,maf/skulptury/index.html | obekty/index.html,Стела «Урюпинская газета» с ажурными надписями на площади в Урюпинске | Стела с фразами об Урюпинске — Урюпинск. Ажурные надписи на изогнутом металле,0,0
 img/portfolio-project-stela-uryupinsk-dec02-1-360.webp,0d9c8eac96a9a00e1289c648436ef61970ce89f00a0a2eff454338d4161a3cbc,12966,1,maf/skulptury/index.html,,0,1
 img/portfolio-project-stela-uryupinsk-dec02-1-800.webp,e04e04ea9d7514f282ec773684930d27f7390f43573009feb79b833f198ec5cf,54182,1,obekty/index.html,"Стела с фразами об Урюпинске — Урюпинск. Ажурные надписи на изогнутом металле | Стела с фразами об Урюпинске, Урюпинск",0,0
 img/portfolio-project-stihiya-1-1600.webp,8a9b6def1fb8b277cfcf545addd487a5b87cc5407ce2877afcb4ae955e44fef3,235500,2,o-zavode/index.html | obekty/index.html,Музыкальная школа «Стихия» · Новосибирск | Реечная облицовка стены в музыкальной школе,0,0
