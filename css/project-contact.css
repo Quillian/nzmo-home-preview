@@ -75,11 +75,12 @@
 }
 
 .rail-project-contact__person--close { overflow: hidden; }
+.rail-project-contact__person--close img { height: calc(100% - 106px); }
 @media (min-width: 761px) and (max-width: 1000px) {
   .rail-project-contact__person--close img {
     left: 0;
     width: 100%;
-    height: calc(100% - 108px);
+    height: calc(100% - 98px);
     object-fit: cover;
   }
 }
