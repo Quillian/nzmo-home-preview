@@ -1,0 +1,23 @@
+.wall-solutions__row {
+  display: grid;
+  gap: clamp(18px, 3vw, 48px);
+  align-items: start;
+}
+.wall-solutions__row + .wall-solutions__row {
+  margin-top: clamp(38px, 5vw, 80px);
+  border-top: 1px solid #1b2d4229;
+  padding-top: clamp(28px, 3.5vw, 56px);
+}
+.wall-solutions__row--spaces { grid-template-columns: 1.413fr .787fr; }
+.wall-solutions__row--details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wall-solutions__row--interiors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wall-solutions figure { margin: 0; min-width: 0; }
+.wall-solutions figure img { display: block; width: 100%; height: auto; }
+.wall-solutions figcaption { margin-top: 16px; }
+.wall-solutions h3 { font: 520 clamp(19px, 2vw, 28px)/1.2 Bounded, sans-serif; margin: 0; }
+.wall-solutions figcaption p { margin: 8px 0 0; max-width: 52ch; line-height: 1.45; }
+@media (max-width: 680px) {
+  .wall-solutions__row { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .wall-solutions__row--interiors figure { display: grid; grid-template-columns: 56% minmax(0, 1fr); align-items: end; gap: 16px; }
+  .wall-solutions__row--interiors figcaption { margin: 0; }
+}

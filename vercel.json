@@ -289,16 +289,6 @@
       "permanent": true
     },
     {
-      "source": "/obekty/ecco",
-      "destination": "/obekty/#project-ecco",
-      "permanent": true
-    },
-    {
-      "source": "/obekty/ecco/",
-      "destination": "/obekty/#project-ecco",
-      "permanent": true
-    },
-    {
       "source": "/obekty/dns",
       "destination": "/obekty/#project-dns",
       "permanent": true
