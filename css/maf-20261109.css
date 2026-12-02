@@ -158,8 +158,9 @@
   .sculpture-cover .cover__in { padding-top: 12px; }
 }
 
-#izdeliya .k3__ph.maf-photo { aspect-ratio: 17 / 19; height: auto; overflow: hidden; }
-#izdeliya .k3__ph.maf-photo img { object-fit: cover; }
+#izdeliya .k3__ph.maf-photo { aspect-ratio: 4 / 3; height: auto; overflow: hidden; }
+#izdeliya .k3__ph.maf-photo { background: var(--product-preview-bg); }
+#izdeliya .k3__ph.maf-photo img { object-fit: contain; }
 #raboty .filmstrip--scroll { display: flex; }
 #raboty .filmstrip .lb { white-space: normal; line-height: 1.25; }
 

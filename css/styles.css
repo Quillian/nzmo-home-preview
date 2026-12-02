@@ -481,8 +481,6 @@ button.svc__btn{background:transparent;font-family:inherit;line-height:inherit;c
 @media (max-width:480px){.terms{grid-template-columns:1fr}.terms>div+div{border-left:0;border-top:1px solid var(--border-hair)}}
 
 /* Виды системы рендерами (грильято, рейка), 15.10.2026 */
-.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.kinds--3,.kinds--6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kinds__i{display:flex;flex-direction:column;gap:8px;color:var(--text-body)}
 a.kinds__i:hover{color:var(--text-body)}a.kinds__i:hover .kinds__t{color:var(--ochre-800)}
 .kinds__ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:var(--product-preview-bg)}
@@ -504,8 +502,7 @@ a.kinds__i:hover .kinds__ph img{transform:scale(1.04)}
 .kinds-vs ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .kinds-vs li::before{content:"— ";color:var(--ochre-800)}
 .kinds-vs__vs{position:absolute;left:50%;top:calc(31% - 24px);z-index:2;transform:translateX(-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy-800);color:var(--white);font-family:var(--font-display);font-size:16px}
-@media (max-width:1100px){.kinds,.kinds--3,.kinds--6{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.kinds,.kinds--3,.kinds--6,.kinds-vs{grid-template-columns:1fr}.kinds__t{min-height:0}.kinds-vs__vs{display:none}}
+@media (max-width:640px){.kinds-vs{grid-template-columns:1fr}.kinds__t{min-height:0}.kinds-vs__vs{display:none}}
 /* одиночный раздел меню: фото на всю панель, подпись поверх снизу (без блока ссылок) */
 @media (min-width:1280px){.mega2__tile--solo{flex:1;min-height:320px}}
 .mega2__tile--solo::after{background:linear-gradient(0deg,rgba(11,20,32,.78) 0%,rgba(11,20,32,.25) 38%,rgba(11,20,32,0) 60%)}
@@ -529,10 +526,7 @@ a.kinds__i:hover .kinds__ph img{transform:scale(1.04)}
 .mega2__ic{width:40px;height:40px}
 
 /* ---------- Виды с попапом (15.10.2026) */
-.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.k3.kinds--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.k3.kinds--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.k3.kinds--2 .k3__ph{aspect-ratio:2 / 1;background:var(--product-preview-bg)}
+.kinds,.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .clean-air-visual{container-type:size;display:grid;place-items:center}
 .k3.kinds--2 .clean-air-visual img,.kd__fig.clean-air-visual img{width:min(100cqw,133.333cqh);height:auto;aspect-ratio:4/3;object-fit:contain}
 .clean-air-visual--supply img{clip-path:polygon(13.9% 64%,24% 43%,25.5% 32%,55% 7%,76% 14%,81% 36%,78% 53%,85.5% 64%,50% 93%)}
@@ -612,14 +606,14 @@ path.kd-sec{fill:none;stroke-width:3}
 .kd-dim line{stroke:var(--ochre-700);stroke-width:1}
 .kd-dim text,.kd-note{fill:var(--text-strong);font-size:12px}
 .kd-note{fill:var(--text-muted);font-size:11px}
-@media (max-width:1100px){.k3,.k3.kinds--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.kinds,.k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .kd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
   .kd__in{grid-template-columns:1fr;max-height:100dvh;overflow-y:auto}
   .kd__stage{aspect-ratio:4/3;flex:none}
   .kd__info{overflow:visible;padding:22px 18px 28px}
 }
-@media (max-width:640px){.k3,.k3.kinds--4,.k3.kinds--2{grid-template-columns:1fr}.k3__more{opacity:1;transform:none}}
+@media (max-width:640px){.kinds,.k3{grid-template-columns:1fr}.k3__more{opacity:1;transform:none}}
 .kd [hidden]{display:none!important}
 @media (max-width:900px){.kd__dims text{font-size:38px;stroke-width:8px}.kd__dims line{stroke-width:3.5}.kd__dims circle{r:5}}
 /* Список городов под картой поставок — текстом для людей и ИИ-ботов (19.10.2026) */
@@ -901,9 +895,6 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 .asm--side .asm__parts{grid-template-columns:1fr;margin-top:0}
 .asm--side .asm__ov img{max-height:none}
 @media (max-width:900px){.asm--side{grid-template-columns:1fr}.asm--side .asm__parts{grid-template-columns:1fr 1fr}}
-.kinds--5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:1100px){.kinds--5{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.kinds--5{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.kinds--5 .kinds__t{font-size:16px;hyphens:auto;overflow-wrap:anywhere}}
 /* «Из чего состоит», ред. 3 (21.10.2026): узлы — круглые «линзы», как выноски-кружки на общем виде; без квадратных рамок */
 .asm .asm__ov{padding:0;border:0;background:none}
 .asm .asm__parts{gap:28px 20px}
@@ -1019,8 +1010,6 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 @media (max-width:640px){#proekty.objects .stage__scrim{background:linear-gradient(to top,rgba(12,19,28,.89),rgba(12,19,28,.77) 33%,rgba(12,19,28,.64) 49%,transparent 72%)}}
 
 /* Selection cards for documented configurations with no comparable product photographs. */
-.k3--spec .k3__card{padding:18px;border:1px solid var(--border-soft);border-radius:10px;background:var(--white)}
-.k3--spec .k3__card:hover,.k3--spec .k3__card:focus-visible{border-color:var(--navy-900)}
 .k3--spec .k3__t{margin-top:0}
 .k3--spec .k3__f{font-size:14px}
 .kd.kd--spec{width:min(620px,calc(100vw - 32px));height:auto}
