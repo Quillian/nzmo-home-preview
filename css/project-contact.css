@@ -73,3 +73,16 @@
   .rail-project-contact__actions .btn { min-width: 0; padding: 10px 6px; white-space: normal; font-size: 14px; line-height: 1.25; text-align: center; }
   .rail-project-contact__phone { font-size: clamp(14px, 4vw, 17px); }
 }
+
+.rail-project-contact__person--close { overflow: hidden; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .rail-project-contact__person--close img {
+    left: 0;
+    width: 100%;
+    height: calc(100% - 108px);
+    object-fit: cover;
+  }
+}
+@media (max-width: 760px) {
+  .rail-project-contact__person--close img { height: auto; }
+}
