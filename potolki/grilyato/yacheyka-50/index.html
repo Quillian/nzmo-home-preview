@@ -27,9 +27,10 @@
 <link rel="stylesheet" href="/css/grilyato-size.css?v=b1d7fa80">
 <script defer src="/js/ral.js?v=5654c712"></script>
 <script defer src="/js/grilyato-selection.js?v=e01816e9"></script>
-<script defer src="/js/project-enquiry.js?v=11e4ba29"></script>
+<script defer src="/js/project-enquiry.js?v=de5917cc2e"></script>
 <link rel="stylesheet" href="/css/linear-lights.css?v=8de76cc1">
 <link rel="stylesheet" href="/css/product-hero.css?v=0af2024a">
+<link rel="stylesheet" href="/css/project-contact.css?v=bb5d6c2c48">
 </head>
 <body>
 <header class="header">
@@ -553,20 +554,28 @@
     </div>
   </div>
 </dialog>
-<section class="section cta2" id="cta">
-  <div class="container cta2__in">
-    <div class="cta2__l">
-      <div class="kicker"><span class="n"></span><span class="l">Заявка</span></div>
-      <h2 class="cta2__t">Получите расчёт</h2>
-      <p class="cta2__lead">Уточним задачу и подготовим КП: комплектация, стоимость и сроки.</p>
-      <ul class="cta2__acc">
-        <li><b>Цена завода</b> без посредников, фиксируем её в договоре</li>
-        <li><b>Надёжно</b> гарантия 5 лет</li>
-        <li><b>Доставка по России</b> в жёсткой упаковке</li>
-        <li><b>Свой конструкторский отдел</b> проверит узлы под ваш объект</li>
-      </ul>
-    </div>
-<form id="page-quote" class="form lead-form lead-form--compact lead-form--result cta2__form" data-lead="quote" data-lead-v2 action="/spasibo/" method="post" novalidate>
+<section class="section rail-project-contact" id="cta" aria-labelledby="project-contact-heading">
+  <div class="container">
+    <div class="rail-project-contact__grid">
+      <figure class="rail-project-contact__person rail-project-contact__person--close">
+        <img src="/img/team/aleksey-pchelintsev-chest.webp?v=8d0b3ef590" alt="Алексей Пчелинцев" width="960" height="836" loading="lazy" decoding="async">
+        <figcaption><strong>Алексей Пчелинцев</strong><span>Руководитель проекта</span></figcaption>
+      </figure>
+      <div class="rail-project-contact__body">
+        <h2 class="t-2" id="project-contact-heading">Рассчитаем Грильято 50 × 50 мм</h2>
+        <p class="lead">Пришлите план или укажите площадь потолка. Подберу систему и крепления, рассчитаю комплект и уточню срок поставки.</p>
+        <dl class="rail-project-contact__terms">
+          <div><dt>Цена завода</dt><dd>Заказываете напрямую. Цену фиксируем в договоре.</dd></div>
+          <div><dt>Гарантия 5 лет</dt><dd>На изделия производства НЗМО.</dd></div>
+          <div><dt>Доставка по России</dt><dd>Отправляем изделия в жёсткой упаковке.</dd></div>
+          <div><dt>Свой конструкторский отдел</dt><dd>Проверим чертежи и узлы для вашего объекта.</dd></div>
+        </dl>
+        <div class="rail-project-contact__actions">
+          <button type="button" class="btn btn--navy" data-enquiry-form="page-quote" aria-haspopup="dialog">Посчитать проект</button>
+          <a class="rail-project-contact__phone" href="tel:+79607901607">+7 (960) 790-16-07</a>
+        </div>
+      </div>
+      <div hidden><form id="page-quote" class="form lead-form lead-form--compact lead-form--result cta2__form" data-lead="quote" data-lead-v2 action="/spasibo/" method="post" novalidate>
   <input type="hidden" name="page" value="/potolki/grilyato/yacheyka-50/"><input type="hidden" name="config" value="грильято классический, ячейка 50 × 50">
   <label><span data-contact-label>Телефон или email</span><input name="contact" data-lead-contact type="text" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="160" required placeholder="+7 999 123-45-67"></label>
   <details class="lead-preferences">
@@ -588,7 +597,9 @@
   <p class="lead-status" data-lead-status role="status" hidden></p>
   <button type="submit" class="btn btn--navy lead-submit" data-lead-submit data-lead-action="Получить расчёт" disabled>Получить расчёт</button>
   <noscript><p class="lead-preview">Позвоните нам: <a href="tel:+73832349152">+7 (383) 234-91-52</a>.</p></noscript>
-</form>  </div>
+</form></div>
+    </div>
+  </div>
 </section>
 <section class="section section--page" id="faq">
   <div class="container">

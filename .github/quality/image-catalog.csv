@@ -6973,32 +6973,36 @@ img/t24_wool-800.webp,5e75ad0409aeb10697d8cffaa6572db60da1e2fd87ed487a924c84757d
 img/t24_wool_interior_20261105-1400.webp,68d99f06c46e7b7ee124f41b728522197f6c444887479339e02446a13f743316,77884,0,,,0,0
 img/t24_wool_interior_20261105-800.webp,647a81cc30b546850ad5cc4f5db28cf93506d9b9d6887fc3d9e719cd9e58ff98,31020,0,,,0,0
 img/team-nzmo-2026-1920.webp,fa0430c4fa1779766612202fc33f40e8e86d5feff64bf9aecce1344f158bb2d8,150342,0,,,0,0
-img/team/aleksey-pchelintsev-chest.webp,8d0b3ef590c436bf688773a89e4b8eeba6970060bc0602596245b48fab0ac481,103234,1,potolki/reechnye/index.html,Алексей Пчелинцев,0,0
+img/team/aleksey-pchelintsev-chest.webp,8d0b3ef590c436bf688773a89e4b8eeba6970060bc0602596245b48fab0ac481,103234,10,fasady/kronshteyny/index.html | osveshchenie/dlya-grilyato/index.html | potolki/grilyato/index.html | potolki/grilyato/yacheyka-100/index.html | potolki/grilyato/yacheyka-50/index.html,Алексей Пчелинцев,0,0
 img/team/aleksey-pchelintsev-project.webp,5c7beea0504c24e5fc16f40d7cad7c494a4c64d422a8561067cd5e817228d223,62248,0,,,0,0
 img/team/aleksey-pchelintsev.webp,41d5700d622f06caf2bdd414da1e511322b00c7242868fdc34b272dcdb5f22e7,16530,1,o-zavode/index.html,,0,1
+img/team/andrey-podpalov-project.webp,660b7c3597dac497649d851856c6a675cb26593d27a5d4980d049ecc7c2bbb94,90468,11,chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/proektirovanie-i-montazh/index.html | fasady/index.html | produktsiya/index.html | servis/montazh/index.html,Андрей Подпалов,0,0
 img/team/andrey-podpalov.webp,4f2e61be3506ba5100d03917cebe26bfcc6e48750c89e8850fe6445b81c4641f,15970,1,o-zavode/index.html,,0,1
 img/team/anton-lodya.webp,d29064c738c665787e9d165b50f6a67b2b28caa723af3a4450920190af9ad864,16846,1,o-zavode/index.html,,0,1
 img/team/anton-trubin.webp,32d6b19e09439bf1c436d6c23382fdb9a8f48f409713bbdfb6c4ead8a13eee22,16212,1,o-zavode/index.html,,0,1
-img/team/elvin-babaev-project.webp,773d4fd218ac4954f54350ecd1b319b7c17244d20a00289ed7767296763f5c38,91894,1,potolki/kassetnye/hook-on/index.html,Эльвин Бабаев,0,0
+img/team/elvin-babaev-project.webp,773d4fd218ac4954f54350ecd1b319b7c17244d20a00289ed7767296763f5c38,91894,6,fasady/dobornye-elementy/index.html | stati/index.html | stati/kak-chitat-pozharnye-sertifikaty/index.html | stati/korziny-dlya-konditsionerov-razmery-i-ustanovka/index.html | stati/trendy/index.html,Эльвин Бабаев,0,0
 img/team/elvin-babaev.webp,d5b77ee9a4aa73e7614a3cf0afe6d6dda4f755f3ac89bdc00217f227bb99b871,17382,1,o-zavode/index.html,,0,1
+img/team/evgeniy-tsvetkov-project.webp,1063c9056247defda9e0984f65cd0987a702d75e0f4be971c8679cecf38ec462,153828,12,chistye-pomeshcheniya/index.html | chistye-pomeshcheniya/peredatochnye-boksy/index.html | chistye-pomeshcheniya/vozdukhoraspredeliteli/index.html | fasady/korziny-dlya-konditsionerov/index.html | izdeliya-iz-metalla-po-chertezham/index.html,Евгений Цветков,0,0
 img/team/evgeniy-tsvetkov.webp,c4a9326586285e10cf65587ccafd6e8a78cab501060da639af70c31a8a8299c1,21186,1,o-zavode/index.html,,0,1
-img/team/grigoriy-khvoichkin-project.webp,554259841a228cdf8053e72645c78362b69d3ce1cc21ae0fdf479ec969291a2f,98694,1,potolki/grilyato/index.html,Григорий Хвоичкин,0,0
+img/team/grigoriy-khvoichkin-project.webp,554259841a228cdf8053e72645c78362b69d3ce1cc21ae0fdf479ec969291a2f,98694,10,mebel/index.html | mebel/metallicheskie-kuhni/index.html | mebel/zony-ozhidaniya/index.html | ograzhdeniya/sektsionnye-vorota/index.html | osveshchenie/dizaynerskie-svetilniki/index.html,Григорий Хвоичкин,0,0
 img/team/grigoriy-khvoichkin.webp,f98075880d1d5f3ac1a2fa296a90a9549abd55c66e4d13259aec4dea3d1c5f78,18492,1,o-zavode/index.html,,0,1
 img/team/igor-trunov.webp,932a0a26a6f0ed7d6c55da269b27eb0bbe665c92bd3dfe132ee448810876f571,18242,1,o-zavode/index.html,,0,1
-img/team/irina-gridunova-project.webp,8a9107521bf9cc158e08030d763a8b2ffa9fb42a3ea7d7fd57fca469768be7cd,158862,1,potolki/kassetnye/clip-in/index.html,Ирина Гридунова,0,0
+img/team/irina-gridunova-project.webp,8a9107521bf9cc158e08030d763a8b2ffa9fb42a3ea7d7fd57fca469768be7cd,158862,15,chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/sendvich-paneli/index.html | fasady/perforirovannye-paneli/index.html | osveshchenie/dlya-chistyh-pomeshcheniy/index.html | potolki/armstrong-t24/index.html,Ирина Гридунова,0,0
 img/team/irina-gridunova.webp,1676365a300f3de4c91adb999099d0785477a1e8fc7419890fed957867d13b25,30050,1,o-zavode/index.html,,0,1
+img/team/kirill-semenov-project.webp,e17bdb920870caa1b0ed2b9eb57dd88fdc72d8913e13633f69d52a59c3a30c7b,94852,9,obekty/index.html | osveshchenie/index.html | potolki/index.html | potolki/kassetnye/clip-in/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,Кирилл Семенов,0,0
 img/team/kirill-semenov.webp,71de501c2a3ca942dedc2ef6203bae69386d4dfa43639e50f670e42d89fb4e5d,16900,1,o-zavode/index.html,,0,1
 img/team/komanda-nzmo-v-tsekhe-1440.webp,1e0e497d53ceecc91ffdc3307578a9e94572427e2dc37dfac9b6784a3f3952b3,307064,1,o-zavode/vakansii/index.html,Команда НЗМО в цехе машет в камеру,0,0
 img/team/komanda-nzmo-v-tsekhe-720.webp,7038b13240eb5ad58ca8df7c0e75b28c1c71966b20f36a28dcc9d128a6368c6d,92120,1,o-zavode/vakansii/index.html,Команда НЗМО в цехе машет в камеру,0,0
 img/team/komanda-zavoda-nzmo-2026-1920.webp,56920fc6528e8212c5f49eb5a58ab83abe4049b6a2d32a576d44d6db87e21afe,134438,1,index.html,"Команда завода НЗМО, 2026 год",0,0
 img/team/komanda-zavoda-nzmo-2026-2880.webp,9c1509b495d3fd87995a845f170fce3e0d4b799f19e5a1c9a2e79bad2a878a01,249454,1,index.html,"Команда завода НЗМО, 2026 год",0,0
 img/team/komanda-zavoda-nzmo-2026-960.webp,50d9c84861b50665d316756a9951ca83e3d5b2375cf9acb36bf4e2a24520567b,49968,1,index.html,"Команда завода НЗМО, 2026 год",0,0
-img/team/maksim-fadeev-project.webp,f5f78121e52db9691b411b0fc6f507ac05e723c209bd20203a44b306338ca03f,125784,1,potolki/dizaynerskie/index.html,Максим Фадеев,0,0
+img/team/maksim-fadeev-project.webp,f5f78121e52db9691b411b0fc6f507ac05e723c209bd20203a44b306338ca03f,125784,17,dveri/index.html | dveri/protivopozharnye/index.html | dveri/tehnicheskie/index.html | dveri/vhodnye/index.html | fasady/lineynye-paneli/index.html,Максим Фадеев,0,0
 img/team/maksim-fadeev.webp,a9d9c1c3dda0a3a78c67c13e570df8169595c3143ab557f3aa422fe05605ebdc,19706,1,o-zavode/index.html,,0,1
 img/team/olga-nesteryuk-retouched.webp,7cb383ddfb8faab708e670a6c3ae351f39d8c5dbe9b1f9a01a1a39c9b5c17c22,43416,1,o-zavode/index.html,,0,1
 img/team/portrait-placeholder-20261105.png,9977625766a7ab4314e560d4d7996fc37d8a6bfbb1e7e352a28327e1f57b1ea4,1415386,0,,,0,0
+img/team/viktoriya-domnikova-project.webp,48d8bdb85f4094bdaacedfd7d19cc4a63d1ecaf169d2ee21f2cbca74ec84b7d1,127082,12,fasady/kassety/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html | resheniya/index.html | resheniya/promyshlennye-obekty/index.html,Виктория Домникова,0,0
 img/team/viktoriya-domnikova.webp,0200b3b669019648373dd6fea2a91ff84474a2c41781d1bf6814ffba9eec2875,26348,1,o-zavode/index.html,,0,1
-img/team/viktoriya-orudzheva-project.webp,c4bfdfe9e81a56b7ea97d54ddcf5b08b1bd151a5f1ba7bf6a5f34f37ab0424ca,235138,1,potolki/armstrong-t24/index.html,Виктория Оруджева,0,0
+img/team/viktoriya-orudzheva-project.webp,c4bfdfe9e81a56b7ea97d54ddcf5b08b1bd151a5f1ba7bf6a5f34f37ab0424ca,235138,6,kamen/index.html | mebel/horeca/index.html | mebel/resepshn/index.html | ograzhdeniya/index.html | ograzhdeniya/zabory-zhalyuzi/index.html,Виктория Оруджева,0,0
 img/team/viktoriya-orudzheva.webp,33ea6b4d4643eee4c29a7549261aa00000134af54a6c8c7ac49464ab1c7b3ece,42462,1,o-zavode/index.html,,0,1
 img/team/vladimir-semyanov-v2.webp,4bf923ec24d133d23185d9d6d8424ffcbec28e7ed75549af9b8a58922051188b,16118,1,o-zavode/index.html,,0,1
 img/tura-montazh-kirpich-1200.webp,5d693c4816c373ca7751d542c40cd58114ce6000a71ef43226a5c7bc280f5c4c,11220,1,ograzhdeniya/zabory-zhalyuzi/index.html,"Забор-жалюзи — На кирпичный или каменный столб, схема установки",0,0

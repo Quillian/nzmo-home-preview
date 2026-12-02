@@ -72,6 +72,7 @@
       form.classList.remove('cta2__form');
       form.classList.add('calc-lead__form');
       form.elements.page.value = location.pathname;
+      if (location.pathname === '/' && form.elements.config) form.elements.config.value = '';
       if (location.pathname !== '/' && location.pathname !== source) {
         setTopic(form, document.querySelector('#cta [name=config]')?.value || document.querySelector('main h1')?.textContent.trim());
       }
@@ -99,6 +100,19 @@
     });
   }
 
+  const cardForm = document.querySelector('.rail-project-contact form[data-lead]');
+  if (cardForm?.id) {
+    // Older entry points now open the same form as the manager card.
+    for (const link of document.querySelectorAll('a[href="#cta"], a[data-cta-cfg]')) {
+      if (link.matches('[data-enquiry-form], [data-project-enquiry], [data-gc-cta], [data-rc-cta]')) continue;
+      link.dataset.enquiryForm = cardForm.id;
+      link.setAttribute('aria-haspopup', 'dialog');
+      if (link.dataset.ctaCfg) link.dataset.enquiryTopic = link.dataset.ctaCfg;
+      if (link.dataset.ctaKind) link.dataset.enquiryKind = link.dataset.ctaKind;
+      link.removeAttribute('data-cta-cfg');
+    }
+  }
+
   const registered = new Set();
   const productTrigger = document.querySelector('[data-kdlg] [data-kd-cta]');
   const productForm = productTrigger && document.querySelector('#cta form[data-lead="quote"]');
@@ -115,6 +129,8 @@
     const echo = form.querySelector('[data-config-echo]');
     let previous;
     let selectionField;
+    let openedPreferences;
+    let openingConfig;
     const selectors = [];
     if (form.id) selectors.push('[data-enquiry-form="' + CSS.escape(form.id) + '"]');
     if (form === productForm) selectors.push('[data-kdlg] [data-kd-cta]');
@@ -144,6 +160,10 @@
         } else {
           setTopic(form, link.dataset.enquiryTopic || previous.topic);
         }
+        openingConfig = form.elements.config?.value;
+        const preferences = form.querySelector('.lead-preferences');
+        openedPreferences = link.hasAttribute('data-cta-details') && preferences && !preferences.open ? preferences : null;
+        if (openedPreferences) openedPreferences.open = true;
         const kind = link.hasAttribute('data-kd-cta') ? 'quote' : link.dataset.enquiryKind;
         if (kind && submit) {
           form.dataset.lead = kind;
@@ -157,11 +177,13 @@
       afterClose() {
         form.classList.replace('calc-lead__form', 'cta2__form');
         marker.after(form);
+        if (openedPreferences) openedPreferences.open = false;
+        const usedProductSelection = Boolean(selectionField);
         if (selectionField) {
           selectionField.label.replaceWith(selectionField.original);
           selectionField = null;
         }
-        if (form.elements.config) form.elements.config.value = previous.topic || '';
+        if (form.elements.config?.value === openingConfig || usedProductSelection) form.elements.config.value = previous.topic || '';
         if (echo) { echo.replaceChildren(...previous.content); echo.hidden = previous.hidden; }
         else form.querySelector('[data-config-echo]')?.remove();
         form.dataset.lead = previous.kind;
@@ -178,5 +200,15 @@
       window.addEventListener('hashchange', openLinkedForm);
       openLinkedForm();
     }
+  }
+
+  if (cardForm && location.hash === '#cta' && new URLSearchParams(location.search).get('config')) {
+    const openConfiguredCard = () => {
+      if (!document.querySelector('dialog[open]')) {
+        cardForm.closest('#cta')?.querySelector('.rail-project-contact__actions button')?.click();
+      }
+    };
+    if (document.readyState === 'complete') openConfiguredCard();
+    else window.addEventListener('load', openConfiguredCard, {once: true});
   }
 })();
