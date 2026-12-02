@@ -57,13 +57,44 @@
     input.setSelectionRange(pos, pos);
   }
 
+  const emailError = 'Введите адрес почты в формате name@company.ru';
+  function isEmailAddress(text) {
+    const parts = text.split('@');
+    if (parts.length !== 2) return false;
+    const [local, domain] = parts;
+    const labels = domain.split('.');
+    return local.length > 0 && local.length <= 64 &&
+      !local.split('.').some(part => !part || /[\s(),:;<>@"\\\[\]]/u.test(part)) &&
+      labels.length > 1 && labels.every(label => /^[\p{L}\p{N}](?:[\p{L}\p{N}-]{0,61}[\p{L}\p{N}])?$/u.test(label));
+  }
+
   function setupContact(form) {
     const input=form.querySelector('[data-lead-contact]'), select=form.querySelector('[data-contact-method]');
     if(!input || !select)return;
+    const label = form.querySelector('[data-contact-label]');
+    label.id ||= 'contact-label-' + uuid();
+    input.setAttribute('aria-labelledby', label.id);
+    let hint;
+    function showEmailError(show) {
+      if (!hint && !show) return;
+      if (!hint) {
+        hint = document.createElement('small');
+        hint.className = 'lead-contact-error';
+        hint.id = 'email-error-' + uuid();
+        hint.setAttribute('aria-live', 'polite');
+        input.after(hint);
+        input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), hint.id].filter(Boolean).join(' '));
+      }
+      hint.textContent = show ? emailError : '';
+      hint.hidden = !show;
+      if (show) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
     function update(){
+      showEmailError(false);
       const labels={phone:['Телефон',phoneExample,'tel','tel'],telegram:['Имя пользователя в Telegram','@username','text','off'],max:['Телефон для связи в MAX',phoneExample,'tel','tel'],email:['Email','mail@company.ru','email','email']};
       const spec=labels[select.value] || ['Телефон или email','Телефон или email','text','off'];
-      const label=form.querySelector('[data-contact-label]');label.replaceChildren(document.createTextNode(spec[0]+' '));
+      label.replaceChildren(document.createTextNode(spec[0]+' '));
       if(!form.classList.contains('lead-form--compact')){const small=document.createElement('small');small.textContent=input.required?'обязательно':'необязательно';label.append(small);}
       const summary=form.querySelector('[data-reply-summary]');if(summary)summary.textContent=select.value?'Ответ: '+methods[select.value].toLowerCase():'Выбрать способ ответа';
       input.spellcheck=false;input.autocapitalize='none';input.type=spec[2];input.autocomplete=spec[3];input.placeholder=spec[1];input.inputMode=spec[2]==='tel'?'tel':spec[2]==='email'?'email':'text';input.setCustomValidity('');
@@ -74,8 +105,8 @@
     let previousDisplay = '';
     let pendingText = null;
     function seedPrefix() {
-      if (!input.value && acceptsPhone()) {
-        input.value = emptyPrefix;
+      if (!input.value) {
+        if (phoneMode(select.value)) input.value = emptyPrefix;
         countryEntered = false;
         literal = '';
       }
@@ -134,6 +165,7 @@
       input.dispatchEvent(new InputEvent('input', {bubbles:true, inputType:event.inputType}));
     });
     input.addEventListener('input', event => {
+      showEmailError(false);
       input.setCustomValidity('');
       if (event.isComposing) return;
       if (!acceptsPhone()) { previousDisplay = input.value; return; }
@@ -145,11 +177,12 @@
       }
       const entered = pendingText;
       pendingText = null;
-      if (!select.value && entered != null && /[a-z@_]/i.test(entered)) {
+      if (!select.value && previousDisplay.startsWith(emptyPrefix) && entered != null && /[^+\d\s().-]/u.test(entered)) {
         input.value = entered;
       } else {
         applyContactFormat(input, select.value || 'phone', true);
       }
+      if (!select.value && input.value === emptyPrefix && event.inputType?.startsWith('delete')) input.value = '';
       if (input.value === emptyPrefix) {
         countryEntered = /^(?:[78]|\+7)$/.test(raw.trim());
       }
@@ -159,6 +192,9 @@
     input.addEventListener('blur', () => {
       applyContactFormat(input, select.value, true);
       seedPrefix();
+      const text = value(form, 'contact');
+      const expectsEmail = select.value === 'email' || (!select.value && /[^+\d\s().-]/u.test(text));
+      showEmailError(Boolean(text && expectsEmail && !isEmailAddress(text)));
     });
     select.addEventListener('change', () => {
       if (input.value === emptyPrefix) input.value = '';
@@ -182,14 +218,14 @@
     const foreign=contact.startsWith('+') && !contact.startsWith('+7');
     const phone=phoneCharacters.test(contact) && (foreign ? /^[1-9]\d{9,14}$/.test(digits) : contact.startsWith('+7') && digits.length===11);
     const phoneError=foreign ? 'Введите номер полностью, с кодом страны.' : 'Проверьте номер: после +7 нужны ровно 10 цифр. Например, '+phoneExample+'.';
-    const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const email = isEmailAddress(contact);
     const telegram=/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(contact) || /^https:\/\/t\.me\/[A-Za-z][A-Za-z0-9_]{4,31}\/?$/.test(contact);
     let message='';
     if(required && !contact)message='Укажите телефон или email для связи.';
-    else if(contact && mode==='email' && !email)message='Проверьте email: например, mail@company.ru.';
+    else if(contact && mode==='email' && !email)message=emailError;
     else if(contact && (mode==='phone'||mode==='max') && !phone)message=phoneError;
     else if(contact && mode==='telegram' && !telegram)message='Укажите имя пользователя Telegram: @username. Его можно найти в настройках Telegram.';
-    else if(contact && !mode && !phone && !email)message=phoneCharacters.test(contact) ? phoneError : 'Укажите полный телефон или email. Для Telegram выберите способ ответа.';
+    else if(contact && !mode && !phone && !email)message=phoneCharacters.test(contact) ? phoneError : emailError;
     if(message)input.setCustomValidity(message);
     const invalid=[...form.elements].find(el=>typeof el.checkValidity==='function'&&!el.checkValidity());
     if(invalid){const details=invalid.closest('details');if(details)details.open=true;invalid.reportValidity();return false;}

@@ -305,6 +305,18 @@ test('preview form validation and optional contact method',async({page})=>{
   await page.locator('.rail-project-contact__actions button').click();
   const form=page.locator('dialog[open] form[data-lead-v2]');
   await expect(form).toBeVisible();
+  const mixed = form.locator('[data-lead-contact]');
+  await mixed.focus();
+  await expect(mixed).toHaveValue('');
+  await mixed.pressSequentially('9');
+  await expect(mixed).toHaveValue('+7 (9');
+  await mixed.fill('user');
+  await mixed.press('Tab');
+  await expect(form.locator('.lead-contact-error')).toBeVisible();
+  await mixed.fill('user@example.ru');
+  await mixed.press('Tab');
+  await expect(form.locator('.lead-contact-error')).toBeHidden();
+  await mixed.fill('');
   const select=form.locator('select').first();
   await expect(select).not.toHaveAttribute('required','');
   const preferences=form.locator('.lead-preferences');
