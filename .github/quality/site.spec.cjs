@@ -146,23 +146,7 @@ test('MAF photos open in a dialog and return keyboard focus',async({page})=>{
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
 });
-test('MAF chosen object supplements rather than replaces the client comment',async({page})=>{
-  await page.goto('http://127.0.0.1:8765/maf/skulptury/');
-  await page.locator('#cta [data-enquiry-form]').click();
-  const dialog=page.locator('dialog[open]');
-  await dialog.locator('summary').click();
-  await dialog.locator('textarea[name=message]').fill('Срок — май.');
-  await page.keyboard.press('Escape');
-  const link=page.locator('[data-maf-idea]');
-  await link.click();
-  const message=dialog.locator('textarea[name=message]');
-  await expect(message).toHaveValue(/Срок — май\.[\s\S]*Кольца/);
-  const value=await message.inputValue();
-  await page.keyboard.press('Escape');
-  await link.click();
-  await expect(message).toHaveValue(value);
-});
-test('MAF gallery submits the selected project and shares the product layout',async({page})=>{
+test('MAF gallery only browses project photos and shares the product layout',async({page})=>{
   await page.goto('http://127.0.0.1:8765/maf/');
   await expect(page).toHaveURL(/\/maf\/skulptury\/$/);
   await expect(page.locator('.cover.cover--page h1')).toBeVisible();
@@ -171,15 +155,12 @@ test('MAF gallery submits the selected project and shares the product layout',as
   await expect(page.locator('#raboty + #dostavka .maf-delivery__offer')).toBeVisible();
   await expect(page.locator('a[href="/maf/gorodskaya-mebel/"]')).toHaveCount(0);
   await expect(page.locator('#dostavka')).toContainText('0 ₽');
-  await page.locator('[data-stage-next]').click();
-  await expect(page.locator('[data-stage-title]')).toHaveText('Фонтан с «Геометкой»');
-  await page.locator('[data-maf-stage-photo]').click();
-  await expect(page.locator('[data-maf-dialog]')).toBeVisible();
-  await expect(page.locator('[data-maf-dialog] img')).toHaveAttribute('src',/krylya-sibiri/);
-  await page.keyboard.press('Escape');
-  await page.locator('[data-maf-idea]').click();
-  await expect(page.locator('dialog[open] textarea[name=message]')).toHaveValue(/Геометкой/);
-  await expect(page.locator('dialog[open] textarea[name=message]')).not.toHaveValue(/Биатлонист/);
+  const gallery = page.locator('#raboty');
+  await expect(gallery.locator('a, button:not([data-stage-thumb])')).toHaveCount(0);
+  await gallery.locator('[data-stage]').press('ArrowRight');
+  await expect(gallery.locator('[data-stage-title]')).toHaveText('Фонтан с «Геометкой»');
+  await gallery.locator('[data-stage-thumb]').first().click();
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 19');
 });
 test('product pages share delivery reviews enquiry FAQ order',async()=>{
   const fs=require('node:fs'),path=require('node:path');
