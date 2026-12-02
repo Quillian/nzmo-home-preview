@@ -5652,8 +5652,8 @@ img/maf-20261109/nzmaf-bronze-forma-1200.webp,bae4c91df3eae8857ea0c1d319cfd6fcab
 img/maf-20261109/nzmaf-bronze-forma-600.webp,bae4c91df3eae8857ea0c1d319cfd6fcab13ff699dbfcabcd926ef04acc0fb72,29144,1,maf/skulptury/index.html,Мастер-модель фигуры солдата для снятия формы,0,0
 img/maf-20261109/nzmaf-bronze-gotovo-1200.webp,67d616072fb750a3a7dd624d4f14d8cd026b6d965443f606cce912a6db809f01,43968,0,,,0,0
 img/maf-20261109/nzmaf-bronze-gotovo-600.webp,67d616072fb750a3a7dd624d4f14d8cd026b6d965443f606cce912a6db809f01,43968,0,,,0,0
-img/maf-20261109/nzmaf-bronze-patina-1200.webp,37e6009a05182a280268ff108fe9ddf2924f2ef0471cd1d2588e913f4d69f45c,31246,1,maf/skulptury/index.html,Патина,0,0
-img/maf-20261109/nzmaf-bronze-patina-600.webp,37e6009a05182a280268ff108fe9ddf2924f2ef0471cd1d2588e913f4d69f45c,31246,1,maf/skulptury/index.html,Бронзовая фигура после патинирования,0,0
+img/maf-20261109/nzmaf-bronze-patina-1200.webp,37e6009a05182a280268ff108fe9ddf2924f2ef0471cd1d2588e913f4d69f45c,31246,0,,,0,0
+img/maf-20261109/nzmaf-bronze-patina-600.webp,37e6009a05182a280268ff108fe9ddf2924f2ef0471cd1d2588e913f4d69f45c,31246,0,,,0,0
 img/maf-20261109/nzmaf-bronze-svarka-1200.webp,7a2aa3d1f8b0542b9653d20d9348379d2aef16646db5842a5e47f070d8cdb889,29838,1,maf/skulptury/index.html,Сварка и сборка,0,0
 img/maf-20261109/nzmaf-bronze-svarka-600.webp,7a2aa3d1f8b0542b9653d20d9348379d2aef16646db5842a5e47f070d8cdb889,29838,1,maf/skulptury/index.html,Сварка частей бронзовой фигуры в цехе,0,0
 img/maf-20261109/nzmaf-uryup-gazeta-1200.webp,b11eab2543f9a741614a0868a3d3727659bddcf8af0cff8bc089475d91ab2c8a,149478,0,,,0,0
@@ -5709,14 +5709,19 @@ img/maf-20261202/yugorskiy-biatlonist-panorama-2688.webp,605eb2a745a2616bda32e37
 img/maf-800-clean.png,7d271bbecb1aabf3878080252158aae3f383ed20c17b2939d84d4df73cbd0106,526718,0,,,0,0
 img/maf-portfolio/art-obekt-tomat.webp,fe1a1586e2e628022f263b2acde5e67846521a3dcf7dec99e910bd69d67b07d2,89494,1,maf/skulptury/index.html,Томат — Сызрань. Набережная у Сызранского кремля,0,0
 img/maf-portfolio/geometriya-koltsa.webp,a99805e264f321cdac1d113fc22af1aee206af74733867b0f4384c47ba91f6e0,134006,1,maf/skulptury/index.html,Кольца — Ессентуки. Зеркальные кольца в сквере Любви,0,0
-img/maf-portfolio/lityaya-bronza.webp,e056917d043d39022275f6b26fd0b94cad7bc8d586472772ac3477618f4525cb,53400,1,maf/skulptury/index.html,Патинированная бронза крупным планом — складки одежды и рельеф литья,0,0
+img/maf-portfolio/lityaya-bronza.webp,e056917d043d39022275f6b26fd0b94cad7bc8d586472772ac3477618f4525cb,53400,0,,,0,0
+img/maf-portfolio/obrazets-bronza.webp,4d7b4b9d002add983e841b63fa83e5b5ba6f1fc10a5e1caf72bf5ab0aaa78e62,105712,1,maf/skulptury/index.html,Бронза с коричневой патиной и полированной кромкой,0,0
+img/maf-portfolio/obrazets-stal.webp,548953b995cfdfec8e34677ba775be5940359912d3f6a7a05ae5a0166333c685,52054,1,maf/skulptury/index.html,Шлифованная поверхность нержавеющей стали,0,0
+img/maf-portfolio/obrazets-stekloplastik.webp,37fe17723a81fbda9856cc4f6c03f4e29feb3ddb492f77e7c1dca67787c91df7,74598,1,maf/skulptury/index.html,Стеклянные волокна в полупрозрачной полимерной смоле,0,0
 img/maf-portfolio/olga-nesteryuk.webp,8065ff43e48ce1e7da175aef150b4c8e1f08db70604b05a5e10a01b7da3dd03a,115790,1,maf/skulptury/index.html,Ольга Нестерюк,0,0
 img/maf-portfolio/panno-palatka.webp,1a5e931d017092a2bac81fcc06aa7838c6681fd4b0f23cee55cdcb56ab4478d1,151334,1,maf/skulptury/index.html,Панно с палаткой первостроителей — Магнитогорск. Бульвар «Огни Магнитки»,0,0
-img/maf-portfolio/polirovannaya-stal.webp,85de42f53c396ce9bb2a57925fe8038a9049d6a4d6ff788956a03c29e812b2fc,83506,1,maf/skulptury/index.html,Отражения на полированных стальных гранях «Матрёшки»,0,0
+img/maf-portfolio/polirovannaya-stal.webp,85de42f53c396ce9bb2a57925fe8038a9049d6a4d6ff788956a03c29e812b2fc,83506,0,,,0,0
 img/maf-portfolio/skulptura-semya.webp,e90d770ab27ca6a23774c1cf58c651147374079a5b74f50dc9d76b47182880d0,112312,1,maf/skulptury/index.html,Семья — Анапа. Скульптурная группа у родильного дома,0,0
-img/maf-portfolio/soldat-posle-patiny-small.webp,ed7a6987564235c083dd46ef29ac5ee99c506bffe8883f6b93cd9b74af2a1f1d,45518,1,maf/skulptury/index.html,Готовая бронзовая фигура солдата с птицей в руке,0,1
-img/maf-portfolio/soldat-posle-patiny.webp,4222754ea8da8720311490d00ca3b766fdce5ca2e411fd9eff3d4395391908e8,185346,1,maf/skulptury/index.html,"Бронзовый памятник, Новогорный | Готовая бронзовая фигура солдата с птицей в руке",0,0
-img/maf-portfolio/stekloplastik-srez.webp,35c058455ec1f7308d152aaa5f2210a5bc608d6314b39eeaf1a4429e25eef149,58120,1,maf/skulptury/index.html,Срез образца стеклопластика с окрашенной поверхностью,0,0
+img/maf-portfolio/soldat-bronza-faktura.webp,1430a6969a637e1d12c36b4aa94a194812b7b2bc34e9de4de3480077be0a627b,21092,1,maf/skulptury/index.html,"Патина на бронзе — лицо солдата, складки гимнастёрки и птица на ладони",0,0
+img/maf-portfolio/soldat-novogorny-arhiv.webp,c192a8dd34ec306d8249d5e2ec2f5c18015eb24b060f495fc4356cb6335cf0d0,51846,1,maf/skulptury/index.html,"Бронзовый памятник, Новогорный | Готовая бронзовая фигура солдата с птицей, Новогорный",0,1
+img/maf-portfolio/soldat-posle-patiny-small.webp,ed7a6987564235c083dd46ef29ac5ee99c506bffe8883f6b93cd9b74af2a1f1d,45518,0,,,0,0
+img/maf-portfolio/soldat-posle-patiny.webp,4222754ea8da8720311490d00ca3b766fdce5ca2e411fd9eff3d4395391908e8,185346,0,,,0,0
+img/maf-portfolio/stekloplastik-srez.webp,35c058455ec1f7308d152aaa5f2210a5bc608d6314b39eeaf1a4429e25eef149,58120,0,,,0,0
 img/mn-armstrong-t24-1400.webp,27b10c22b87ccde8a21ee754829faaf3ff9e4809992b256069bc4627e6bec251,247206,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
 img/mn-armstrong-t24-720.webp,5d37838961bfe1e00bb59d9956e420528ee4839349f3294239f880a2d3f377b9,61384,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
 img/mn-clip-in-1400.webp,3f02c67e184f4244064c5684c4eff9e1d8a3c9fdb9af57ce6a0738e7b3c1285a,154670,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
@@ -6390,12 +6395,18 @@ img/portfolio-project-novogorny-1-800.webp,9a65b7fc8125d56998cf0bc26a2585b292e6f
 img/portfolio-project-novogorny-2-1600.webp,46c487528e2d83c6aa58dce8e239abc9aeca5447407f243289c6788350a9cda1,86042,0,,,0,0
 img/portfolio-project-novogorny-2-360.webp,7bd98f8861783818e6e49fd085f08dbbc4fd6cd5fb22187f4bf24a6e11ed0276,26060,0,,,0,0
 img/portfolio-project-novogorny-2-800.webp,f7289b470fe0952210bbe61bfca0d1555bd6c01def7e25efe07bcb848b77daf7,62436,0,,,0,0
-img/portfolio-project-novogorny-dec02-1-1600.webp,2e3dff0aa70343ba15a24988b6839e5b44e6e704fbdaa6cbb3468e9d3f6b3fed,133600,1,obekty/index.html,Деталь бронзовой скульптуры,0,0
-img/portfolio-project-novogorny-dec02-1-360.webp,7397f4f683a07b73deb3742433ca1f5c3a97df1b6e5431c0df7539398cfcc4a2,14368,1,obekty/index.html,,0,1
-img/portfolio-project-novogorny-dec02-1-800.webp,9d6972b90e9f29dddbccbfe1942de11d9821f7edd0e03869655083a5ac55f2f2,52590,1,obekty/index.html,"Деталь бронзовой скульптуры | Памятник солдату, Новогорный",0,0
-img/portfolio-project-novogorny-dec02-2-1600.webp,0255c77a6088d6da6298b8b551fc061247654f9bbabd950663649b715ab70993,281108,1,obekty/index.html,Памятник на площади в посёлке Новогорный,0,0
-img/portfolio-project-novogorny-dec02-2-360.webp,6980ad84edb6343c666d58e60333a44d3e3f45a050359b127fcf54d40c6a545e,50672,1,obekty/index.html,,0,1
-img/portfolio-project-novogorny-dec02-2-800.webp,9a65b7fc8125d56998cf0bc26a2585b292e6f6b20df9286a45c334d080c35d11,188310,1,obekty/index.html,Памятник на площади в посёлке Новогорный,0,0
+img/portfolio-project-novogorny-dec02-1-1600.webp,2e3dff0aa70343ba15a24988b6839e5b44e6e704fbdaa6cbb3468e9d3f6b3fed,133600,0,,,0,0
+img/portfolio-project-novogorny-dec02-1-360.webp,7397f4f683a07b73deb3742433ca1f5c3a97df1b6e5431c0df7539398cfcc4a2,14368,0,,,0,0
+img/portfolio-project-novogorny-dec02-1-800.webp,9d6972b90e9f29dddbccbfe1942de11d9821f7edd0e03869655083a5ac55f2f2,52590,0,,,0,0
+img/portfolio-project-novogorny-dec02-2-1600.webp,0255c77a6088d6da6298b8b551fc061247654f9bbabd950663649b715ab70993,281108,0,,,0,0
+img/portfolio-project-novogorny-dec02-2-360.webp,6980ad84edb6343c666d58e60333a44d3e3f45a050359b127fcf54d40c6a545e,50672,0,,,0,0
+img/portfolio-project-novogorny-dec02-2-800.webp,9a65b7fc8125d56998cf0bc26a2585b292e6f6b20df9286a45c334d080c35d11,188310,0,,,0,0
+img/portfolio-project-novogorny-dec02-archive-1-1600.webp,0669d86608fe4f575f20737e2a20b7b1ac2b8424ad4a42a7cda9662b36de8004,51486,1,obekty/index.html,"Готовая бронзовая фигура солдата с птицей, Новогорный",0,0
+img/portfolio-project-novogorny-dec02-archive-1-360.webp,d7da355561bb7cfeb1c22bab099e16dee2ab5edd4fd57b14c05097dd0f2f9ddf,45330,1,obekty/index.html,,0,1
+img/portfolio-project-novogorny-dec02-archive-1-800.webp,0669d86608fe4f575f20737e2a20b7b1ac2b8424ad4a42a7cda9662b36de8004,51486,1,obekty/index.html,"Готовая бронзовая фигура солдата с птицей, Новогорный | Памятник солдату, Новогорный",0,0
+img/portfolio-project-novogorny-dec02-archive-2-1600.webp,0255c77a6088d6da6298b8b551fc061247654f9bbabd950663649b715ab70993,281108,1,obekty/index.html,Памятник на площади в посёлке Новогорный,0,0
+img/portfolio-project-novogorny-dec02-archive-2-360.webp,6980ad84edb6343c666d58e60333a44d3e3f45a050359b127fcf54d40c6a545e,50672,1,obekty/index.html,,0,1
+img/portfolio-project-novogorny-dec02-archive-2-800.webp,9a65b7fc8125d56998cf0bc26a2585b292e6f6b20df9286a45c334d080c35d11,188310,1,obekty/index.html,Памятник на площади в посёлке Новогорный,0,0
 img/portfolio-project-novokuznetsk-1-1600.webp,057310beb606d3ed5bbf42d339b491ebc8d169a6f6e92607c7e13a81adfb7bd0,146692,2,o-zavode/index.html | obekty/index.html,Аэропорт Новокузнецка · Новокузнецк | Подсветка стойки в терминале,0,0
 img/portfolio-project-novokuznetsk-1-360.webp,1c6b230527cf8707baa1b01a87f83889685e939d39cc03e8376b9c9296447d14,9924,2,o-zavode/index.html | obekty/index.html,,0,2
 img/portfolio-project-novokuznetsk-1-800.webp,74822376f438ba5ad65db61d457c0f3388a72cc841d005ef595f5f1db790bf9e,33352,1,obekty/index.html,"Аэропорт Новокузнецка, Новокузнецк | Подсветка стойки в терминале",0,0
