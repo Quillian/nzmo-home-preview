@@ -1,0 +1,182 @@
+.careers {
+  background: var(--white);
+  color: var(--text-strong);
+  padding: clamp(20px, 2.4vw, 36px) 0 clamp(56px, 7vw, 100px);
+}
+.careers .crumbs ol {
+  padding: 0;
+  margin-bottom: clamp(18px, 2.5vw, 32px);
+}
+.careers-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  min-height: clamp(320px, 28vw, 405px);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--navy-800);
+}
+.careers-hero__copy {
+  align-self: center;
+  padding: clamp(28px, 3.2vw, 54px);
+  color: var(--white);
+}
+.careers-hero h1 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(36px, 3.7vw, 60px);
+  text-wrap: balance;
+}
+.careers-hero p {
+  margin: 20px 0 28px;
+  color: #e5ecf2;
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.45;
+}
+.careers-hero__media {
+  display: grid;
+  align-items: end;
+  background:
+    linear-gradient(90deg, var(--navy-800), rgba(27,45,66,.3) 24%, rgba(27,45,66,.22)),
+    url('/img/factory-selector/ceh-nzmo-768.webp') center / cover no-repeat,
+    var(--navy-700);
+}
+.careers-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+}
+.careers-section {
+  margin-top: clamp(42px, 5vw, 80px);
+  scroll-margin-top: 104px;
+}
+.careers-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 2.5vw, 36px);
+}
+.careers-section__head h2,
+.careers-contact h2 { margin: 0; }
+.careers-jobs { padding: 0; margin: 0; list-style: none; }
+.careers-job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 18px 32px;
+  align-items: center;
+  padding: clamp(18px, 2vw, 30px);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+}
+.careers-job + .careers-job { margin-top: 12px; }
+.careers-job--open-application {
+  background: var(--surface-page);
+  border-color: var(--surface-page);
+}
+.careers-jobs + .careers-job--open-application { margin-top: 12px; }
+.careers-job h3,
+.careers-culture h3 {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.55vw, 23px);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+}
+.careers-job p,
+.careers-culture p {
+  color: var(--text-body);
+  line-height: 1.55;
+  margin: 8px 0 0;
+}
+.careers-job .careers-job__status {
+  color: var(--text-strong);
+  margin: 0;
+  font-weight: 600;
+}
+.careers-job .careers-job__location { color: var(--text-muted); font-size: 14px; }
+.careers-link {
+  color: var(--text-strong);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ochre-500);
+  text-underline-offset: .26em;
+}
+.careers-link:hover { text-decoration-color: currentColor; }
+.careers-culture {
+  border-top: 1px solid var(--border-hair);
+  padding-top: clamp(36px, 4.4vw, 68px);
+}
+.careers-culture__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(16px, 2vw, 32px);
+}
+.careers-culture__item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.careers-culture__item p { margin: 0; }
+.careers-culture__item .careers-link { align-self: flex-start; margin-top: auto; }
+.careers-culture__image {
+  aspect-ratio: 1.54;
+  border-radius: 4px;
+  background: var(--surface-page);
+  overflow: hidden;
+}
+.careers-culture__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.careers-culture__portraits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  background: #e5ebf0;
+}
+.careers-culture__portraits img {
+  width: 37%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.careers-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 20px 36px;
+  border-radius: 6px;
+  margin-top: clamp(42px, 5vw, 80px);
+  padding: clamp(24px, 3.8vw, 56px);
+  background: var(--navy-800);
+  color: var(--white);
+}
+.careers-contact h2 { color: inherit; }
+.careers-contact p { line-height: 1.5; margin: 10px 0 0; color: #e5ecf2; }
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .careers-hero__copy { padding-inline: 24px; }
+}
+@media (max-width: 760px) {
+  .careers-hero { grid-template-columns: 1fr; min-height: 0; }
+  .careers-hero__copy { padding: 24px; }
+  .careers-hero h1 { font-size: clamp(27px, 8.3vw, 44px); }
+  .careers-hero p { margin: 12px 0 20px; }
+  .careers-hero__media {
+    min-height: 0;
+    aspect-ratio: 2.15;
+    background-image:
+      linear-gradient(var(--navy-800), rgba(27,45,66,.24) 62%),
+      url('/img/factory-selector/ceh-nzmo-768.webp');
+  }
+  .careers-section { scroll-margin-top: 80px; }
+  .careers-job, .careers-contact { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .careers-culture__grid { grid-template-columns: 1fr; gap: 32px; }
+  .careers-culture__item { gap: 10px; }
+}
