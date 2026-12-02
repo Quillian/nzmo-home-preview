@@ -213,12 +213,12 @@ img/ci-evromed-ward-20261112-1920.webp,dbd5b76b25c0d71eb138d11a0280418242e828046
 img/ci-evromed-ward-20261112-2560.webp,09005092df045e370870cfccaa7c1c5568be8cf643a8f0de477648e82f2991ed,227572,1,potolki/kassetnye/index.html,"Клиника «Евромед», Новосибирск",0,0
 img/ci-evromed-ward-20261112-3200.webp,d8f795968b601e89a0dc43b3b5e9bac03faa99716926bf75fc268a986edde5ee,352464,1,potolki/kassetnye/index.html,"Клиника «Евромед», Новосибирск",0,0
 img/ci-evromed-ward-20261112-800.webp,11ce2244daf0808a20bc7f7f877907792164c15b2dcc9678a525f211c25b518e,48424,1,potolki/kassetnye/index.html,,0,1
-img/ci-evromed-wide-20261112-1440.webp,703c71d71ee04b2ad045f3e3fd0ae777f9b2d448c4ae4af3e39a02906193eb8b,145332,1,potolki/kassetnye/clip-in/index.html,"Потолок Clip-in — г. Новосибирск · клиника «Евромед» · Clip-in 600×600, операционная",0,0
-img/ci-evromed-wide-20261112-1600.webp,cf1a93ac6ca61d16c4d3179f8cddfd526a17e3f5817fd24549ae67a6fb095c81,166572,1,potolki/kassetnye/clip-in/index.html,,0,0
-img/ci-evromed-wide-20261112-1920.webp,2800be4d6ea363b9a095b88c47807156998aff7de556404fbee5cd002227ace7,203656,3,potolki/index.html | potolki/kassetnye/clip-in/index.html | potolki/kassetnye/index.html,"Клиника «Евромед», Новосибирск | Потолок Clip-in — г. Новосибирск · клиника «Евромед» · Clip-in 600×600, операционная",0,0
+img/ci-evromed-wide-20261112-1440.webp,703c71d71ee04b2ad045f3e3fd0ae777f9b2d448c4ae4af3e39a02906193eb8b,145332,0,,,0,0
+img/ci-evromed-wide-20261112-1600.webp,cf1a93ac6ca61d16c4d3179f8cddfd526a17e3f5817fd24549ae67a6fb095c81,166572,0,,,0,0
+img/ci-evromed-wide-20261112-1920.webp,2800be4d6ea363b9a095b88c47807156998aff7de556404fbee5cd002227ace7,203656,2,potolki/index.html | potolki/kassetnye/index.html,"Клиника «Евромед», Новосибирск",0,0
 img/ci-evromed-wide-20261112-2560.webp,202b944cc6cee52608e101d98bc3c722acc457bf4508f597334123ab5911526a,283860,2,potolki/index.html | potolki/kassetnye/index.html,"Клиника «Евромед», Новосибирск",0,0
 img/ci-evromed-wide-20261112-3200.webp,d7990bd84b29faeaf4de2ed423ed934bd5709f58c77b5a80a6d9fadde90d46a5,436056,2,potolki/index.html | potolki/kassetnye/index.html,"Клиника «Евромед», Новосибирск",0,0
-img/ci-evromed-wide-20261112-800.webp,5ca65ae52bf7933aadf080a9657e4aab0889bd98db5a32c015e05ef75f713269,55594,3,potolki/index.html | potolki/kassetnye/clip-in/index.html | potolki/kassetnye/index.html,"Потолок Clip-in — г. Новосибирск · клиника «Евромед» · Clip-in 600×600, операционная",0,2
+img/ci-evromed-wide-20261112-800.webp,5ca65ae52bf7933aadf080a9657e4aab0889bd98db5a32c015e05ef75f713269,55594,2,potolki/index.html | potolki/kassetnye/index.html,,0,2
 img/ci-klinika-evromed-operacionnaya-1600.webp,139eb54ba53ec2d977b00b05e6c5030c1c10a3970eeb9a00a9fb6e344e4a30e0,90804,0,,,0,0
 img/ci-klinika-evromed-operacionnaya-1920.webp,c1fc5a4a0837d8c6790052aafbb59552fb18d45c74d92d89e259ca7aae5dfe4a,110454,0,,,0,0
 img/ci-klinika-evromed-operacionnaya-2560.webp,c1fc5a4a0837d8c6790052aafbb59552fb18d45c74d92d89e259ca7aae5dfe4a,110454,0,,,0,0
@@ -495,8 +495,8 @@ img/gr-normandiya-lift-1920.webp,0fb1352ff195f94be2f253d88576e5add9829bc4ae766c3
 img/gr-normandiya-lift-2560.webp,e2a910d03c8ae55fa0f5b80f022d9e4ba32a6dd881dabe10779fe6caf656ac97,338558,4,potolki/grilyato/index.html | potolki/grilyato/yacheyka-100/index.html | potolki/grilyato/yacheyka-50/index.html | potolki/grilyato/yacheyka-75/index.html,"ЖК «Нормандия-Неман», Новосибирск | ЖК «Нормандия-Неман», Новосибирск — лифтовой холл, чёрное грильято, светильники в ячейке",0,0
 img/gr-normandiya-lift-800.webp,6518ddbe2a9f4b0df4b03115e84b6441058c50b6a9b2d6e4a209bcb6f46378ca,59664,4,potolki/grilyato/index.html | potolki/grilyato/yacheyka-100/index.html | potolki/grilyato/yacheyka-50/index.html | potolki/grilyato/yacheyka-75/index.html,,0,4
 img/gruppa-vis-320.png,afa0ade48e8aad6c793a6fd2479eeaab1fc3687e983491c96db5a97e02d93d33,32783,0,,,0,0
-img/hk-bc-dominant-open-space-1600.webp,fb479ffa88bbbab9ff2939eb470eea37fb8dd82cb56eb384b30add8e2c3f3deb,178692,1,potolki/kassetnye/hook-on/index.html,,0,0
-img/hk-bc-dominant-open-space-1920.webp,f1d717a3c4a3973ce0f101f16c649bba3516e5910b54580323ec2296d2e58ece,228122,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"БЦ «Доминант», Кемерово | Потолок Hook-on — г. Кемерово · БЦ «Доминант» · Hook-on, чёрная перфорированная кассета",0,0
+img/hk-bc-dominant-open-space-1600.webp,fb479ffa88bbbab9ff2939eb470eea37fb8dd82cb56eb384b30add8e2c3f3deb,178692,0,,,0,0
+img/hk-bc-dominant-open-space-1920.webp,f1d717a3c4a3973ce0f101f16c649bba3516e5910b54580323ec2296d2e58ece,228122,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"БЦ «Доминант», Кемерово",0,0
 img/hk-bc-dominant-open-space-2560.webp,8ea8da69488e64451940ca0cf0b08252e3d5a70b0bf404751fd3eda8b68b5341,265266,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"БЦ «Доминант», Кемерово",0,0
 img/hk-bc-dominant-open-space-800.webp,7ba32051906bce672dac3ea3df2de9dc304b013db7d20470e949e0ed16aefbfe,64982,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"Потолок Hook-on — г. Кемерово · БЦ «Доминант» · Hook-on, чёрная перфорированная кассета",0,3
 img/hk-bc-dominant-peregovornaya-1920.webp,34c309de57ae44b1a7ddf54d205b273bcb2c88eeb27bb94a576b1c06ddf207f4,186278,1,potolki/kassetnye/hook-on/index.html,"БЦ «Доминант», Кемерово",0,0
@@ -6184,6 +6184,10 @@ img/portfolio-project-chaykovskogo-1-800.webp,66ecfc754db49b57d299c4f4c4fc5e8ce6
 img/portfolio-project-chaykovskogo-2-1600.webp,bedf5d937117dd1a0a2b1a2a2c7629206aafd87f579e23ae2543003e851a4894,160530,1,obekty/index.html,Рейка в лифтовом холле,0,0
 img/portfolio-project-chaykovskogo-2-360.webp,a2571545c41b259222248e8fd55029d09edd6a3516266814d4f12a1e301bdbab,17058,1,obekty/index.html,,0,1
 img/portfolio-project-chaykovskogo-2-800.webp,695136b8322a8c9d4a4eae916bea39c979f726ce154b3c2bb96dfb535580226e,77968,1,obekty/index.html,Рейка в лифтовом холле,0,0
+img/portfolio-project-clip-in-germetichnyy-operatsionnaya-1440.webp,6729ab8e6de9553a6b879ffec68ac04d7e4a6ee3721b294ed80adba711395634,108964,1,potolki/kassetnye/clip-in/index.html,Потолок Clip-in — Белые герметичные кассеты со встроенными светильниками в операционной,0,0
+img/portfolio-project-clip-in-germetichnyy-operatsionnaya-1600.webp,1b2b7b9116321adddaa04595723014c8f04fcd3282a63cda7125d397b8006ba4,199126,1,potolki/kassetnye/clip-in/index.html,,0,0
+img/portfolio-project-clip-in-germetichnyy-operatsionnaya-1920.webp,6362bafa00ad61a1c0be4b0f2258406455fe3079cc634808d10009fa6526dd04,278304,1,potolki/kassetnye/clip-in/index.html,Потолок Clip-in — Белые герметичные кассеты со встроенными светильниками в операционной,0,0
+img/portfolio-project-clip-in-germetichnyy-operatsionnaya-800.webp,5bea3437e81bcd1b3917c9db84057ccd43e6f4edd056c2ca15738f5d0580bbe3,36824,1,potolki/kassetnye/clip-in/index.html,Потолок Clip-in — Белые герметичные кассеты со встроенными светильниками в операционной,0,0
 img/portfolio-project-dns-1-1600.webp,d391dac1b50e501ca2f9895e8376c8325081a6bf42aab8e53e3fe78191248516,239424,2,o-zavode/index.html | obekty/index.html,Магазин ДНС · Томск | Рейка над стойкой выдачи в торговом зале,0,0
 img/portfolio-project-dns-1-360.webp,d4645d78b231115d8d530eed23a1d787e6e8cd1c6d5e0295120d2185867c732b,17828,2,o-zavode/index.html | obekty/index.html,,0,2
 img/portfolio-project-dns-1-800.webp,0f61e6b5dfd8f53754e37665f813a34e9eac7f3dc1cc72da696da7aead22605a,62290,2,obekty/index.html | partneram/index.html,"Магазин ДНС, Томск | Металлические потолочные элементы в торговом зале DNS | Рейка над стойкой выдачи в торговом зале",0,0
@@ -6277,6 +6281,10 @@ img/portfolio-project-himki-2-800.webp,b4e76425c2de385c8a201b2a0417178379a7d5347
 img/portfolio-project-himki-dec02-1-1600.webp,f82533f747ac572b7412d62ace47b6523e2de5ce000062e11637b6f19d3641e2,863092,2,maf/skulptury/index.html | obekty/index.html,Панно «Лев Толстой» — Химки. Входная группа парка,0,0
 img/portfolio-project-himki-dec02-1-360.webp,dce60fc1ee982878248518be352bc9fec74ffdaad9d5f828d7b67a2375ef5232,33378,1,maf/skulptury/index.html,,0,1
 img/portfolio-project-himki-dec02-1-800.webp,c2ddd79624e252da5e6c9f5a541d15b33d0306889a7fe0f1ea7b4f5c7f2ca1b5,152246,1,obekty/index.html,"Панно «Лев Толстой» — Химки. Входная группа парка | Парк имени Льва Толстого, Химки",0,0
+img/portfolio-project-hook-on-dominant-peregovornaya-1440.webp,3f4d716d1082584037c45d720c76aea3b27f55baf114f358f9beb3158d3e647d,118816,1,potolki/kassetnye/hook-on/index.html,"Потолок Hook-on — Чёрные перфорированные кассеты в переговорной БЦ «Доминант», Кемерово",0,0
+img/portfolio-project-hook-on-dominant-peregovornaya-1600.webp,dc99a591baafd82330fd3c154489f81f76f5c8669e3f957162e9e3aaeb6634e3,197308,1,potolki/kassetnye/hook-on/index.html,,0,0
+img/portfolio-project-hook-on-dominant-peregovornaya-1920.webp,7dabfe3097f959b6e7a8247dd3a34810eb794028d906b79ad7e892c2a3fa833d,274764,1,potolki/kassetnye/hook-on/index.html,"Потолок Hook-on — Чёрные перфорированные кассеты в переговорной БЦ «Доминант», Кемерово",0,0
+img/portfolio-project-hook-on-dominant-peregovornaya-800.webp,7824c74aaa2d6be517d27ac0efb4252273643db88421d175ee00942b1dcbe78c,47260,1,potolki/kassetnye/hook-on/index.html,"Потолок Hook-on — Чёрные перфорированные кассеты в переговорной БЦ «Доминант», Кемерово",0,0
 img/portfolio-project-koltsa-essentuki-dec02-1-1600.webp,a1939b6d96fb26590e346bbf53db7ecbfa67faacecb979c42d9b2f44c85fdcec,344650,2,maf/skulptury/index.html | obekty/index.html,Кольца — Ессентуки. Зеркальные кольца в сквере Любви,0,0
 img/portfolio-project-koltsa-essentuki-dec02-1-360.webp,3582dad12f1e7c3c4f0d905a0080af51733a000653fc63ab7ef9bbb7870ba5f7,27932,1,maf/skulptury/index.html,,0,1
 img/portfolio-project-koltsa-essentuki-dec02-1-800.webp,b6dd068d8c53272317934227631fa300d1054d87841fa16195eecb228951b02b,91580,1,obekty/index.html,"Кольца — Ессентуки. Зеркальные кольца в сквере Любви | Кольца, Ессентуки",0,0
