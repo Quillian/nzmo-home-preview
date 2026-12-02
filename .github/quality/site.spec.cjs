@@ -302,7 +302,8 @@ for(const width of [320,390,768,1440]) for(const route of routes) test(`${width}
 });
 test('preview form validation and optional contact method',async({page})=>{
   await page.goto('http://127.0.0.1:8765/potolki/reechnye/');
-  const form=page.locator('form[data-lead-v2]').first();
+  await page.locator('.rail-project-contact__actions button').click();
+  const form=page.locator('dialog[open] form[data-lead-v2]');
   await expect(form).toBeVisible();
   const select=form.locator('select').first();
   await expect(select).not.toHaveAttribute('required','');
@@ -317,15 +318,32 @@ test('preview form validation and optional contact method',async({page})=>{
   await expect(form.locator('[data-lead-contact]')).toHaveAttribute('type','tel');
   expect(await form.evaluate(f=>f.checkValidity())).toBe(false);
   await expect(form.locator('input[type="checkbox"][required]')).not.toBeChecked();
-  await form.locator('[data-lead-contact]').fill('+79190000000');
+  const contact=form.locator('[data-lead-contact]');
+  await contact.focus();
+  await contact.pressSequentially('89190000000');
+  await expect(contact).toHaveValue('+7 (919) 000-00-00');
+  for(const raw of ['+7919000000','+791900000000']){
+    await contact.fill(raw);
+    await form.locator('[data-lead-submit]').click();
+    expect(await contact.evaluate(el=>el.validity.customError)).toBe(true);
+    expect(await contact.inputValue()).toContain(raw.slice(-3));
+  }
+  await select.selectOption('max');
+  await contact.fill('+375 29 123-45-67');
+  await expect(contact).toHaveValue('+375 29 123-45-67');
+  await select.selectOption('telegram');
+  await contact.fill('@project_test');
+  await expect(contact).toHaveValue('@project_test');
+  await select.selectOption('phone');
+  await contact.fill('+79190000000');
   await expect(form.locator('[name="message"]')).not.toHaveAttribute('required','');
   await form.locator('[name="message"]').fill('Удобно обсудить после 14:00');
   await preferences.locator('summary').click();
   await expect(form.locator('[name="message"]')).toBeHidden();
   await form.locator('input[name="agree"]').check();
-  await form.getByRole('button',{name:'Получить расчёт',exact:true}).click();
+  await form.locator('[data-lead-submit]').click();
   await expect(page).toHaveURL(/\/spasibo\/$/);
-  await expect(page.locator('[data-receipt-contact]')).toHaveText('+79190000000');
+  await expect(page.locator('[data-receipt-contact]')).toHaveText('+7 (919) 000-00-00');
   await expect(page.locator('[data-receipt-status]')).toContainText('заявка не отправлена');
   const details=page.locator('[data-details-panel]');
   await expect(details).not.toHaveAttribute('open','');
@@ -336,10 +354,11 @@ test('preview form validation and optional contact method',async({page})=>{
 
   // A quick enquiry must work without opening the optional section at all.
   await page.goto('http://127.0.0.1:8765/potolki/reechnye/');
-  const quick=page.locator('form[data-lead-v2]').first();
+  await page.locator('.rail-project-contact__actions button').click();
+  const quick=page.locator('dialog[open] form[data-lead-v2]');
   await quick.locator('[data-lead-contact]').fill('quick@example.com');
   await quick.locator('input[name="agree"]').check();
-  await quick.getByRole('button',{name:'Получить расчёт',exact:true}).click();
+  await quick.locator('[data-lead-submit]').click();
   await expect(page).toHaveURL(/\/spasibo\/$/);
   await expect(page.locator('[data-receipt-contact]')).toHaveText('quick@example.com');
   await expect(page.locator('[data-receipt-status]')).toContainText('заявка не отправлена');
@@ -513,7 +532,7 @@ for(const route of ['/potolki/reechnye/','/potolki/reechnye/kuboobraznye/','/pot
  await dlg.locator('[data-lead-submit]').click();await expect(dlg).toBeVisible();await expect(page).not.toHaveURL(/spasibo/);
  await dlg.locator('[name=contact]').fill('+79190000000');await dlg.locator('[data-lead-submit]').click();await expect(dlg).toBeVisible();
  await dlg.press('Escape');await expect(cta).toBeFocused();await calc.locator('[name=s]').fill('310');await cta.click();
- await expect(dlg.locator('[name=config]')).toHaveValue(/Площадь: 310 м²/);await expect(dlg.locator('[name=contact]')).toHaveValue('+79190000000');
+ await expect(dlg.locator('[name=config]')).toHaveValue(/Площадь: 310 м²/);await expect(dlg.locator('[name=contact]')).toHaveValue('+7 (919) 000-00-00');
  await dlg.locator('summary').click();const axe=await new AxeBuilder({page}).include('.calc-lead').analyze();expect(axe.violations).toEqual([]);
  expect(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
  await dlg.locator('[name=agree]').check();await dlg.locator('[data-lead-submit]').click();await expect(page).toHaveURL(/\/spasibo\/$/);
@@ -526,7 +545,7 @@ test('calculator rejects invalid inputs and retains draft after adapter failure'
  await page.goto('http://127.0.0.1:8765/potolki/reechnye/');const calc=page.locator('[data-railcalc]'),cta=calc.locator('[data-rc-cta]'),dlg=page.locator('.calc-lead');
  for(const invalid of ['','0','-10']){await calc.locator('[name=s]').fill(invalid);await cta.click();await expect(dlg).not.toBeVisible();}
  await calc.locator('[name=s]').fill('120');await cta.click();await dlg.locator('[name=contact]').fill('+79190000000');await dlg.locator('[name=agree]').check();await dlg.locator('[data-lead-submit]').click();
- await expect(dlg.locator('[data-lead-status]')).toContainText('Не удалось отправить');await expect(dlg.locator('[name=contact]')).toHaveValue('+79190000000');
+ await expect(dlg.locator('[data-lead-status]')).toContainText('Не удалось отправить');await expect(dlg.locator('[name=contact]')).toHaveValue('+7 (919) 000-00-00');
  expect((await page.evaluate(()=>window.capturedLead)).config).toContain('Площадь: 120 м²');await expect(dlg.locator('[data-lead-submit]')).toBeEnabled();
 });
 test('contacts are compact and company details remain downloadable',async({page,request})=>{

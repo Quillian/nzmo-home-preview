@@ -14,32 +14,123 @@
   const read = () => { try { const d=JSON.parse(sessionStorage.getItem(KEY)); if(d && typeof d==='object' && d.payload && typeof d.payload==='object' && Date.now()-d.savedAt<TTL && d.savedAt<=Date.now()) return d; sessionStorage.removeItem(KEY); } catch (_) {} return null; };
   const event = (action,kind) => document.dispatchEvent(new CustomEvent('nzmo:lead-ui',{detail:{action,kind}}));
   function status(node, message, error=false) { node.hidden=false;node.textContent=message;node.classList.toggle('is-error',error); }
+  const phoneExample = '+7 (999) 123-45-67';
+  const emptyPrefix = '+7 (';
+  const phoneCharacters = /^\+?[\d\s().-]+$/;
+  const phoneMode = mode => mode === 'phone' || mode === 'max';
+  const digitsOnly = text => text.replace(/\D/g, '');
+
+  function formatContact(raw, mode, complete) {
+    if (mode && !phoneMode(mode)) return raw;
+    const text = raw.trim();
+    if (!phoneCharacters.test(text)) return raw;
+    if (text.startsWith('+') && !text.startsWith('+7')) return raw;
+    let digits = digitsOnly(text);
+    if (!text.startsWith('+7') && !phoneMode(mode) && (!complete || digits.length < 10)) return raw;
+    if (!digits) return raw;
+    const hasDomesticPrefix = /^[78][\s(.-]/.test(text) || (/^[78]/.test(digits) && digits.length !== 10);
+    if (text.startsWith('+7') || hasDomesticPrefix) digits = digits.slice(1);
+    // Keep overflow visible. Submission validates the full number.
+    if (!digits) return emptyPrefix;
+    let result = emptyPrefix + digits.slice(0, 3);
+    if (digits.length > 3) result += ') ' + digits.slice(3, 6);
+    if (digits.length > 6) result += '-' + digits.slice(6, 8);
+    if (digits.length > 8) result += '-' + digits.slice(8);
+    return result;
+  }
+
+  function applyContactFormat(input, mode, complete) {
+    const raw = input.value;
+    const formatted = formatContact(raw, mode, complete);
+    if (formatted === raw) return;
+    const caret = input.selectionStart ?? raw.length;
+    const trailingDigits = digitsOnly(raw.slice(caret)).length;
+    input.value = formatted;
+    if (document.activeElement !== input) return;
+    let pos = formatted.length;
+    for (let left = trailingDigits; pos > 0 && left > 0;) {
+      if (/\d/.test(formatted[--pos])) left--;
+    }
+    input.setSelectionRange(pos, pos);
+  }
+
   function setupContact(form) {
     const input=form.querySelector('[data-lead-contact]'), select=form.querySelector('[data-contact-method]');
     if(!input || !select)return;
     function update(){
-      const labels={phone:['Телефон','+7 999 123-45-67','tel','tel'],telegram:['Имя пользователя в Telegram','@username','text','off'],max:['Телефон для связи в MAX','+7 999 123-45-67','tel','tel'],email:['Email','mail@company.ru','email','email']};
-      const spec=labels[select.value] || ['Телефон или email','+7 999 123-45-67','text','off'];
+      const labels={phone:['Телефон',phoneExample,'tel','tel'],telegram:['Имя пользователя в Telegram','@username','text','off'],max:['Телефон для связи в MAX',phoneExample,'tel','tel'],email:['Email','mail@company.ru','email','email']};
+      const spec=labels[select.value] || ['Телефон или email','Телефон или email','text','off'];
       const label=form.querySelector('[data-contact-label]');label.replaceChildren(document.createTextNode(spec[0]+' '));
       if(!form.classList.contains('lead-form--compact')){const small=document.createElement('small');small.textContent=input.required?'обязательно':'необязательно';label.append(small);}
       const summary=form.querySelector('[data-reply-summary]');if(summary)summary.textContent=select.value?'Ответ: '+methods[select.value].toLowerCase():'Выбрать способ ответа';
       input.spellcheck=false;input.autocapitalize='none';input.type=spec[2];input.autocomplete=spec[3];input.placeholder=spec[1];input.inputMode=spec[2]==='tel'?'tel':spec[2]==='email'?'email':'text';input.setCustomValidity('');
     }
-    select.addEventListener('change',update);input.addEventListener('input',()=>input.setCustomValidity(''));update();
+    let hintOnly = false;
+    // An untouched focus hint is never a contact, including on an Enter-key submit.
+    form.addEventListener('submit', () => {
+      if (hintOnly && input.value === emptyPrefix) input.value = '';
+    }, true);
+    input.addEventListener('focus', () => {
+      if (phoneMode(select.value) && !input.value) {
+        input.value = emptyPrefix;
+        input.select();
+        hintOnly = true;
+      }
+    });
+    input.addEventListener('beforeinput', event => {
+      if (hintOnly && input.value === emptyPrefix && event.inputType.startsWith('insert')) input.select();
+      hintOnly = false;
+      if (input.value === emptyPrefix && event.inputType.startsWith('delete')) input.select();
+      if (!input.value.startsWith(emptyPrefix) || (select.value && !phoneMode(select.value))) return;
+      const start = input.selectionStart, end = input.selectionEnd;
+      if (start !== end) return;
+      // Backspace/Delete next to a separator should remove the adjacent digit.
+      if (event.inputType === 'deleteContentBackward' && start > emptyPrefix.length) {
+        let i = start;
+        while (i > emptyPrefix.length && /\D/.test(input.value[i - 1])) i--;
+        if (i !== start) input.setSelectionRange(i - 1, start);
+      } else if (event.inputType === 'deleteContentForward') {
+        let i = start;
+        while (i < input.value.length && /\D/.test(input.value[i])) i++;
+        if (i !== start) input.setSelectionRange(start, Math.min(i + 1, input.value.length));
+      }
+    });
+    input.addEventListener('input', event => {
+      input.setCustomValidity('');
+      if (!event.isComposing) applyContactFormat(input, select.value, event.inputType === 'insertFromPaste' || event.inputType === 'insertReplacementText');
+    });
+    input.addEventListener('blur', () => {
+      if (input.value === emptyPrefix && hintOnly) input.value = '';
+      else applyContactFormat(input, select.value, true);
+      hintOnly = false;
+    });
+    select.addEventListener('change', () => {
+      if (input.value === emptyPrefix) input.value = '';
+      hintOnly = false;
+      update();
+      applyContactFormat(input, select.value, true);
+    });
+    update();
+    applyContactFormat(input, select.value, true);
     return update;
   }
   function validate(form, required=true) {
-    const input=form.querySelector('[data-lead-contact]'), mode=value(form,'contact_method'), contact=input.value.trim();
+    const input=form.querySelector('[data-lead-contact]'), mode=value(form,'contact_method');
+    applyContactFormat(input,mode,true);
+    const contact=input.value.trim();
     input.setCustomValidity('');
-    const phone=/^\+?[\d\s().-]+$/.test(contact) && contact.replace(/\D/g,'').length>=10 && contact.replace(/\D/g,'').length<=15;
+    const digits=digitsOnly(contact);
+    const foreign=contact.startsWith('+') && !contact.startsWith('+7');
+    const phone=phoneCharacters.test(contact) && (foreign ? /^[1-9]\d{9,14}$/.test(digits) : contact.startsWith('+7') && digits.length===11);
+    const phoneError=foreign ? 'Введите номер полностью, с кодом страны.' : 'Проверьте номер: после +7 нужны ровно 10 цифр. Например, '+phoneExample+'.';
     const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     const telegram=/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(contact) || /^https:\/\/t\.me\/[A-Za-z][A-Za-z0-9_]{4,31}\/?$/.test(contact);
     let message='';
     if(required && !contact)message='Укажите телефон или email для связи.';
     else if(contact && mode==='email' && !email)message='Проверьте email: например, mail@company.ru.';
-    else if(contact && (mode==='phone'||mode==='max') && !phone)message='Введите номер полностью, с кодом страны.';
+    else if(contact && (mode==='phone'||mode==='max') && !phone)message=phoneError;
     else if(contact && mode==='telegram' && !telegram)message='Укажите имя пользователя Telegram: @username. Его можно найти в настройках Telegram.';
-    else if(contact && !mode && !phone && !email)message='Укажите полный телефон или email. Для Telegram выберите способ ответа.';
+    else if(contact && !mode && !phone && !email)message=phoneCharacters.test(contact) ? phoneError : 'Укажите полный телефон или email. Для Telegram выберите способ ответа.';
     if(message)input.setCustomValidity(message);
     const invalid=[...form.elements].find(el=>typeof el.checkValidity==='function'&&!el.checkValidity());
     if(invalid){const details=invalid.closest('details');if(details)details.open=true;invalid.reportValidity();return false;}
