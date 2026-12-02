@@ -193,13 +193,17 @@
 .maf-contact__person strong { font: 500 clamp(20px, 2vw, 28px)/1.2 var(--font-display); color: var(--navy-800); }
 .maf-contact__person span { font-size: 15px; color: var(--text-body); }
 .maf-contact__body { min-width: 0; align-self: center; padding: clamp(28px, 3.2vw, 48px); }
-.maf-contact__body h2 { margin: 14px 0 12px; font-size: clamp(27px, 2.65vw, 40px); line-height: 1.12; text-wrap: balance; }
+.maf-contact__body h2 { margin: 0 0 14px; font-size: clamp(27px, 2.65vw, 40px); line-height: 1.12; text-wrap: balance; }
 .maf-contact__body .lead { max-width: none; margin: 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; }
 .maf-contact__benefits { display: grid; gap: 8px; list-style: none; margin: 20px 0 24px; padding: 0; }
 .maf-contact__benefits li { position: relative; padding-left: 17px; line-height: 1.45; }
 .maf-contact__benefits li::before { content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%; left: 0; top: .6em; background: var(--ochre-500); }
-.maf-contact__links { display: flex; flex-wrap: wrap; gap: 8px 26px; border-top: 1px solid var(--border-hair); padding-top: 17px; margin-bottom: 18px; }
-.maf-contact__links a { font-weight: 600; color: var(--navy-800); text-decoration: underline; text-decoration-color: #b2aaa0; text-underline-offset: .22em; }
+.maf-contact__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.maf-contact__phone { display: inline-flex; align-items: center; min-height: 44px; font: 600 19px var(--font-tech); letter-spacing: .01em; color: var(--text-strong); white-space: nowrap; text-decoration: none; }
+.maf-contact__phone:hover, .maf-contact__phone:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+@media (min-width: 761px) {
+  .maf-contact__grid { min-height: clamp(395px, 33.5vw, 483px); }
+}
 @media (min-width: 761px) and (max-width: 1000px) {
   .maf-contact__person img { width: 120%; max-width: none; left: -10%; }
 }
@@ -209,4 +213,14 @@
   .maf-contact__person figcaption { order: -1; padding: 20px 22px 4px; }
   .maf-contact__person img { position: static; height: clamp(215px, 56vw, 275px); }
   .maf-contact__body { padding: 24px 22px 28px; }
+}
+@media (max-width: 1000px) {
+  .maf-contact__actions { gap: 8px 14px; }
+  .maf-contact__actions .btn { padding-inline: 16px; }
+  .maf-contact__phone { font-size: 17px; }
+}
+@media (max-width: 520px) {
+  .maf-contact__actions { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px; }
+  .maf-contact__actions .btn { min-width: 0; padding: 10px 6px; white-space: normal; font-size: 14px; line-height: 1.25; text-align: center; }
+  .maf-contact__phone { font-size: clamp(14px, 4vw, 17px); }
 }
