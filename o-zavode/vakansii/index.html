@@ -21,7 +21,8 @@
 <link rel="stylesheet" href="/css/styles.css?v=573e6710">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://nzmo-home.vercel.app/#org","name":"НЗМО — Новосибирский завод металлообработки","alternateName":"НЗМО","url":"https://nzmo-home.vercel.app/","logo":"https://nzmo-home.vercel.app/img/logo/04_gorizont_gold-navy.svg","telephone":"+7 (383) 234-91-52","email":"zakaz@nzmo.ru","address":{"@type":"PostalAddress","addressLocality":"Новосибирск","streetAddress":"ул. Челюскинцев, 30/2, офис 410","addressCountry":"RU"},"contactPoint":{"@type":"ContactPoint","telephone":"+7 (383) 234-91-52","contactType":"sales","areaServed":"RU","availableLanguage":"ru"},"foundingDate":"2021","taxID":"5406813782","brand":[{"@type":"Brand","name":"AIRWOOD"},{"@type":"Brand","name":"ALFAPANEL"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u0413\u043b\u0430\u0432\u043d\u0430\u044f","item":"https://nzmo-home.vercel.app/"},{"@type":"ListItem","position":2,"name":"\u041e \u0437\u0430\u0432\u043e\u0434\u0435","item":"https://nzmo-home.vercel.app/o-zavode/"},{"@type":"ListItem","position":3,"name":"\u0412\u0430\u043a\u0430\u043d\u0441\u0438\u0438","item":"https://nzmo-home.vercel.app/o-zavode/vakansii/"}]}</script>
-<link rel="stylesheet" href="/css/careers.css?v=647ece47">
+<link rel="stylesheet" href="/css/careers.css?v=77eea80d">
+<script src="/js/careers.js?v=97308e71" defer></script>
 </head>
 <body>
 <header class="header">
@@ -156,94 +157,129 @@
     </div>
   </div>
 </header><main id="work-area">
-<div class="careers">
+<div class="careers" data-careers>
   <div class="container">
     <nav class="crumbs" aria-label="Вы здесь">
       <ol><li><a href="/">Главная</a></li><li><a href="/o-zavode/">О заводе</a></li><li><span aria-current="page">Вакансии</span></li></ol>
     </nav>
     <section class="careers-hero" aria-labelledby="careers-title">
-      <div class="careers-hero__copy">
-        <h1 class="t-1" id="careers-title">Работа в НЗМО</h1>
-        <p>Проектируем и выпускаем металлические потолки, фасады и системы чистых помещений в Новосибирске.</p>
-        <a class="btn btn--ochre btn--md" href="#vakansii">Смотреть вакансии</a>
-      </div>
-      <div class="careers-hero__media">
-        <img src="/img/team/komanda-zavoda-nzmo-2026-1920.webp?v=04d7018c"
-             srcset="/img/team/komanda-zavoda-nzmo-2026-960.webp?v=80798ac8 960w, /img/team/komanda-zavoda-nzmo-2026-1920.webp?v=04d7018c 1920w"
-             sizes="(max-width: 760px) calc(100vw - 40px), 56vw" width="1920" height="523"
-             alt="Команда НЗМО" fetchpriority="high" decoding="async">
-      </div>
+      <h1 class="t-1" id="careers-title">Работа в НЗМО</h1>
+      <p>В Новосибирске мы проектируем и выпускаем металлические потолки, фасады и системы чистых помещений.</p>
     </section>
 
     <section class="careers-section" id="vakansii" aria-labelledby="careers-jobs-title">
       <div class="careers-section__head">
-        <h2 class="t-2" id="careers-jobs-title">Открытые вакансии</h2>
-
+        <h2 class="t-2" id="careers-jobs-title">Вакансии</h2>
+        <a class="careers-hh" href="https://novosibirsk.hh.ru/employer/6017303?tab=VACANCIES" aria-label="Вакансии НЗМО на HeadHunter">
+          <span class="careers-hh__mark" aria-hidden="true">hh</span><span>НЗМО на hh.ru</span>
+        </a>
       </div>
 
-      <div class="careers-job">
-        <div>
-          <p class="careers-job__status">Актуальные объявления и условия публикуем на hh.ru.</p>
-          <p>Там же можно подписаться на новые вакансии НЗМО.</p>
-        </div>
-        <a class="btn btn--outline btn--md" href="https://novosibirsk.hh.ru/employer/6017303?tab=VACANCIES">Список на hh.ru</a>
-      </div>
+      <ul class="careers-jobs">
 
-      <article class="careers-job careers-job--open-application">
-        <div>
-          <h3>Менеджер по проектным продажам</h3>
-          <p>Принимаем резюме от специалистов по B2B-продажам. В НЗМО менеджер ведёт строительные проекты вместе со сметчиками и конструкторами, от подбора решения до поставки на объект.</p>
-          <p class="careers-job__location">Новосибирск, ул. Челюскинцев, 30/2</p>
-        </div>
-        <a class="btn btn--outline btn--md" href="mailto:zakaz@nzmo.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5%20%E2%80%94%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B8" aria-label="Отправить резюме на направление «Проектные продажи»">Отправить резюме</a>
-      </article>
+        <li>
+          <button type="button" class="careers-job" data-role="project-sales" aria-haspopup="dialog">
+            <span class="careers-job__title">Менеджер по проектным продажам</span>
+            <span class="careers-job__meta">Новосибирск<span>Приём резюме</span></span>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+          </button>
+        </li>
+
+      </ul>
+      <noscript><p>Описание и отклик доступны с JavaScript. Резюме также можно прислать на <a href="mailto:zakaz@nzmo.ru">zakaz@nzmo.ru</a>.</p></noscript>
     </section>
 
-    <section class="careers-section careers-culture" aria-labelledby="careers-culture-title">
-      <div class="careers-section__head"><h2 class="t-2" id="careers-culture-title">Как мы работаем</h2></div>
-      <div class="careers-culture__grid">
-        <article class="careers-culture__item">
-          <h3>Ведём проект вместе</h3>
-          <div class="careers-culture__image careers-culture__portraits">
-            <img src="/img/team/viktoriya-domnikova.webp?v=49d5d91a" width="420" height="420" alt="Виктория Домникова" loading="lazy" decoding="async">
-            <img src="/img/team/aleksey-pchelintsev.webp?v=0af11e01" width="420" height="420" alt="Алексей Пчелинцев" loading="lazy" decoding="async">
+    <section class="careers-section careers-story" aria-labelledby="careers-story-title">
+      <div class="careers-story__grid">
+        <div>
+          <h2 class="t-2" id="careers-story-title">Как вырос НЗМО</h2>
+          <p>Мы начинали с металлической рейки и небольшого цеха в Новосибирске. Сегодня у нас своё конструкторское бюро и завод, где делают изделия и для серийных поставок, и по чертежам конкретного объекта.</p>
+          <p>Мы ценим возможность вместе разобраться в сложной задаче и увидеть результат. Менеджеры обсуждают замысел с конструкторами, конструкторы сверяют решение с цехом. Так на заводе появились металлические рёбра для четырёх 30-метровых колонн в Толмачёво.</p>
+          <div class="careers-story__links">
+            <a class="careers-link" href="/o-zavode/#komanda">Познакомиться с командой</a>
+            <a class="careers-link" href="/obekty/#project-tolmachevo">Проект в Толмачёво</a>
           </div>
-          <p>Менеджер знает задачу заказчика, конструктор подбирает решение, цех отвечает за изготовление. Открытые вопросы решаем вместе до запуска заказа.</p>
-          <a class="careers-link" href="/o-zavode/#komanda">Команда НЗМО</a>
-        </article>
-        <article class="careers-culture__item">
-          <h3>Проверяем детали</h3>
-          <div class="careers-culture__image">
-            <img src="/img/factory-operator-console-640.webp?v=bad24dab"
-                 srcset="/img/factory-operator-console-640.webp?v=bad24dab 640w, /img/factory-operator-console-1280.webp?v=ea27f802 1280w"
-                 sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="640" height="426"
-                 alt="Специалист НЗМО у пульта управления станком" loading="lazy" decoding="async">
-          </div>
-          <p>Проверяем металл, геометрию и покрытие. Перед отгрузкой сверяем комплект, чтобы на объект пришли детали по проекту.</p>
-          <a class="careers-link" href="/servis/garantiya-i-kachestvo/">Как проверяем качество</a>
-        </article>
-        <article class="careers-culture__item">
-          <h3>Берёмся за сложное</h3>
-          <div class="careers-culture__image">
-            <img src="/img/portfolio-project-tolmachevo-1-800.webp?v=89ea11c8"
-                 srcset="/img/portfolio-project-tolmachevo-1-360.webp?v=2f88bb8b 360w, /img/portfolio-project-tolmachevo-1-800.webp?v=89ea11c8 800w"
-                 sizes="(max-width: 760px) calc(100vw - 40px), 30vw" width="800" height="566"
-                 alt="Металлическая облицовка 30-метровых колонн в терминале Толмачёво" loading="lazy" decoding="async">
-          </div>
-          <p>В Толмачёво мы облицевали четыре колонны высотой 30 метров. Металлические рёбра каждой колонны расходятся под стеклянным куполом.</p>
-          <a class="careers-link" href="/obekty/#project-tolmachevo">Проект в Толмачёво</a>
-        </article>
+        </div>
+        <dl class="careers-facts">
+          <div><dt>2021</dt><dd>год основания</dd></div>
+          <div><dt>3 500 <span>м²</span></dt><dd>собственное производство</dd></div>
+          <div><dt>85+</dt><dd>городов с нашими проектами</dd></div>
+        </dl>
       </div>
-    </section>
-
-    <section class="careers-contact" aria-labelledby="careers-contact-title">
-      <div>
-        <h2 class="t-2" id="careers-contact-title">Хотите работать в НЗМО?</h2>
-        <p>Приложите резюме и напишите, чем хотите заниматься. Офис и производство находятся в Новосибирске.</p>
-      </div>
-      <a class="btn btn--ochre btn--md" href="mailto:zakaz@nzmo.ru?subject=%D0%A0%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5%20%D0%B2%20%D0%9D%D0%97%D0%9C%D0%9E">Отправить резюме</a>
     </section>
   </div>
+
+  <dialog class="career-dialog" aria-labelledby="career-role-heading" data-role-dialog>
+    <div class="career-dialog__panel">
+      <button type="button" class="career-dialog__close" aria-label="Закрыть описание" data-close-dialog>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div data-role-content></div>
+    </div>
+  </dialog>
+
+  <dialog class="career-dialog" aria-labelledby="career-application-heading" data-application-dialog>
+    <div class="career-dialog__panel">
+      <button type="button" class="career-dialog__close" aria-label="Закрыть форму отклика" data-close-dialog>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <button type="button" class="career-dialog__back" data-back-to-role>К описанию вакансии</button>
+      <h2 id="career-application-heading" class="career-dialog__title">Откликнуться</h2>
+      <p class="career-dialog__meta" data-application-role></p>
+      <form class="career-form" method="dialog" data-application-form data-email="zakaz@nzmo.ru">
+        <div class="career-form__pair">
+          <label>Имя <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Телефон или email <input name="contact" maxlength="160" required></label>
+        </div>
+        <label>Ссылка на резюме на hh.ru <span class="career-form__optional">Необязательно</span>
+          <input name="resume" type="url" inputmode="url" maxlength="400" placeholder="https://hh.ru/resume/…">
+        </label>
+        <label>Сопроводительное письмо <span class="career-form__optional">Необязательно</span>
+          <textarea name="letter" rows="3" maxlength="3000"></textarea>
+        </label>
+        <label>Резюме и другие файлы <span class="career-form__optional">Необязательно</span>
+          <input name="attachments" type="file" accept=".pdf,.doc,.docx" multiple aria-describedby="career-file-hint">
+          <span class="career-form__hint" id="career-file-hint">PDF, DOC, DOCX. До 3 файлов, до 10 МБ суммарно.</span>
+        </label>
+        <p class="career-form__hint">Подготовим письмо для отправки из вашей почты. Получатель — zakaz@nzmo.ru.</p>
+        <div class="career-form__actions">
+          <button type="submit" class="btn btn--ochre btn--md">Подготовить письмо</button>
+          <button type="button" class="careers-link career-form__copy" data-copy-application hidden>Скопировать текст письма</button>
+        </div>
+        <p class="career-form__status" role="status" data-application-status></p>
+      </form>
+    </div>
+  </dialog>
+
+
+  <template data-role-template="project-sales">
+    <h2 id="career-role-heading" class="career-dialog__title" tabindex="-1">Менеджер по проектным продажам</h2>
+    <p class="career-dialog__meta">Новосибирск · Приём резюме</p>
+    <div class="career-role__details">
+      <p>Проектные продажи продукции НЗМО для коммерческих и общественных объектов. Менеджер ведёт заказ вместе со сметчиками, конструкторами и производством.</p>
+
+      <section>
+        <h3>Чем предстоит заниматься</h3>
+        <ul><li>Общаться с заказчиками, архитекторами и подрядчиками, собирать требования к проекту.</li><li>Подбирать решение с технической командой, готовить предложение и вести переговоры.</li><li>Согласовывать комплектацию и сроки, сопровождать заказ до поставки на объект.</li></ul>
+      </section>
+
+      <section>
+        <h3>Какой опыт пригодится</h3>
+        <ul><li>B2B или проектные продажи. Опыт работы со строительством и отделочными материалами будет плюсом.</li></ul>
+      </section>
+
+      <section>
+        <h3>Где работать</h3>
+        <ul><li>Офис НЗМО в Новосибирске, ул. Челюскинцев, 30/2.</li></ul>
+      </section>
+
+    </div>
+    <div class="career-form__actions">
+      <button type="button" class="btn btn--ochre btn--md" data-open-application>Откликнуться</button>
+
+    </div>
+  </template>
+
 </div>
 </main>
 <footer class="footer">

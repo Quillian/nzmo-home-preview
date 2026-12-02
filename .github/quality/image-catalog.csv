@@ -418,9 +418,9 @@ img/factory-metal-coil-storage-1280.webp,4e88e82dd7a77e7801bcb0b99418eb6412a625c
 img/factory-metal-coil-storage-320.webp,f93ca901fbd8e6ab3ae841d30aa1906be430eb35c8923350c794c7b17ae869c3,11298,0,,,0,0
 img/factory-metal-slat-forming-1280.webp,301970ec22e8d6d09383a849278835bee4b1863a2278a088b57a70ca69327524,129272,1,o-zavode/index.html,Формовка металлической рейки на производственной линии,0,0
 img/factory-metal-slat-forming-320.webp,77c0554e084a89d68292044ec2f456a3c0e08f0ce565900a19066b860af8de38,15810,0,,,0,0
-img/factory-operator-console-1280.webp,f735cf29a8c382f8f725aa76f7039c79ec088480f46dac438de90cdbc6b38fd5,61786,1,o-zavode/vakansii/index.html,Специалист НЗМО у пульта управления станком,0,0
+img/factory-operator-console-1280.webp,f735cf29a8c382f8f725aa76f7039c79ec088480f46dac438de90cdbc6b38fd5,61786,0,,,0,0
 img/factory-operator-console-1600.webp,95d8fee0cfff69dd3091885aef8b553fc87f55c5cfb0e8a9c0fb9b586a99eb34,81940,0,,,0,0
-img/factory-operator-console-640.webp,ab3f5849fabab0c45664acd90863b3604c551bb4f4b10670d64ab9ccf22013e7,23814,1,o-zavode/vakansii/index.html,Специалист НЗМО у пульта управления станком,0,0
+img/factory-operator-console-640.webp,ab3f5849fabab0c45664acd90863b3604c551bb4f4b10670d64ab9ccf22013e7,23814,0,,,0,0
 img/factory-owner-20261105-1400.webp,ce78dac3982c525680c66b0d28e01640ecfc1dffd75b3bd97683744d7e55e671,188378,0,,,0,0
 img/factory-owner-20261105-1600.png,114330cd68b19c8d6163903b48bae65c727351099094ff57215023f50f2b0f48,3271160,0,,,0,0
 img/factory-owner-20261105-2400.webp,64332b8b76dbf1fedb9a0ecec7f54e325e3e1835090d7b9ccdaa6c51d700effd,460482,0,,,0,0
@@ -431,7 +431,7 @@ img/factory-sculpture-20261112-1280.webp,040c13722f0628735f87996f2d8d3a78fb584a3
 img/factory-sculpture-20261112-320.webp,7bae6073ca947ab800216127b9ab3313a1973dfe1e6a83b64cc82546fdfa5814,15620,0,,,0,0
 img/factory-selector/ceh-nzmo-1440.webp,a5c703e389bcf7db2812f1aadc4cb68d5b57bbc1702efdd584aebb4bdca2066b,225444,1,index.html,Оборудование и металлические заготовки в цехе НЗМО,0,0
 img/factory-selector/ceh-nzmo-2400.webp,08a31da3f7f41dcd202d475c2a364e5cce4cb8309f332a14a19c2985273ec1a5,484018,0,,,0,0
-img/factory-selector/ceh-nzmo-768.webp,e0d03a365e052791995eefc7eecd48d295e420036f90aff6ee1803e10bec9b56,82360,2,css/careers.css | index.html,Оборудование и металлические заготовки в цехе НЗМО,0,0
+img/factory-selector/ceh-nzmo-768.webp,e0d03a365e052791995eefc7eecd48d295e420036f90aff6ee1803e10bec9b56,82360,1,index.html,Оборудование и металлические заготовки в цехе НЗМО,0,0
 img/factory-selector/gibka-metalla-nzmo-1440.webp,40ece57c47353a587fc2b866e537bd631baa053f3deaee25f71b567c262538a5,100006,2,index.html | izdeliya-iz-metalla-po-chertezham/index.html,Гибка листового металла в цехе НЗМО | Рабочий подаёт лист металла на листогибочный пресс,0,0
 img/factory-selector/gibka-metalla-nzmo-768.webp,fb29b02829e7c55e7c3bab50cf2b3b8e033204b64db1b66c626fe9d0a1f2847c,39318,2,index.html | izdeliya-iz-metalla-po-chertezham/index.html,Гибка листового металла в цехе НЗМО | Рабочий подаёт лист металла на листогибочный пресс,0,0
 img/factory-selector/lazernaya-rezka-nzmo-1440.webp,af371b957ddbd6a33948ad6d0c43f75bbf5c4548b6f3e311866f91dcb9441a5f,95578,1,index.html,Лазерная резка листового металла на станке НЗМО,0,0
@@ -6444,8 +6444,8 @@ img/portfolio-project-taiga-3-1600.webp,c5eb80d7628ba7ab6470b3cc5d74682f7f3e5e57
 img/portfolio-project-taiga-3-360.webp,c4fc21a0a5fb40b6be91418d6ee8f4b6564e334edce8b58f784f6d07820f292c,15288,1,obekty/index.html,,0,1
 img/portfolio-project-taiga-3-800.webp,626e27711c4cfcd3220ec9bb9558d78a1d334bc212369eafb3868a5db309d511,73550,1,obekty/index.html,Рейка в коридоре,0,0
 img/portfolio-project-tolmachevo-1-1600.webp,8304d7aa6e181a33a27a6b3af9351df30be8399942cdea4a97c7dee38674a5a1,270540,2,o-zavode/index.html | obekty/index.html,Аэропорт «Толмачёво» · Новосибирск | Облицованная металлом колонна в зале терминала,0,0
-img/portfolio-project-tolmachevo-1-360.webp,2f025de0fb5e3f70c113e16bfbc1b5d005122b28145b1690f39c8a0ce6cb27b2,20334,4,izdeliya-iz-metalla-po-chertezham/index.html | o-zavode/index.html | o-zavode/vakansii/index.html | obekty/index.html,Металлическая облицовка 30-метровых колонн в терминале Толмачёво | Металлическая облицовка колонн в новом терминале Толмачёво,0,2
-img/portfolio-project-tolmachevo-1-800.webp,70d3f65eeab193a3cd7abe06ed91caa5dfa7d716c5fa063b9d05fc3b6a827a52,69208,4,izdeliya-iz-metalla-po-chertezham/index.html | o-zavode/vakansii/index.html | obekty/index.html | partneram/index.html,"Аэропорт «Толмачёво», Новосибирск | Металлическая облицовка 30-метровых колонн в терминале Толмачёво | Металлическая облицовка колонн в новом терминале Толмачёво | Металлическая облицовка колонны в терминале Толмачёво | Облицованная металлом колонна в зале терминала",0,0
+img/portfolio-project-tolmachevo-1-360.webp,2f025de0fb5e3f70c113e16bfbc1b5d005122b28145b1690f39c8a0ce6cb27b2,20334,3,izdeliya-iz-metalla-po-chertezham/index.html | o-zavode/index.html | obekty/index.html,Металлическая облицовка колонн в новом терминале Толмачёво,0,2
+img/portfolio-project-tolmachevo-1-800.webp,70d3f65eeab193a3cd7abe06ed91caa5dfa7d716c5fa063b9d05fc3b6a827a52,69208,3,izdeliya-iz-metalla-po-chertezham/index.html | obekty/index.html | partneram/index.html,"Аэропорт «Толмачёво», Новосибирск | Металлическая облицовка колонн в новом терминале Толмачёво | Металлическая облицовка колонны в терминале Толмачёво | Облицованная металлом колонна в зале терминала",0,0
 img/portfolio-project-tolmachevo-2-1600.webp,93612744976fce98ab749c0775baaa0e6e114803043a64bdada71b0848181242,564518,1,obekty/index.html,Облицовка колонны со стороны зала,0,0
 img/portfolio-project-tolmachevo-2-360.webp,e1a1dae5813690ebfd9c91698d5bf0ee648e4b2893c215c580b6994774558fb4,29284,1,obekty/index.html,,0,1
 img/portfolio-project-tolmachevo-2-800.webp,3a5912282602e07361973bffe5486427a3155cac3de1d9269ffdd3406b62e5e7,123592,1,obekty/index.html,Облицовка колонны со стороны зала,0,0
@@ -6869,7 +6869,7 @@ img/t24_wool-800.webp,5e75ad0409aeb10697d8cffaa6572db60da1e2fd87ed487a924c84757d
 img/t24_wool_interior_20261105-1400.webp,68d99f06c46e7b7ee124f41b728522197f6c444887479339e02446a13f743316,77884,0,,,0,0
 img/t24_wool_interior_20261105-800.webp,647a81cc30b546850ad5cc4f5db28cf93506d9b9d6887fc3d9e719cd9e58ff98,31020,0,,,0,0
 img/team-nzmo-2026-1920.webp,fa0430c4fa1779766612202fc33f40e8e86d5feff64bf9aecce1344f158bb2d8,150342,0,,,0,0
-img/team/aleksey-pchelintsev.webp,41d5700d622f06caf2bdd414da1e511322b00c7242868fdc34b272dcdb5f22e7,16530,2,o-zavode/index.html | o-zavode/vakansii/index.html,Алексей Пчелинцев,0,1
+img/team/aleksey-pchelintsev.webp,41d5700d622f06caf2bdd414da1e511322b00c7242868fdc34b272dcdb5f22e7,16530,1,o-zavode/index.html,,0,1
 img/team/andrey-podpalov.webp,4f2e61be3506ba5100d03917cebe26bfcc6e48750c89e8850fe6445b81c4641f,15970,1,o-zavode/index.html,,0,1
 img/team/anton-lodya.webp,d29064c738c665787e9d165b50f6a67b2b28caa723af3a4450920190af9ad864,16846,1,o-zavode/index.html,,0,1
 img/team/anton-trubin.webp,32d6b19e09439bf1c436d6c23382fdb9a8f48f409713bbdfb6c4ead8a13eee22,16212,1,o-zavode/index.html,,0,1
@@ -6879,13 +6879,13 @@ img/team/grigoriy-khvoichkin.webp,f98075880d1d5f3ac1a2fa296a90a9549abd55c66e4d13
 img/team/igor-trunov.webp,932a0a26a6f0ed7d6c55da269b27eb0bbe665c92bd3dfe132ee448810876f571,18242,1,o-zavode/index.html,,0,1
 img/team/irina-gridunova.webp,1676365a300f3de4c91adb999099d0785477a1e8fc7419890fed957867d13b25,30050,1,o-zavode/index.html,,0,1
 img/team/kirill-semenov.webp,71de501c2a3ca942dedc2ef6203bae69386d4dfa43639e50f670e42d89fb4e5d,16900,1,o-zavode/index.html,,0,1
-img/team/komanda-zavoda-nzmo-2026-1920.webp,56920fc6528e8212c5f49eb5a58ab83abe4049b6a2d32a576d44d6db87e21afe,134438,2,index.html | o-zavode/vakansii/index.html,"Команда НЗМО | Команда завода НЗМО, 2026 год",0,0
+img/team/komanda-zavoda-nzmo-2026-1920.webp,56920fc6528e8212c5f49eb5a58ab83abe4049b6a2d32a576d44d6db87e21afe,134438,1,index.html,"Команда завода НЗМО, 2026 год",0,0
 img/team/komanda-zavoda-nzmo-2026-2880.webp,9c1509b495d3fd87995a845f170fce3e0d4b799f19e5a1c9a2e79bad2a878a01,249454,1,index.html,"Команда завода НЗМО, 2026 год",0,0
-img/team/komanda-zavoda-nzmo-2026-960.webp,50d9c84861b50665d316756a9951ca83e3d5b2375cf9acb36bf4e2a24520567b,49968,2,index.html | o-zavode/vakansii/index.html,"Команда НЗМО | Команда завода НЗМО, 2026 год",0,0
+img/team/komanda-zavoda-nzmo-2026-960.webp,50d9c84861b50665d316756a9951ca83e3d5b2375cf9acb36bf4e2a24520567b,49968,1,index.html,"Команда завода НЗМО, 2026 год",0,0
 img/team/maksim-fadeev.webp,a9d9c1c3dda0a3a78c67c13e570df8169595c3143ab557f3aa422fe05605ebdc,19706,1,o-zavode/index.html,,0,1
 img/team/olga-nesteryuk-retouched.webp,7cb383ddfb8faab708e670a6c3ae351f39d8c5dbe9b1f9a01a1a39c9b5c17c22,43416,2,maf/skulptury/index.html | o-zavode/index.html,Ольга Нестерюк,0,1
 img/team/portrait-placeholder-20261105.png,9977625766a7ab4314e560d4d7996fc37d8a6bfbb1e7e352a28327e1f57b1ea4,1415386,0,,,0,0
-img/team/viktoriya-domnikova.webp,0200b3b669019648373dd6fea2a91ff84474a2c41781d1bf6814ffba9eec2875,26348,2,o-zavode/index.html | o-zavode/vakansii/index.html,Виктория Домникова,0,1
+img/team/viktoriya-domnikova.webp,0200b3b669019648373dd6fea2a91ff84474a2c41781d1bf6814ffba9eec2875,26348,1,o-zavode/index.html,,0,1
 img/team/viktoriya-orudzheva.webp,33ea6b4d4643eee4c29a7549261aa00000134af54a6c8c7ac49464ab1c7b3ece,42462,1,o-zavode/index.html,,0,1
 img/team/vladimir-semyanov-v2.webp,4bf923ec24d133d23185d9d6d8424ffcbec28e7ed75549af9b8a58922051188b,16118,1,o-zavode/index.html,,0,1
 img/tura-montazh-kirpich-1200.webp,5d693c4816c373ca7751d542c40cd58114ce6000a71ef43226a5c7bc280f5c4c,11220,1,ograzhdeniya/zabory-zhalyuzi/index.html,"Забор-жалюзи — На кирпичный или каменный столб, схема установки",0,0
