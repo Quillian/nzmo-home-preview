@@ -1065,7 +1065,6 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 
 .cover-price {margin:12px 0 0}
 .cover-price .price--hero {padding:0;border:0;background:transparent;color:white}
-.rc__num input[type="number"] {border-bottom:1px solid currentColor}
 .rc__num input[type="number"]:focus-visible {outline:2px solid var(--ochre-500);outline-offset:2px}
 #certificate-request {scroll-margin-top:var(--header-h)}
 
