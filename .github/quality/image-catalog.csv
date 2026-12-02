@@ -5707,7 +5707,7 @@ img/maf-20261202/yugorskiy-biatlonist-panorama-1280.webp,d8f531e5b0aa174dda90025
 img/maf-20261202/yugorskiy-biatlonist-panorama-1920.webp,b04dcda4822a9fbf683e339b2553a209181b133e1555a5aa028328d7146330f7,113198,1,maf/skulptury/index.html,Скульптура «Югорский биатлонист» из нержавеющей стали в Ханты-Мансийске,0,0
 img/maf-20261202/yugorskiy-biatlonist-panorama-2688.webp,605eb2a745a2616bda32e377796968bf90783471abc532ef5f692661fef5dc24,177446,1,maf/skulptury/index.html,Скульптура «Югорский биатлонист» из нержавеющей стали в Ханты-Мансийске,0,0
 img/maf-800-clean.png,7d271bbecb1aabf3878080252158aae3f383ed20c17b2939d84d4df73cbd0106,526718,0,,,0,0
-img/maf-portfolio/art-obekt-tomat.webp,fe1a1586e2e628022f263b2acde5e67846521a3dcf7dec99e910bd69d67b07d2,89494,1,maf/skulptury/index.html,Томат — Сызрань. Набережная у Сызранского кремля,0,0
+img/maf-portfolio/art-obekt-tomat.webp,fe1a1586e2e628022f263b2acde5e67846521a3dcf7dec99e910bd69d67b07d2,89494,0,,,0,0
 img/maf-portfolio/geometriya-koltsa.webp,a99805e264f321cdac1d113fc22af1aee206af74733867b0f4384c47ba91f6e0,134006,0,,,0,0
 img/maf-portfolio/lityaya-bronza.webp,e056917d043d39022275f6b26fd0b94cad7bc8d586472772ac3477618f4525cb,53400,0,,,0,0
 img/maf-portfolio/obrazets-bronza-contour.webp,7eebe4eacd75a5458a2578db07acb677171ebc4718638d52def93395c453707b,92320,1,maf/skulptury/index.html,Бронза с коричневой патиной и полированной кромкой,0,0
@@ -5723,13 +5723,19 @@ img/maf-portfolio/olga-nesteryuk.webp,8065ff43e48ce1e7da175aef150b4c8e1f08db7060
 img/maf-portfolio/panno-lev-tolstoy-khimki.webp,66e7a1155a7bcf4b04ab9de030ba64b5b6aae1668cf663a69107cc24b7494226,151678,1,maf/skulptury/index.html,Панно «Лев Толстой» — Химки. Входная группа парка,0,0
 img/maf-portfolio/panno-palatka.webp,1a5e931d017092a2bac81fcc06aa7838c6681fd4b0f23cee55cdcb56ab4478d1,151334,0,,,0,0
 img/maf-portfolio/polirovannaya-stal.webp,85de42f53c396ce9bb2a57925fe8038a9049d6a4d6ff788956a03c29e812b2fc,83506,0,,,0,0
-img/maf-portfolio/skulptura-semya.webp,e90d770ab27ca6a23774c1cf58c651147374079a5b74f50dc9d76b47182880d0,112312,1,maf/skulptury/index.html,Семья — Анапа. Скульптурная группа у родильного дома,0,0
+img/maf-portfolio/semya-anapa-card-88087c4f.webp,516726c3656680959af5925b05e6c94a1f0a4ea91e7637786532fa3f14be2f00,144874,1,maf/skulptury/index.html,Семья — Анапа. Скульптурная группа у родильного дома,0,0
+img/maf-portfolio/semya-anapa-full-88087c4f.webp,1c49b182610c6bca912f5b1b0f1e0b871d3bb34798357768cf1a3647e89bc3ba,653966,1,maf/skulptury/index.html,Семья — Анапа. Скульптурная группа у родильного дома,0,0
+img/maf-portfolio/skulptura-semya.webp,e90d770ab27ca6a23774c1cf58c651147374079a5b74f50dc9d76b47182880d0,112312,0,,,0,0
 img/maf-portfolio/soldat-bronza-faktura.webp,1430a6969a637e1d12c36b4aa94a194812b7b2bc34e9de4de3480077be0a627b,21092,0,,,0,0
 img/maf-portfolio/soldat-novogorny-arhiv.webp,c192a8dd34ec306d8249d5e2ec2f5c18015eb24b060f495fc4356cb6335cf0d0,51846,1,maf/skulptury/index.html,"Готовая бронзовая фигура солдата с птицей, Новогорный",0,0
 img/maf-portfolio/soldat-patina-v-tsekhe.webp,834e0c1d66dc5daf1a46c86596bb6cbd364213596290ed5f6565c0ba81ed0c9d,129504,1,maf/skulptury/index.html,Бронзовая фигура солдата с птицей после патинирования в цехе,0,0
 img/maf-portfolio/soldat-posle-patiny-small.webp,ed7a6987564235c083dd46ef29ac5ee99c506bffe8883f6b93cd9b74af2a1f1d,45518,0,,,0,0
 img/maf-portfolio/soldat-posle-patiny.webp,4222754ea8da8720311490d00ca3b766fdce5ca2e411fd9eff3d4395391908e8,185346,0,,,0,0
 img/maf-portfolio/stekloplastik-srez.webp,35c058455ec1f7308d152aaa5f2210a5bc608d6314b39eeaf1a4429e25eef149,58120,0,,,0,0
+img/maf-portfolio/tomat-syzran-card-4666dbb3.webp,7318517ce7fe15a759f182735d9f0b75811dcd70b7a0c72116ae4a874e2d6773,116274,1,maf/skulptury/index.html,Томат — Сызрань. Набережная у Сызранского кремля,0,0
+img/maf-portfolio/tomat-syzran-full-4666dbb3.webp,e2213a57ad38ee519d4f5c658a4bd712b3f96a79c4eee32408de6737b5d33202,633396,1,maf/skulptury/index.html,Томат — Сызрань. Набережная у Сызранского кремля,0,0
+img/maf-portfolio/zerkalnyy-polumesyats-card-b0e6a433.webp,6ba064d62c53197da54f2e1fc03e3fe950cb45f9d9d545c38335ef3c830cb2e1,178192,1,maf/skulptury/index.html,Зеркальный полумесяц во дворе жилого комплекса,0,0
+img/maf-portfolio/zerkalnyy-polumesyats-full-b0e6a433.webp,d8ce74f80b23a37dfd8ab7d2e579fa2ba4eb0b0c291309d4e3f93134d9c5ee02,1056694,1,maf/skulptury/index.html,Зеркальный полумесяц во дворе жилого комплекса,0,0
 img/mn-armstrong-t24-1400.webp,27b10c22b87ccde8a21ee754829faaf3ff9e4809992b256069bc4627e6bec251,247206,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
 img/mn-armstrong-t24-720.webp,5d37838961bfe1e00bb59d9956e420528ee4839349f3294239f880a2d3f377b9,61384,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
 img/mn-clip-in-1400.webp,3f02c67e184f4244064c5684c4eff9e1d8a3c9fdb9af57ce6a0738e7b3c1285a,154670,135,404.html | 404/index.html | chistye-pomeshcheniya/dveri/index.html | chistye-pomeshcheniya/gml-paneli/index.html | chistye-pomeshcheniya/index.html,,0,135
@@ -6553,9 +6559,9 @@ img/portfolio-project-yuzhno-sakhalinsk-airport-1-800.webp,d1ba03311a8f0c0bc32c6
 img/portfolio-project-yuzhno-sakhalinsk-airport-2-1600.webp,e5f1e894b9c7e5293ac62c178a8fb7491a97ed7e70bf06bbbe5f73b8e9594385,57872,1,obekty/index.html,Стол и стеллаж по проекту,0,0
 img/portfolio-project-yuzhno-sakhalinsk-airport-2-360.webp,41ac391c314933e039ba7e0e60a1eda41ae455797d48f6699df3c1f8b5c01969,13964,1,obekty/index.html,,0,1
 img/portfolio-project-yuzhno-sakhalinsk-airport-2-800.webp,574e6f49e65447ac37472c77b3e31d86970439270972f429b503dc64754225b0,39350,1,obekty/index.html,Стол и стеллаж по проекту,0,0
-img/portfolio-project-zerkalnyy-polumesyats-dec02-1-1600.webp,bb700859092496cfa3cbf48132117ce8de468ad830dad8f1f741670d267fa235,429556,2,maf/skulptury/index.html | obekty/index.html,Зеркальный полумесяц во дворе жилого комплекса | Зеркальный полумесяц. Арт-объект во дворе жилого комплекса,0,0
+img/portfolio-project-zerkalnyy-polumesyats-dec02-1-1600.webp,bb700859092496cfa3cbf48132117ce8de468ad830dad8f1f741670d267fa235,429556,2,maf/skulptury/index.html | obekty/index.html,Зеркальный полумесяц. Арт-объект во дворе жилого комплекса,0,0
 img/portfolio-project-zerkalnyy-polumesyats-dec02-1-360.webp,27ac06bcdbc9d3ca61c58934ec7f11350a8f97977f7136e0a8850488e2deb362,25988,1,maf/skulptury/index.html,,0,1
-img/portfolio-project-zerkalnyy-polumesyats-dec02-1-800.webp,5e34f920f03986037b4592cc9b42d80cb592b208657389db0385a6eefc45ee38,102158,2,maf/skulptury/index.html | obekty/index.html,Зеркальный полумесяц | Зеркальный полумесяц во дворе жилого комплекса | Зеркальный полумесяц. Арт-объект во дворе жилого комплекса,0,0
+img/portfolio-project-zerkalnyy-polumesyats-dec02-1-800.webp,5e34f920f03986037b4592cc9b42d80cb592b208657389db0385a6eefc45ee38,102158,1,obekty/index.html,Зеркальный полумесяц | Зеркальный полумесяц. Арт-объект во дворе жилого комплекса,0,0
 img/portfolio-tomsk-lounge-1200.webp,b8b5efe89775aa5500c27af721fd827b598bca2f6c07d8f2c665742632d0ddaf,141176,0,,,0,0
 img/portfolio-tomsk-lounge-1600.webp,d1523b51234972f47ae8c54c5cf1f1f11a85c3eb19b9e20d7e6c3616d953f1ef,161252,0,,,0,0
 img/portfolio-tomsk-lounge-360.webp,f917da89ebecedfb0d4c07b3e36fc1c13109e5c6dc912db1ee4e8346ef431729,21194,0,,,0,0
