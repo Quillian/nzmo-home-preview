@@ -156,7 +156,11 @@ test('MAF gallery only browses project photos and shares the product layout',asy
   await expect(page.locator('a[href="/maf/gorodskaya-mebel/"]')).toHaveCount(0);
   await expect(page.locator('#dostavka')).toContainText('0 ₽');
   const gallery = page.locator('#raboty');
-  await expect(gallery.locator('a, button:not([data-stage-thumb])')).toHaveCount(0);
+  await expect(gallery.locator('a, button:not([data-stage-thumb],[data-stage-prev],[data-stage-next])')).toHaveCount(0);
+  await gallery.getByRole('button', {name:'Предыдущий объект'}).click();
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('19 / 19');
+  await gallery.getByRole('button', {name:'Следующий объект'}).click();
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 19');
   await gallery.locator('[data-stage]').press('ArrowRight');
   await expect(gallery.locator('[data-stage-title]')).toHaveText('Фонтан с «Геометкой»');
   await gallery.locator('[data-stage-thumb]').first().click();
