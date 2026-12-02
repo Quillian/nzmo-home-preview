@@ -458,6 +458,7 @@ img/gazprom-320.png,4de3e0880240db9227e5cd53ede05484a153d58637b16697f2473b82f971
 img/geo-bg.svg,1521b2571d52d269c682f7a2ee04bc2c9b46894d77272e0cdf0f1836a9eb65ad,100406,1,css/styles.css,,0,0
 img/geo-land.svg,1ab15260b86d536f576a70aa923d4d2fbe92f646e008d139e8308ddfe20adb31,100571,0,,,0,0
 img/geografiya-postavok-regiony.svg,d0e50f2683f88d7564f5bcfa956e5ce991295e252ebc1d5c86bf11b58981b009,137147,1,index.html,,0,0
+img/gladkie-stenovye-paneli-nerzhaveyushchaya-stal-1440.webp,b5dd28b6038879fdce035fec97c184506ba5554e9410bd2d8baec70ae9329c46,112518,1,steny-i-kolonny/stenovye-paneli/index.html,Стена из гладких шлифованных панелей с прямыми вертикальными и горизонтальными швами,0,0
 img/glassfactory-320.png,3dd7aab20abfa844df3bc98ab4afb102493487d4c8035397eff8a6592efba83a,6076,0,,,0,0
 img/gml-paneli-evromed-1440.webp,4422d7043a23c59ba5b4e3e2c632d36baf61e84c23122894ca9ca2538bd3f6f2,80552,1,chistye-pomeshcheniya/gml-paneli/index.html,"ГМЛ-панели в клинике «Евромед», Новосибирск",0,0
 img/gml-paneli-evromed-1920.webp,89850f76876362860f2bf5b3d0890354406a3bd154dcc4a57be99a14bd96f818,128398,1,chistye-pomeshcheniya/gml-paneli/index.html,"ГМЛ-панели в клинике «Евромед», Новосибирск",0,0
@@ -6160,10 +6161,13 @@ img/ph_ventfasad-1000.webp,fae54e83b6cdd1ef3d4dcc19f28c6284a054acd46fe7b97595fd7
 img/ph_ventfasad-1600.webp,8a2b88687294aa5d850dd5c2c3388b5b4f9c5e832d9893fd01c50a87aea0b9e7,84246,3,fasady/index.html | fasady/kassety/index.html | resheniya/promyshlennye-obekty/index.html,"Фасадные кассеты — Вентилируемый фасад, кассета скрытого крепления",0,0
 img/ph_ventfasad-1920.webp,804cd42f5bcc121119b958997ab96af431342646c763c3b203e3c36af5687d71,107330,3,fasady/index.html | fasady/kassety/index.html | resheniya/promyshlennye-obekty/index.html,Вентилируемый фасад — вентилируемый фасад · кассета скрытого крепления · порошковая окраска | Потолки и фасады для промышленных объектов — вентилируемый фасад · кассета скрытого крепления | Фасадные кассеты — вентилируемый фасад · кассета скрытого крепления,0,0
 img/ph_ventfasad-800.webp,b738b6d930cfba2ab441c1f0d0b300d8a610034e96364cacb069c9647e1ee8f1,31564,3,fasady/index.html | produktsiya/index.html | resheniya/index.html,Вентилируемый фасад — вентилируемый фасад · кассета скрытого крепления · порошковая окраска | Потолки и фасады для промышленных объектов — вентилируемый фасад · кассета скрытого крепления | Фасадные кассеты — вентилируемый фасад · кассета скрытого крепления,0,0
-img/portal-galaktika-1200.webp,9390e4cb4d0d1afd4624200a81be9e0fc78541f0d28fc7dc800679fcfea16cf1,531496,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовые двери с узкой металлической рамой и панелью вызова в ЖК «Галактика»,0,0
-img/portal-maki-otkos-1200.webp,348e8bc636f127b6d877bb4461387ff8f5c26bb7c9f42b7a018e0c72818d8ff5,245034,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовой портал ЖК «Маки» с широким стальным откосом и индикатором над дверями,0,0
-img/portal-normandiya-neman-1200.webp,d6c99d63fac9d3ea4e06c051f055676062a8bb3eca527e1aba768714838e809f,102040,1,steny-i-kolonny/liftovye-portaly/index.html,Светлое металлическое обрамление лифта в деревянной отделке холла ЖК «Нормандия-Неман»,0,0
-img/portaly-novatory-1200.webp,e770a0f915029eebd42e9603ceba96f4b8b152bc52c1f00384611e4844b81970,94582,1,steny-i-kolonny/liftovye-portaly/index.html,Два ряда лифтовых проёмов в холле ЖК «Новаторы»,0,0
+img/portal-galaktika-1200.webp,9390e4cb4d0d1afd4624200a81be9e0fc78541f0d28fc7dc800679fcfea16cf1,531496,0,,,0,0
+img/portal-glubokiy-otkos-1600.webp,4fb4dc6f512e55bc63403e91879b38a44689ea57e32a08cf5ac6f6e290f43bab,561856,1,steny-i-kolonny/liftovye-portaly/index.html,Боковой откос из стали и индикатор над лифтовыми дверями,0,0
+img/portal-kontrastnaya-rama-1600.webp,5c997c7cb9f5761ac98c569b7f2e64e6101c5745a7c72a0276c498e405ae8131,223722,1,steny-i-kolonny/liftovye-portaly/index.html,Тёмное обрамление светлых лифтовых дверей в панельной стене,0,0
+img/portal-maki-otkos-1200.webp,348e8bc636f127b6d877bb4461387ff8f5c26bb7c9f42b7a018e0c72818d8ff5,245034,0,,,0,0
+img/portal-normandiya-neman-1200.webp,d6c99d63fac9d3ea4e06c051f055676062a8bb3eca527e1aba768714838e809f,102040,0,,,0,0
+img/portal-uzkaya-rama-1600.webp,d99f55e857684777ae908268daea1aa8f138149ede0485ccd477be75a062d965,1032948,1,steny-i-kolonny/liftovye-portaly/index.html,Узкое стальное обрамление лифта у светлой стены,0,0
+img/portaly-novatory-1200.webp,e770a0f915029eebd42e9603ceba96f4b8b152bc52c1f00384611e4844b81970,94582,0,,,0,0
 img/portfolio-baikal-exterior-1200.webp,3b49fdd94c71745fe6a23b86684d583438a14478aae308bbd4fcae144bd6f239,61690,0,,,0,0
 img/portfolio-baikal-exterior-1600.webp,149d445ff8e579290368eaf14a1bf965f20d900d325bb07ba86205bf8518d29c,73154,0,,,0,0
 img/portfolio-baikal-exterior-360.webp,5e5b47f270752337e6b87e9c5693e928d8f03a1115c6808b57c892de5fd20eeb,8640,0,,,0,0
@@ -6967,7 +6971,7 @@ img/stal-fedya-stena-640.webp,4036be99ddcc8f2262d59c6c6dc7900d7a5f90b3d41b148232
 img/stal-stihiya-resepshn-480.webp,ea55023318addab5ac66d6d0223f4d34355c1d04d6423a9c5d834bdaa7451fd0,107258,1,steny-i-kolonny/nerzhaveyushchaya-stal/index.html,Фактурные стальные панели за стойкой музыкальной школы «Стихия» в Новосибирске,0,1
 img/stal-stihiya-resepshn-880.webp,291a47bd942738189df9e4214148f9416e1003cb590c850d4d1b576f3004fb51,336670,1,steny-i-kolonny/nerzhaveyushchaya-stal/index.html,Фактурные стальные панели за стойкой музыкальной школы «Стихия» в Новосибирске,0,0
 img/stenovye-kassety-serye-1200.webp,028b29ce9a495a360c1e8b8b99a4c8dc41ef0fc2cd9ff1533efce660cd949479,47732,1,steny-i-kolonny/stenovye-paneli/index.html,Светло-серые металлические кассеты с горизонтальными и вертикальными швами в холле,0,0
-img/stenovye-paneli-tolmachevo-1200.webp,8370688a1a9984fa254c6b395142c12fdd5b33f7f5c2b2c3b23572b1f9a71eb6,74670,1,steny-i-kolonny/stenovye-paneli/index.html,Стены коридора бизнес-зала S7 в Толмачёво с облицовкой из нержавеющей стали,0,0
+img/stenovye-paneli-tolmachevo-1200.webp,8370688a1a9984fa254c6b395142c12fdd5b33f7f5c2b2c3b23572b1f9a71eb6,74670,0,,,0,0
 img/stone-1000-clean.png,81a93e7b7765b1acaac391434b145a328c2ffe852e45e7198bc1c4e8024aecf4,567937,0,,,0,0
 img/styk-paneley-tolmachevo-1200.webp,7ac26a523c597ec31cc9029b0f591da26d9b2e9784df538fdae0f594dff764d5,76678,1,steny-i-kolonny/stenovye-paneli/index.html,Стык четырёх шлифованных стальных панелей в бизнес-зале S7,0,0
 img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1440.webp,41a5c6fba3af9c8ff9852b0959adb92db6218d9d69bf7bb100196669974aeb39,128426,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
