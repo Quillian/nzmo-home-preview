@@ -219,3 +219,14 @@
 
 /* Long product names must fit narrow phones without clipping. */
 .cta2 .cta2__t{overflow-wrap:anywhere;hyphens:auto}
+
+/* Dismissible context, including product selections and calculator summaries. */
+.lead-topic{position:relative;min-width:0;grid-column:1/-1}
+.lead-topic:has(> [hidden]){display:none}
+.lead-topic > :first-child{padding-inline-end:48px;min-height:44px;overflow-wrap:anywhere}
+.lead-topic__clear{position:absolute;inset:0 0 auto auto;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--navy-800);cursor:pointer}
+.lead-topic__clear::before,.lead-topic__clear::after{content:"";grid-area:1/1;width:13px;height:2px;background:currentColor;transform:rotate(45deg)}
+.lead-topic__clear::after{transform:rotate(-45deg)}
+.lead-topic__clear:hover{background:rgba(27,45,66,.08)}
+.lead-topic__clear:focus-visible{outline:2px solid var(--navy-800);outline-offset:-3px}
+.calc-lead .lead-topic .enquiry-selection,.mount-form-intro .lead-topic .lead-config{padding-inline-end:48px}

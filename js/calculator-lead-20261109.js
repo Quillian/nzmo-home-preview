@@ -19,6 +19,13 @@
   document.body.append(dialog);
   const form=dialog.querySelector('form'), phone=form.elements.namedItem('contact');
   form.dispatchEvent(new CustomEvent('nzmo:lead-init',{bubbles:true}));
+  const summary = dialog.querySelector('[data-calc-summary]');
+  window.NzmoLeadTopic.attach(form, summary, () => {
+    form.elements.product.value = '';
+    form.elements.quantity.value = '';
+    dialog.querySelector('details').hidden = true;
+    dialog.querySelector('[data-calc-parameters]').textContent = '';
+  });
   let opener=null;
   function text(box,selector){return box.querySelector(selector)?.innerText.trim()||'';}
   function snapshot(box){
@@ -44,7 +51,10 @@
       form.elements.namedItem('config').value=data.config;
       form.elements.namedItem('product').value=data.title;
       form.elements.namedItem('quantity').value=data.area+' м²';
-      dialog.querySelector('[data-calc-summary]').textContent=data.summary;
+      delete form.dataset.topicCleared;
+      summary.hidden=false;
+      summary.textContent=data.summary;
+      dialog.querySelector('details').hidden=false;
       dialog.querySelector('[data-calc-parameters]').textContent=data.config;
       dialog.querySelector('details').open=false;
       opener=trigger;dialog.showModal();document.documentElement.classList.add('calc-lead-open');phone.focus({preventScroll:true});

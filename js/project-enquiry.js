@@ -45,6 +45,7 @@
 
   function setTopic(form, topic) {
     if (!topic || !form.elements.config) return;
+    delete form.dataset.topicCleared;
     form.elements.config.value = topic;
     let echo = form.querySelector('[data-config-echo]');
     if (!echo) {
@@ -52,6 +53,7 @@
       echo.className = 'lead-config';
       echo.dataset.configEcho = '';
       form.prepend(echo);
+      window.NzmoLeadTopic.attach(form, echo);
     }
     echo.textContent = 'Тема заявки · ' + topic;
     echo.hidden = false;
@@ -165,7 +167,7 @@
           const original = form.elements.config;
           const field = document.createElement('textarea');
           field.name = original.name;
-          field.readOnly = true;
+          field.setAttribute('aria-label', 'Выбранная комплектация');
           field.rows = 2;
           field.value = link.dataset.enquiryTopic;
           const label = document.createElement('label');
@@ -175,7 +177,11 @@
           label.append(caption, field);
           original.replaceWith(label);
           form.prepend(label);
-          selectionField = {label, original};
+          delete form.dataset.topicCleared;
+          const row = window.NzmoLeadTopic.attach(form, label, () => {
+            submit.textContent = submit.dataset.leadAction = 'Получить расчёт';
+          });
+          selectionField = {row, original};
           if (echo) echo.hidden = true;
         } else {
           setTopic(form, link.dataset.enquiryTopic || previous.topic);
@@ -199,12 +205,17 @@
         marker.after(form);
         if (openedPreferences) openedPreferences.open = false;
         const usedProductSelection = Boolean(selectionField);
+        const cleared = form.dataset.topicCleared && !form.elements.config.value;
         if (selectionField) {
-          selectionField.label.replaceWith(selectionField.original);
+          selectionField.row.replaceWith(selectionField.original);
           selectionField = null;
         }
         if (form.elements.config?.value === openingConfig || usedProductSelection) form.elements.config.value = previous.topic || '';
-        if (echo) { echo.replaceChildren(...previous.content); echo.hidden = previous.hidden; }
+        if (cleared) form.elements.config.value = '';
+        if (echo) {
+          echo.replaceChildren(...(cleared ? [] : previous.content));
+          echo.hidden = cleared || previous.hidden;
+        }
         else form.querySelector('[data-config-echo]')?.remove();
         form.dataset.lead = previous.kind;
         if (submit && previous.action) {

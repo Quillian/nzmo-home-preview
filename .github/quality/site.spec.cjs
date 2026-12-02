@@ -320,7 +320,10 @@ test('preview form validation and optional contact method',async({page})=>{
   await expect(form.locator('input[type="checkbox"][required]')).not.toBeChecked();
   const contact=form.locator('[data-lead-contact]');
   await contact.focus();
-  await contact.pressSequentially('89190000000');
+  await expect(contact).toHaveValue('+7 (');
+  await contact.pressSequentially('8');
+  await expect(contact).toHaveValue('+7 (');
+  await contact.pressSequentially('9190000000');
   await expect(contact).toHaveValue('+7 (919) 000-00-00');
   for(const raw of ['+7919000000','+791900000000']){
     await contact.fill(raw);
@@ -796,6 +799,13 @@ test('a plate rail configuration can be shared and sent with the same visible pa
   await expect(config).toHaveValue(/рейка пластинчатая, сечение 150 × 10, шаг 90, RAL 7024 графит/);
   expect(await form.evaluate(f => new FormData(f).getAll('config'))).toEqual([await config.inputValue()]);
   await expect(form.getByRole('button', {name:'Отправить параметры на расчёт'})).toBeVisible();
+  await config.fill('Моя комплектация');
+  await expect(config).toHaveValue('Моя комплектация');
+  await form.locator('[name=contact]').fill('user@example.test');
+  await form.getByRole('button', {name:'Убрать тему заявки'}).click();
+  expect(await form.evaluate(f => new FormData(f).get('config'))).toBe('');
+  await expect(form.locator('[name=contact]')).toHaveValue('user@example.test');
+  await expect(form.getByRole('button', {name:'Получить расчёт'})).toBeVisible();
   await recipient.close();
 });
 

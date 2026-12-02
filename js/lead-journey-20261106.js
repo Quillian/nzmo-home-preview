@@ -8,7 +8,10 @@
   const TTL = 2 * 60 * 60 * 1000;
   const methods = {phone:'По телефону',telegram:'В Telegram',max:'В MAX',email:'По электронной почте'};
   const transport = () => window.NzmoLeadTransport && window.NzmoLeadTransport.ready === true ? window.NzmoLeadTransport : null;
-  const value = (form, name) => String(form.elements.namedItem(name)?.value || '').trim();
+  const value = (form, name) => {
+    const raw = form.elements.namedItem(name)?.value || '';
+    return name === 'contact' && raw === emptyPrefix ? '' : String(raw).trim();
+  };
   const uuid = () => crypto.randomUUID();
   const save = data => { try { sessionStorage.setItem(KEY, JSON.stringify({...data, savedAt: Date.now()})); return true; } catch (_) { return false; } };
   const read = () => { try { const d=JSON.parse(sessionStorage.getItem(KEY)); if(d && typeof d==='object' && d.payload && typeof d.payload==='object' && Date.now()-d.savedAt<TTL && d.savedAt<=Date.now()) return d; sessionStorage.removeItem(KEY); } catch (_) {} return null; };
@@ -65,12 +68,47 @@
       const summary=form.querySelector('[data-reply-summary]');if(summary)summary.textContent=select.value?'Ответ: '+methods[select.value].toLowerCase():'Выбрать способ ответа';
       input.spellcheck=false;input.autocapitalize='none';input.type=spec[2];input.autocomplete=spec[3];input.placeholder=spec[1];input.inputMode=spec[2]==='tel'?'tel':spec[2]==='email'?'email':'text';input.setCustomValidity('');
     }
-    // A focus hint stays out of the editable value, autofill and the payload.
+    const acceptsPhone = () => !select.value || phoneMode(select.value);
+    let countryEntered = false;
+    let literal = '';
+    let previousDisplay = '';
+    let pendingText = null;
+    function seedPrefix() {
+      if (!input.value && acceptsPhone()) {
+        input.value = emptyPrefix;
+        countryEntered = false;
+        literal = '';
+      }
+      previousDisplay = input.value;
+    }
     input.addEventListener('focus', () => {
-      if (phoneMode(select.value)) input.placeholder = emptyPrefix;
+      seedPrefix();
+      if (input.value === emptyPrefix) input.setSelectionRange(emptyPrefix.length, emptyPrefix.length);
     });
     input.addEventListener('beforeinput', event => {
-      if (!event.cancelable || !input.value.startsWith(emptyPrefix) || (select.value && !phoneMode(select.value))) return;
+      pendingText = null;
+      if (!acceptsPhone()) return;
+      const allSelected = input.selectionStart === 0 && input.selectionEnd === input.value.length;
+      if (event.inputType.startsWith('insert') && !event.isComposing) {
+        const text = event.data ?? event.dataTransfer?.getData('text/plain');
+        if (allSelected || (input.value === emptyPrefix && !countryEntered)) {
+          literal = '';
+          countryEntered = false;
+        }
+        // Keep the original spelling if someone enters a numeric email address
+        // in the combined contact field, even after phone separators appeared.
+        if (text != null && (allSelected || input.selectionStart === input.value.length || input.value === emptyPrefix)) {
+          pendingText = literal + text;
+        }
+        if (event.cancelable && input.value === emptyPrefix && !countryEntered && text != null) {
+          event.preventDefault();
+          input.value = text;
+          input.setSelectionRange(text.length, text.length);
+          input.dispatchEvent(new InputEvent('input', {bubbles:true, data:text, inputType:event.inputType}));
+        }
+        return;
+      }
+      if (!event.cancelable || !input.value.startsWith(emptyPrefix)) return;
       const start = input.selectionStart, end = input.selectionEnd;
       let from = start, to = end;
       // WebKit can use the original selection for its native delete. Apply the
@@ -97,25 +135,48 @@
     });
     input.addEventListener('input', event => {
       input.setCustomValidity('');
-      if (!event.isComposing) applyContactFormat(input, select.value, event.inputType === 'insertFromPaste' || event.inputType === 'insertReplacementText');
+      if (event.isComposing) return;
+      if (!acceptsPhone()) { previousDisplay = input.value; return; }
+      let raw = input.value;
+      // Some mobile autofill and paste events have no beforeinput data.
+      if (previousDisplay === emptyPrefix && !countryEntered && raw.startsWith(emptyPrefix)) {
+        raw = raw.slice(emptyPrefix.length);
+        input.value = raw;
+      }
+      const entered = pendingText;
+      pendingText = null;
+      if (!select.value && entered != null && /[a-z@_]/i.test(entered)) {
+        input.value = entered;
+      } else {
+        applyContactFormat(input, select.value || 'phone', true);
+      }
+      if (input.value === emptyPrefix) {
+        countryEntered = /^(?:[78]|\+7)$/.test(raw.trim());
+      }
+      literal = entered ?? (input.value.startsWith(emptyPrefix) ? digitsOnly(input.value.slice(emptyPrefix.length)) : input.value);
+      seedPrefix();
     });
     input.addEventListener('blur', () => {
-      if (phoneMode(select.value)) input.placeholder = phoneExample;
       applyContactFormat(input, select.value, true);
+      seedPrefix();
     });
     select.addEventListener('change', () => {
       if (input.value === emptyPrefix) input.value = '';
+      countryEntered = false;
+      literal = '';
       update();
       applyContactFormat(input, select.value, true);
+      seedPrefix();
     });
     update();
     applyContactFormat(input, select.value, true);
+    seedPrefix();
     return update;
   }
   function validate(form, required=true) {
     const input=form.querySelector('[data-lead-contact]'), mode=value(form,'contact_method');
     applyContactFormat(input,mode,true);
-    const contact=input.value.trim();
+    const contact=value(form, 'contact');
     input.setCustomValidity('');
     const digits=digitsOnly(contact);
     const foreign=contact.startsWith('+') && !contact.startsWith('+7');
@@ -137,6 +198,10 @@
   function payload(form, previous={}){
     const next={...previous};
     for(const name of ['name','contact','contact_method','message','city','deadline','product','quantity','contact_time','config'])if(form.elements.namedItem(name))next[name]=value(form,name);
+    if (form.elements.config) {
+      if (!next.config && form.dataset.topicCleared) next.topicCleared = true;
+      else delete next.topicCleared;
+    }
     next.agree=!!form.elements.namedItem('agree')?.checked;
     return next;
   }
@@ -193,9 +258,49 @@
     return {get:()=>[...files],set:next=>{files=next;render();},lock:locked=>{input.disabled=locked;list.querySelectorAll('button').forEach(b=>b.disabled=locked);drop.inert=locked;}};
   }
 
+  // Keep the control outside the caption: calculators can replace its text.
+  function attachTopicClear(form, caption, afterClear) {
+    if (caption.parentElement.classList.contains('lead-topic')) return caption.parentElement;
+    const row = document.createElement('div');
+    row.className = 'lead-topic';
+    caption.before(row);
+    row.append(caption);
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'lead-topic__clear';
+    clear.setAttribute('aria-label', 'Убрать тему заявки');
+    clear.title = 'Убрать тему заявки';
+    row.append(clear);
+    clear.addEventListener('click', () => {
+      form.elements.config.value = '';
+      form.dataset.topicCleared = 'true';
+      caption.hidden = true;
+      afterClear?.();
+      form.dispatchEvent(new Event('input', {bubbles:true}));
+      form.querySelector('[data-lead-contact]')?.focus({preventScroll:true});
+    });
+    return row;
+  }
+  window.NzmoLeadTopic = {attach: attachTopicClear};
+
   function initForm(form){
     if(form.dataset.leadReady)return;
     form.dataset.leadReady='true';
+    const config = form.elements.config;
+    let echo = form.querySelector('[data-config-echo]');
+    if (config?.value && !echo) {
+      echo = document.createElement('div');
+      echo.className = 'lead-config';
+      echo.dataset.configEcho = '';
+      form.prepend(echo);
+    }
+    if (echo) {
+      if (config?.value && !echo.textContent.trim()) {
+        echo.textContent = 'Тема заявки · ' + config.value;
+        echo.hidden = false;
+      }
+      attachTopicClear(form, echo);
+    }
     setupContact(form);
     const button=form.querySelector('[data-lead-submit]'), output=form.querySelector('[data-lead-status]');
     button.disabled=false;
@@ -243,7 +348,7 @@
   const accepted=draft.mode==='accepted' && draft.receipt && typeof draft.receipt.id==='string' && typeof draft.receipt.token==='string';
   form.elements.namedItem('contact').required=!!accepted;
   for(const name of ['name','contact','contact_method','message','city','deadline','product','quantity','contact_time'])if(typeof draft.payload[name]==='string' && form.elements.namedItem(name))form.elements.namedItem(name).value=draft.payload[name];
-  if(!value(form,'product') && /^\/(potolki|steny-i-kolonny|fasady|ograzhdeniya|chistye-pomeshcheniya|mebel|dveri|maf|osveshchenie|izdeliya-iz-metalla-po-chertezham)\//.test(draft.payload.page||''))form.elements.namedItem('product').value=(draft.payload.pageTitle||'').slice(0,240);
+  if(!draft.payload.topicCleared && !value(form,'product') && /^\/(potolki|steny-i-kolonny|fasady|ograzhdeniya|chistye-pomeshcheniya|mebel|dveri|maf|osveshchenie|izdeliya-iz-metalla-po-chertezham)\//.test(draft.payload.page||''))form.elements.namedItem('product').value=(draft.payload.pageTitle||'').slice(0,240);
   if(!value(form,'message') && draft.payload.config)form.elements.namedItem('message').value=draft.payload.config.slice(0,5000);
   consent.checked=!!draft.payload.agree;consent.required=!!accepted;
   if(consent.checked)form.querySelector('[data-details-consent]').hidden=true;
