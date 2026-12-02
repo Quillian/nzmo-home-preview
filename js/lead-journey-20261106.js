@@ -65,48 +65,46 @@
       const summary=form.querySelector('[data-reply-summary]');if(summary)summary.textContent=select.value?'Ответ: '+methods[select.value].toLowerCase():'Выбрать способ ответа';
       input.spellcheck=false;input.autocapitalize='none';input.type=spec[2];input.autocomplete=spec[3];input.placeholder=spec[1];input.inputMode=spec[2]==='tel'?'tel':spec[2]==='email'?'email':'text';input.setCustomValidity('');
     }
-    let hintOnly = false;
-    // An untouched focus hint is never a contact, including on an Enter-key submit.
-    form.addEventListener('submit', () => {
-      if (hintOnly && input.value === emptyPrefix) input.value = '';
-    }, true);
+    // A focus hint stays out of the editable value, autofill and the payload.
     input.addEventListener('focus', () => {
-      if (phoneMode(select.value) && !input.value) {
-        input.value = emptyPrefix;
-        input.select();
-        hintOnly = true;
-      }
+      if (phoneMode(select.value)) input.placeholder = emptyPrefix;
     });
     input.addEventListener('beforeinput', event => {
-      if (hintOnly && input.value === emptyPrefix && event.inputType.startsWith('insert')) input.select();
-      hintOnly = false;
-      if (input.value === emptyPrefix && event.inputType.startsWith('delete')) input.select();
-      if (!input.value.startsWith(emptyPrefix) || (select.value && !phoneMode(select.value))) return;
+      if (!event.cancelable || !input.value.startsWith(emptyPrefix) || (select.value && !phoneMode(select.value))) return;
       const start = input.selectionStart, end = input.selectionEnd;
-      if (start !== end) return;
-      // Backspace/Delete next to a separator should remove the adjacent digit.
-      if (event.inputType === 'deleteContentBackward' && start > emptyPrefix.length) {
-        let i = start;
-        while (i > emptyPrefix.length && /\D/.test(input.value[i - 1])) i--;
-        if (i !== start) input.setSelectionRange(i - 1, start);
+      let from = start, to = end;
+      // WebKit can use the original selection for its native delete. Apply the
+      // complete range ourselves when a formatting character is involved.
+      if (input.value === emptyPrefix && event.inputType.startsWith('delete')) {
+        from = 0;
+        to = input.value.length;
+      } else if (start !== end) {
+        return;
+      } else if (event.inputType === 'deleteContentBackward' && start > emptyPrefix.length) {
+        while (from > emptyPrefix.length && /\D/.test(input.value[from - 1])) from--;
+        if (from === start) return;
+        from--;
       } else if (event.inputType === 'deleteContentForward') {
-        let i = start;
-        while (i < input.value.length && /\D/.test(input.value[i])) i++;
-        if (i !== start) input.setSelectionRange(start, Math.min(i + 1, input.value.length));
+        while (to < input.value.length && /\D/.test(input.value[to])) to++;
+        if (to === end) return;
+        to = Math.min(to + 1, input.value.length);
+      } else {
+        return;
       }
+      event.preventDefault();
+      input.setRangeText('', from, to, 'start');
+      input.dispatchEvent(new InputEvent('input', {bubbles:true, inputType:event.inputType}));
     });
     input.addEventListener('input', event => {
       input.setCustomValidity('');
       if (!event.isComposing) applyContactFormat(input, select.value, event.inputType === 'insertFromPaste' || event.inputType === 'insertReplacementText');
     });
     input.addEventListener('blur', () => {
-      if (input.value === emptyPrefix && hintOnly) input.value = '';
-      else applyContactFormat(input, select.value, true);
-      hintOnly = false;
+      if (phoneMode(select.value)) input.placeholder = phoneExample;
+      applyContactFormat(input, select.value, true);
     });
     select.addEventListener('change', () => {
       if (input.value === emptyPrefix) input.value = '';
-      hintOnly = false;
       update();
       applyContactFormat(input, select.value, true);
     });
