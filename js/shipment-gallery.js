@@ -54,7 +54,7 @@
       toggle.dataset.play = playing ? 'on' : 'off';
       toggle.title = playing ? 'Приостановить показ' : 'Включить автопоказ';
       toggle.setAttribute('aria-label', toggle.title);
-      const reading = reviews && (strip.matches(':focus-within') || (matchMedia('(hover: hover)').matches && strip.matches(':hover')));
+      const reading = reviews && strip.matches(':focus-within');
       if (playing && inView && !dragging && !reading && !document.hidden) frame = requestAnimationFrame(tick);
     }
 
@@ -106,8 +106,6 @@
       update();
     });
     if (reviews) {
-      strip.addEventListener('pointerenter', update);
-      strip.addEventListener('pointerleave', update);
       strip.addEventListener('focusin', update);
       strip.addEventListener('focusout', () => requestAnimationFrame(update));
     }
