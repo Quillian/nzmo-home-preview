@@ -1,43 +1,31 @@
-/* Ceiling comparison on /potolki/. */
-.ceiling-guide {
-  overflow: hidden;
-  border: 1px solid var(--border-hair);
-  border-radius: 12px;
-  background: white;
-}
-.ceiling-guide table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
+/* Use the catalog comparison table, including its type and column headings. */
+.ceiling-guide .t { table-layout: fixed; }
+.ceiling-guide thead th:first-child { width: 25%; }
+.ceiling-guide thead th:nth-child(2) { width: 31%; }
+.ceiling-guide .t tbody th {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-strong);
+  letter-spacing: normal;
+  text-transform: none;
   text-align: left;
-  font-size: 16px;
-  line-height: 1.5;
 }
-.ceiling-guide th, .ceiling-guide td { padding: 18px 22px; vertical-align: top; }
-.ceiling-guide thead { background: var(--navy-800); color: white; }
-.ceiling-guide thead th { font-size: 14px; font-weight: 500; }
-.ceiling-guide thead th:first-child { width: 27%; }
-.ceiling-guide thead th:nth-child(2) { width: 30%; }
-.ceiling-guide tbody th { color: var(--navy-800); font-weight: 600; }
-.ceiling-guide tbody tr + tr > * { border-top: 1px solid var(--border-hair); }
-.ceiling-guide tbody tr:nth-child(even) { background: var(--surface-page); }
+.ceiling-guide .t tbody :is(th, td) {
+  padding: 17px clamp(18px, 2.4vw, 36px) 17px 0;
+  border-bottom: 1px solid var(--border-strong);
+  vertical-align: top;
+}
+.ceiling-guide .t tbody td:last-child { padding-right: 0; }
 .ceiling-guide__label { display: none; }
 .ceiling-cert-action { margin-top: 24px; }
+
 @media (max-width: 760px) {
-  .ceiling-guide { overflow: visible; border: 0; background: transparent; }
-  .ceiling-guide table, .ceiling-guide tbody { display: block; }
+  .ceiling-guide .t, .ceiling-guide tbody { display: block; }
   .ceiling-guide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ceiling-guide tbody tr {
-    display: grid;
-    gap: 12px;
-    padding: 18px;
-    background: white;
-    border: 1px solid var(--border-hair);
-    border-radius: 10px;
-  }
-  .ceiling-guide tbody tr:nth-child(even) { background: white; }
-  .ceiling-guide tbody tr + tr { margin-top: 10px; }
-  .ceiling-guide tbody tr > *, .ceiling-guide tbody tr + tr > * { display: block; padding: 0; border: 0; }
-  .ceiling-guide tbody th { font-size: 18px; line-height: 1.25; }
-  .ceiling-guide__label { display: block; margin-bottom: 2px; color: var(--text-muted); font-weight: 500; font-size: 13px; }
+  .ceiling-guide tbody tr { display: grid; gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--border-strong); }
+  .ceiling-guide tbody tr:first-child { border-top: 2px solid var(--navy-800); }
+  .ceiling-guide .t tbody :is(th, td) { padding: 0; border: 0; }
+  .ceiling-guide .t tbody th { font-size: 17px; line-height: 1.35; }
+  .ceiling-guide .t tbody td { display: grid; grid-template-columns: minmax(78px, .34fr) 1fr; gap: 12px; }
+  .ceiling-guide__label { display: block; font: 500 13px/1.4 var(--font-text); color: var(--text-muted); }
 }
