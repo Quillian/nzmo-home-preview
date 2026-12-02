@@ -5190,6 +5190,9 @@ img/l10_t3-1200.webp,c04ba5e0a673680e14bcb88d86270882deb881d08afe9e618dc8a9ac602
 img/lemana-pro-320.png,8cc93c4f1f6cba6ae4a0054b2d1596d2fe74f8baaa6a8cebab59a44508d7cff2,9502,2,index.html | o-zavode/index.html,Лемана Про,0,2
 img/liftovoy-portal-light.webp,b2560bdbbac6cf07f5b174ec99282cfae17e8f3a7c85e5aedd6b1ed41761b77d,48468,1,steny-i-kolonny/liftovye-portaly/index.html,Контурная подсветка портала и номер этажа,0,0
 img/liftovoy-portal-paint.webp,a38d84b42ddc22380026a82c9ea9c192f403883fa4bb5316ddd77f0d5f64416f,62500,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовый портал из окрашенной стали,0,0
+img/liftovoy-portal-shlifovannaya-stal-1440.webp,624e4bf2e5b17409f268c13925bb3760215e4ed4b733e550251789421c7e3b06,109524,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовой портал из шлифованной стали на фоне тёмной стены,0,0
+img/liftovoy-portal-shlifovannaya-stal-1920.webp,2248ca6db8d2bcf75d6c17536742b6a115a88f167a181c4611873ca49a01e502,204026,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовой портал из шлифованной стали на фоне тёмной стены,0,0
+img/liftovoy-portal-shlifovannaya-stal-800.webp,4d0d9ad8328011c284a15568dc89bc91d30e99a84ed642baea5dd3e3f40df50e,27654,2,steny-i-kolonny/index.html | steny-i-kolonny/liftovye-portaly/index.html,Лифтовой портал из шлифованной стали на фоне тёмной стены,0,0
 img/liftovoy-portal-stainless.webp,c345f44611f1310028c828c0169e559bbc19bde85228435fa6c46a2911e526bf,67492,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовый портал из шлифованной нержавеющей стали,0,0
 img/light-1000-clean.png,c454f4bcb8e9d3d15ebde9118aead91a2723f3b219174860f391976ff1db33f7,539385,0,,,0,0
 img/light_in_rail-900.png,bc7f98ec226d61e22034fd6d51cb9a8353d37b2ed1bee2a03e1d2843050c60a2,146360,1,osveshchenie/lineynye/index.html,Линейные светильники для потолка: встроенный в рейку,0,0
@@ -6078,10 +6081,10 @@ img/ph_maf_krylya-360.webp,8967b417023c39380f2ae8d8c581e0c3ac70179401ec6269e5fb8
 img/ph_maf_krylya-640.webp,b0c92e0ff6d75386e4d2b5b090718e2989d9434ed096d710a234427b472d7375,58024,0,,,0,0
 img/ph_maf_krylya-800.webp,579920714fb603aaeee37fd78a55cac61e8e29c000f1328cd9f07b93549b6c21,85060,2,index.html | produktsiya/index.html,"Малые архитектурные формы — г. Новосибирск · сквер «Крылья Сибири» · «Геометка», нержавеющая сталь",0,1
 img/ph_maki_lift-1200.webp,18204bd789630d0d4c5a19ed408d439be38c054c24fc178ab4b81e78b1154ad7,198494,0,,,0,0
-img/ph_maki_lift-1600.webp,eba1f4d41eaeaa5e7f07025940cc2ab88431486e9b765795f41de0fe9a266283,445538,1,steny-i-kolonny/liftovye-portaly/index.html,"Лифтовые порталы — ЖК «Маки», г. Новосибирск",0,0
-img/ph_maki_lift-1920.webp,d26c89b811244840b50bd848f4f7860f4331eb78d7561e432676e56194963420,743668,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовые порталы — г. Новосибирск · ЖК «Маки» · лифтовой холл,0,0
+img/ph_maki_lift-1600.webp,eba1f4d41eaeaa5e7f07025940cc2ab88431486e9b765795f41de0fe9a266283,445538,0,,,0,0
+img/ph_maki_lift-1920.webp,d26c89b811244840b50bd848f4f7860f4331eb78d7561e432676e56194963420,743668,0,,,0,0
 img/ph_maki_lift-360.webp,730986af9b45c42be45c97ce78f01f5937804933d10b1427bcc8782bfc46ea84,19950,0,,,0,0
-img/ph_maki_lift-800.webp,7a2e25459c07222ea05710bdad86b45415f2574307c19c69d3678b5ed82f764e,72054,1,steny-i-kolonny/index.html,Лифтовые порталы — г. Новосибирск · ЖК «Маки» · лифтовой холл,0,0
+img/ph_maki_lift-800.webp,7a2e25459c07222ea05710bdad86b45415f2574307c19c69d3678b5ed82f764e,72054,0,,,0,0
 img/ph_port_wave-1400.webp,9b057242038fb83f26ce99dc71a99d0469df9e866c347729e0d1b41acbe39a74,31622,3,k3d/reechnye-wave.html | stati/baffly-reyki-i-oblaka/index.html | stati/iz-chego-skladyvaetsya-stoimost-reechnogo-potolka/index.html,"Волнообразная — ТЦ «Мой Порт», Ижевск — волнообразный потолок в атриуме | Волнообразный потолок над атриумом ТЦ «Мой Порт», RAL 9003 | ТЦ «Мой Порт»: волнообразный потолок над атриумом, RAL 9003",0,0
 img/ph_port_wave-1600.webp,95bd6a6507175d5afc45ddd2d25415bbc2cb0f7561df75f6163038e2285de366,37800,2,potolki/reechnye/volnoobraznye/index.html | resheniya/torgovye-i-obshchestvennye-prostranstva/index.html,,0,0
 img/ph_port_wave-1920.webp,c5827cc6168b65b5b2469b0c2ff2eedf969620c44cf8cda89ffd4ca43de2559b,48200,3,index.html | potolki/reechnye/volnoobraznye/index.html | resheniya/torgovye-i-obshchestvennye-prostranstva/index.html,"Волнообразный потолок — г. Ижевск · ТЦ «Мой Порт» · волнообразный потолок, RAL 9003 | Потолки для торговых центров — г. Ижевск · ТЦ «Мой Порт» · волнообразный потолок | ТЦ «Мой Порт», Ижевск — волнообразный потолок",0,0
@@ -6151,6 +6154,10 @@ img/ph_ventfasad-1000.webp,fae54e83b6cdd1ef3d4dcc19f28c6284a054acd46fe7b97595fd7
 img/ph_ventfasad-1600.webp,8a2b88687294aa5d850dd5c2c3388b5b4f9c5e832d9893fd01c50a87aea0b9e7,84246,3,fasady/index.html | fasady/kassety/index.html | resheniya/promyshlennye-obekty/index.html,"Фасадные кассеты — Вентилируемый фасад, кассета скрытого крепления",0,0
 img/ph_ventfasad-1920.webp,804cd42f5bcc121119b958997ab96af431342646c763c3b203e3c36af5687d71,107330,3,fasady/index.html | fasady/kassety/index.html | resheniya/promyshlennye-obekty/index.html,Вентилируемый фасад — вентилируемый фасад · кассета скрытого крепления · порошковая окраска | Потолки и фасады для промышленных объектов — вентилируемый фасад · кассета скрытого крепления | Фасадные кассеты — вентилируемый фасад · кассета скрытого крепления,0,0
 img/ph_ventfasad-800.webp,b738b6d930cfba2ab441c1f0d0b300d8a610034e96364cacb069c9647e1ee8f1,31564,3,fasady/index.html | produktsiya/index.html | resheniya/index.html,Вентилируемый фасад — вентилируемый фасад · кассета скрытого крепления · порошковая окраска | Потолки и фасады для промышленных объектов — вентилируемый фасад · кассета скрытого крепления | Фасадные кассеты — вентилируемый фасад · кассета скрытого крепления,0,0
+img/portal-galaktika-1200.webp,9390e4cb4d0d1afd4624200a81be9e0fc78541f0d28fc7dc800679fcfea16cf1,531496,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовые двери с узкой металлической рамой и панелью вызова в ЖК «Галактика»,0,0
+img/portal-maki-otkos-1200.webp,348e8bc636f127b6d877bb4461387ff8f5c26bb7c9f42b7a018e0c72818d8ff5,245034,1,steny-i-kolonny/liftovye-portaly/index.html,Лифтовой портал ЖК «Маки» с широким стальным откосом и индикатором над дверями,0,0
+img/portal-normandiya-neman-1200.webp,d6c99d63fac9d3ea4e06c051f055676062a8bb3eca527e1aba768714838e809f,102040,1,steny-i-kolonny/liftovye-portaly/index.html,Светлое металлическое обрамление лифта в деревянной отделке холла ЖК «Нормандия-Неман»,0,0
+img/portaly-novatory-1200.webp,e770a0f915029eebd42e9603ceba96f4b8b152bc52c1f00384611e4844b81970,94582,1,steny-i-kolonny/liftovye-portaly/index.html,Два ряда лифтовых проёмов в холле ЖК «Новаторы»,0,0
 img/portfolio-baikal-exterior-1200.webp,3b49fdd94c71745fe6a23b86684d583438a14478aae308bbd4fcae144bd6f239,61690,0,,,0,0
 img/portfolio-baikal-exterior-1600.webp,149d445ff8e579290368eaf14a1bf965f20d900d325bb07ba86205bf8518d29c,73154,0,,,0,0
 img/portfolio-baikal-exterior-360.webp,5e5b47f270752337e6b87e9c5693e928d8f03a1115c6808b57c892de5fd20eeb,8640,0,,,0,0
@@ -6941,7 +6948,10 @@ img/spektr/studio-v2-rail-detail-85-black-640.webp,915d913b703e4dd5f9ea23046b3ea
 img/spektr/studio-v2-rail-detail-85-white-1200.webp,5740e49b7ff6629301919399da00843989225664c25b6737b87f98b36b930ec0,18668,0,,,0,0
 img/spektr/studio-v2-rail-detail-85-white-2400.webp,f2fed39f08b7b7e34064c1bd6172f46c5d7f2094164806062328e6143d46e322,49642,0,,,0,0
 img/spektr/studio-v2-rail-detail-85-white-640.webp,beecb41d04649f87ef94fc3099ef4222c2cb5c29743fa6b529369ad5d287bd82,7380,0,,,0,0
+img/stenovye-kassety-serye-1200.webp,028b29ce9a495a360c1e8b8b99a4c8dc41ef0fc2cd9ff1533efce660cd949479,47732,1,steny-i-kolonny/stenovye-paneli/index.html,Светло-серые металлические кассеты с горизонтальными и вертикальными швами в холле,0,0
+img/stenovye-paneli-tolmachevo-1200.webp,8370688a1a9984fa254c6b395142c12fdd5b33f7f5c2b2c3b23572b1f9a71eb6,74670,1,steny-i-kolonny/stenovye-paneli/index.html,Стены коридора бизнес-зала S7 в Толмачёво с облицовкой из нержавеющей стали,0,0
 img/stone-1000-clean.png,81a93e7b7765b1acaac391434b145a328c2ffe852e45e7198bc1c4e8024aecf4,567937,0,,,0,0
+img/styk-paneley-tolmachevo-1200.webp,7ac26a523c597ec31cc9029b0f591da26d9b2e9784df538fdae0f594dff764d5,76678,1,steny-i-kolonny/stenovye-paneli/index.html,Стык четырёх шлифованных стальных панелей в бизнес-зале S7,0,0
 img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1440.webp,41a5c6fba3af9c8ff9852b0959adb92db6218d9d69bf7bb100196669974aeb39,128426,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
 img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1920.webp,1f145f484f7abb8c7bdbda2369799d68f98dab9c1eeca6df18ced3d7886550d7,225242,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
 img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-800.webp,529969ccf6dc9a6020e67957ac8d7324eea8b3e2c3c968224300095cdebba5e1,43838,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
