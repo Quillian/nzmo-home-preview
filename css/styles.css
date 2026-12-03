@@ -1079,3 +1079,45 @@ button.msgr__a{padding:0;border:0;background:none;cursor:pointer}
 :where(h3,h4).k3__t, h3.card__title { margin-block-end: 0; }
 h3.card__title { margin-block-start: 0; }
 .light-heading > h3.light-name { font: inherit; margin: 0; }
+
+/* Adjacent product cards share text tracks within their own visual row. */
+.dg4__grid > .dg4__card:not([hidden]) {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+}
+.dg4__grid .dg4__t { min-height: 0; }
+@media (min-width: 641px) {
+  .k3 > .k3__card:not([hidden]),
+  .product-grid > .card:not([hidden]) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    min-width: 0;
+  }
+  .k3:has(> .k3__card > .k3__ph):has(> .k3__card > .k3__f) > .k3__card {
+    grid-row: span 4;
+  }
+  .k3__card .k3__f { margin-top: 0; align-self: start; }
+  .k3__card .light-heading, .product-grid .light-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .product-grid .card__title { min-height: 0; }
+
+  /* Optional labels and links get a track only as tall as their contents. */
+  .product-grid > .card:not([hidden]) { grid-row: span 6; row-gap: 0; }
+  .product-grid .card__body {
+    display: grid;
+    grid-template-rows: subgrid [label] [title] [description] [links] [spec];
+    grid-row: 2 / -1;
+    row-gap: 0;
+  }
+  .product-grid .card__body > :not(:last-child) { margin-bottom: 10px; }
+  .product-grid .card__body > .tech { grid-row: label; }
+  .product-grid .card__body > .card__title { grid-row: title; }
+  .product-grid .card__body > p { grid-row: description; }
+  .product-grid .card__body > .card__links { grid-row: links; }
+  .product-grid .card__body > .card__spec { grid-row: spec; margin-top: 0; }
+}
