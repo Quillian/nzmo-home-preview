@@ -1,0 +1,29 @@
+.cover--cleanroom {
+  min-height: clamp(510px, 46vw, 815px);
+}
+.cover--cleanroom .cover__img { opacity: 1; }
+.cover--cleanroom .cover__scrim {
+  background: linear-gradient(0deg, rgb(12 25 40 / .93), rgb(12 25 40 / .62) 33%, rgb(12 25 40 / .12) 74%, rgb(12 25 40 / .04)),
+              linear-gradient(90deg, rgb(15 31 48 / .52), rgb(15 31 48 / .24) 45%, transparent 82%);
+}
+.cover--cleanroom .lead, .cover--cleanroom .crumbs { color: var(--white); }
+@media (max-width: 760px) {
+  .cover--cleanroom {
+    display: block;
+    min-height: 0;
+    background: #102133;
+    --photo-height: clamp(160px, 51vw, 285px);
+  }
+  .cover--cleanroom .cover__img {
+    display: block;
+    position: relative;
+    height: var(--photo-height);
+  }
+  .cover--cleanroom .cover__scrim {
+    height: var(--photo-height);
+    background: linear-gradient(0deg, #102133, transparent 30%);
+  }
+  .cover--cleanroom .cover__in { padding-block: 8px 26px; }
+  .cover--cleanroom .t-display { font-size: clamp(24px, 7vw, 38px); }
+  .cover--cleanroom .lead { font-size: 16px; line-height: 1.43; }
+}
