@@ -11,6 +11,8 @@ class Page(HTMLParser):
         super().__init__(); self.path=path; self.ids=[]; self.h1=0; self.refs=[]
         self.faq_depth = 0
         self.faq_counts = []
+        self.reading_number = False
+        self.faq_numbers = []
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if tag == 'div':
@@ -19,8 +21,12 @@ class Page(HTMLParser):
             elif {'faq', 'jb-faq'}.intersection(a.get('class', '').split()):
                 self.faq_depth = 1
                 self.faq_counts.append(0)
+                self.faq_numbers.append([])
         if tag == 'details' and self.faq_depth:
             self.faq_counts[-1] += 1
+            self.faq_numbers[-1].append('')
+        if tag == 'span' and self.faq_depth and self.faq_numbers[-1] and 'n' in a.get('class', '').split():
+            self.reading_number = True
         if a.get('id'): self.ids.append(a['id'])
         if tag=='h1': self.h1+=1
         if tag=='img' and 'alt' not in a: self.add('missing-alt',a.get('src',''))
@@ -30,8 +36,13 @@ class Page(HTMLParser):
                 target=(ROOT / unquote(p.path).lstrip('/')) if p.path.startswith('/') else self.path.parent / unquote(p.path)
                 if not target.exists(): self.add('missing-file',u)
     def handle_endtag(self, tag):
+        if tag == 'span':
+            self.reading_number = False
         if tag == 'div' and self.faq_depth:
             self.faq_depth -= 1
+    def handle_data(self, data):
+        if self.reading_number:
+            self.faq_numbers[-1][-1] += data
     def add(self,rule,value): issues.append({'page':self.path.relative_to(ROOT).as_posix(),'rule':rule,'value':value})
 required_faq = set(json.loads(Path(__file__).with_name('product-routes.json').read_text(encoding='utf-8')))
 required_faq.update({'resheniya/index.html', 'potolki/sravnenie/index.html'})
@@ -41,6 +52,9 @@ for p in files:
     page=Page(p);page.feed(p.read_text(encoding='utf-8'))
     if (page.faq_counts or p.relative_to(ROOT).as_posix() in required_faq) and page.faq_counts != [10]:
         page.add('faq-question-count', str(page.faq_counts))
+    for numbers in page.faq_numbers:
+        if numbers != [str(i) for i in range(1, 11)]:
+            page.add('faq-number-sequence', str(numbers))
     if p.name=='index.html' and page.h1!=1:page.add('h1-count',str(page.h1))
     for ident,n in collections.Counter(page.ids).items():
         if n>1:page.add('duplicate-id',ident)
