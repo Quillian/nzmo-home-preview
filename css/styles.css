@@ -208,14 +208,12 @@ img.jb-story__av{width:38px;height:38px;border-radius:50%;object-fit:cover;margi
 
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(200px,17vw,300px);gap:16px}
 .bento__i{position:relative;display:block;overflow:hidden;border-radius:var(--radius);background:var(--navy-900);color:var(--white);isolation:isolate}
-.bento__i:first-child{grid-column:span 2;grid-row:span 2}
 .bento__i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;z-index:-1}
 .bento__i::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(11,20,32,.62) 0%,rgba(11,20,32,0) 46%,rgba(11,20,32,0) 70%,rgba(11,20,32,.35) 100%)}
 .bento__i:hover img{transform:scale(1.04)}
 .bento__i:hover{color:var(--white)}
 .bento__b{position:absolute;top:18px;left:20px;right:20px;display:flex;flex-direction:column;gap:6px}
 .bento__t{font-family:var(--font-display);font-size:clamp(16px,1.25vw,21px);font-weight:500;line-height:1.2}
-.bento__i:first-child .bento__t{font-size:clamp(22px,2vw,32px)}
 .bento__d{max-width:30em;font-size:14px;line-height:1.45;color:rgba(255,255,255,.82)}
 .bento__i .price--chip{left:16px;bottom:16px}
 .bento__i .viz{position:absolute;right:14px;bottom:16px}
@@ -283,7 +281,7 @@ button.svc__btn{background:transparent;font-family:inherit;line-height:inherit;c
   .revs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .bento{grid-template-columns:1fr;grid-auto-rows:220px}.bento__i:first-child{grid-column:auto;grid-row:span 1}
+  .bento{grid-template-columns:1fr;grid-auto-rows:220px}
   .usp{grid-template-columns:1fr}
   .strip{background-image:none}.strip__form{grid-template-columns:1fr}
   .svc{grid-template-columns:1fr}.revs{grid-template-columns:1fr}
@@ -526,7 +524,7 @@ a.kinds__i:hover .kinds__ph img{transform:scale(1.04)}
 .mega2__ic{width:40px;height:40px}
 
 /* ---------- Виды с попапом (15.10.2026) */
-.kinds,.k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product-grid,.kinds,.k3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .clean-air-visual{container-type:size;display:grid;place-items:center}
 .k3.kinds--2 .clean-air-visual img,.kd__fig.clean-air-visual img{width:min(100cqw,133.333cqh);height:auto;aspect-ratio:4/3;object-fit:contain}
 .clean-air-visual--supply img{clip-path:polygon(13.9% 64%,24% 43%,25.5% 32%,55% 7%,76% 14%,81% 36%,78% 53%,85.5% 64%,50% 93%)}
@@ -606,14 +604,14 @@ path.kd-sec{fill:none;stroke-width:3}
 .kd-dim line{stroke:var(--ochre-700);stroke-width:1}
 .kd-dim text,.kd-note{fill:var(--text-strong);font-size:12px}
 .kd-note{fill:var(--text-muted);font-size:11px}
-@media (max-width:1100px){.kinds,.k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.product-grid,.kinds,.k3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .kd{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
   .kd__in{grid-template-columns:1fr;max-height:100dvh;overflow-y:auto}
   .kd__stage{aspect-ratio:4/3;flex:none}
   .kd__info{overflow:visible;padding:22px 18px 28px}
 }
-@media (max-width:640px){.kinds,.k3{grid-template-columns:1fr}.k3__more{opacity:1;transform:none}}
+@media (max-width:640px){.product-grid,.kinds,.k3{grid-template-columns:1fr}.k3__more{opacity:1;transform:none}}
 .kd [hidden]{display:none!important}
 @media (max-width:900px){.kd__dims text{font-size:38px;stroke-width:8px}.kd__dims line{stroke-width:3.5}.kd__dims circle{r:5}}
 /* Список городов под картой поставок — текстом для людей и ИИ-ботов (19.10.2026) */
