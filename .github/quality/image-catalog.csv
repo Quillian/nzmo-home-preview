@@ -5877,9 +5877,9 @@ img/montazh/schemes/reyka-plastina.webp,d2731a5d8a75374895a2f88286cd0999fb1c04c4
 img/montazh/schemes/reyka-volna.webp,481804995a20c0bc6863d3ece4847cde3223d6652276555aae29c8201120c48d,2218,1,servis/montazh/index.html,,0,1
 img/montazh/schemes/t24.webp,1bb8f8ea657e9fca355b66bd0daf23afb64425e5439aa4fd00e9bde8ccaeacac,1896,1,servis/montazh/index.html,,0,1
 img/montazh/ustanovka-plity-t24.webp,060782da378fc7a41f66ad6b5fd7869fef9b0d9cda0cab8ca2692edabf8a383b,134226,0,,,0,0
-img/ngu-chistoe-pomeshchenie-koridor-1086.webp,f7058d45b0ae1e828476be3d941fc93692138cae3da512a262974203d9334bad,134902,1,chistye-pomeshcheniya/index.html,Коридор чистых помещений НГУ с передаточным боксом в стеновой панели,0,0
-img/ngu-chistoe-pomeshchenie-koridor-480.webp,3c01aab382fa48d2b9e92334c3b4f425fce6929ebbbc11654eb6a7984bd1de95,23362,1,chistye-pomeshcheniya/index.html,Коридор чистых помещений НГУ с передаточным боксом в стеновой панели,0,0
-img/ngu-chistoe-pomeshchenie-koridor-800.webp,ac68da265a2799d7b4d41fa92abc8477b71be1d14f095479b5b0760cc45f3a8b,73018,1,chistye-pomeshcheniya/index.html,Коридор чистых помещений НГУ с передаточным боксом в стеновой панели,0,0
+img/ngu-chistoe-pomeshchenie-koridor-1086.webp,f7058d45b0ae1e828476be3d941fc93692138cae3da512a262974203d9334bad,134902,0,,,0,0
+img/ngu-chistoe-pomeshchenie-koridor-480.webp,3c01aab382fa48d2b9e92334c3b4f425fce6929ebbbc11654eb6a7984bd1de95,23362,0,,,0,0
+img/ngu-chistoe-pomeshchenie-koridor-800.webp,ac68da265a2799d7b4d41fa92abc8477b71be1d14f095479b5b0760cc45f3a8b,73018,0,,,0,0
 img/ngu-cleanroom-1440.webp,d31e9e2a922794e9c078b64d7b289d958109efd2b41e11b21938846cf5448f26,104598,0,,,0,0
 img/ngu-cleanroom-400.webp,55492c2cfaa742c2189cd2b1f660906403c5bf5bf15afc4c08906b1fb6afb500,8650,0,,,0,0
 img/ngu-cleanroom-800.webp,be762e64f4b356a5edca781e10e3fb6ba502215356f14741fe7e6cf7852507df,30080,0,,,0,0
@@ -7226,9 +7226,9 @@ img/stenovye-kassety-serye-1200.webp,028b29ce9a495a360c1e8b8b99a4c8dc41ef0fc2cd9
 img/stenovye-paneli-tolmachevo-1200.webp,8370688a1a9984fa254c6b395142c12fdd5b33f7f5c2b2c3b23572b1f9a71eb6,74670,0,,,0,0
 img/stone-1000-clean.png,81a93e7b7765b1acaac391434b145a328c2ffe852e45e7198bc1c4e8024aecf4,567937,0,,,0,0
 img/styk-paneley-tolmachevo-1200.webp,7ac26a523c597ec31cc9029b0f591da26d9b2e9784df538fdae0f594dff764d5,76678,1,steny-i-kolonny/stenovye-paneli/index.html,Стык четырёх шлифованных стальных панелей в бизнес-зале S7,0,0
-img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1440.webp,41a5c6fba3af9c8ff9852b0959adb92db6218d9d69bf7bb100196669974aeb39,128426,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
-img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1920.webp,1f145f484f7abb8c7bdbda2369799d68f98dab9c1eeca6df18ced3d7886550d7,225242,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
-img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-800.webp,529969ccf6dc9a6020e67957ac8d7324eea8b3e2c3c968224300095cdebba5e1,43838,1,osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной,0,0
+img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1440.webp,41a5c6fba3af9c8ff9852b0959adb92db6218d9d69bf7bb100196669974aeb39,128426,2,chistye-pomeshcheniya/index.html | osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной | Чистое помещение операционной с кассетным потолком Clip-in и встроенными светильниками,0,0
+img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1920.webp,1f145f484f7abb8c7bdbda2369799d68f98dab9c1eeca6df18ced3d7886550d7,225242,2,chistye-pomeshcheniya/index.html | osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной | Чистое помещение операционной с кассетным потолком Clip-in и встроенными светильниками,0,0
+img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-800.webp,529969ccf6dc9a6020e67957ac8d7324eea8b3e2c3c968224300095cdebba5e1,43838,2,chistye-pomeshcheniya/index.html | osveshchenie/dlya-chistyh-pomeshcheniy/index.html,Встроенные световые панели в кассетном потолке операционной | Чистое помещение операционной с кассетным потолком Clip-in и встроенными светильниками,0,0
 img/t24-1000-clean.png,7768c63f7ee55a758714b1c815abe7b8cda4b85ce88e963b491677b7af3a3fb0,385030,1,potolki/armstrong-t24/t24-profil/index.html,Профиль для потолка типа армстронг — схема,0,0
 img/t24-800-clean.png,3f0af76619d3740524942d19b2e81d0cc05647155811f1165662a73abbcd66b2,258220,0,,,0,0
 img/t24-module-20261112.svg,c136574f843914d4db1fe6de4786f780589353bc54a2fad4f3da2a6d371cebdf,487,1,potolki/armstrong-t24/index.html,Схема модуля Т24 600 на 600 мм,0,0
