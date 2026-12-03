@@ -9,8 +9,18 @@ issues = []
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(); self.path=path; self.ids=[]; self.h1=0; self.refs=[]
+        self.faq_depth = 0
+        self.faq_counts = []
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag == 'div':
+            if self.faq_depth:
+                self.faq_depth += 1
+            elif {'faq', 'jb-faq'}.intersection(a.get('class', '').split()):
+                self.faq_depth = 1
+                self.faq_counts.append(0)
+        if tag == 'details' and self.faq_depth:
+            self.faq_counts[-1] += 1
         if a.get('id'): self.ids.append(a['id'])
         if tag=='h1': self.h1+=1
         if tag=='img' and 'alt' not in a: self.add('missing-alt',a.get('src',''))
@@ -19,10 +29,18 @@ class Page(HTMLParser):
             if u and not p.scheme and not p.netloc and p.path:
                 target=(ROOT / unquote(p.path).lstrip('/')) if p.path.startswith('/') else self.path.parent / unquote(p.path)
                 if not target.exists(): self.add('missing-file',u)
+    def handle_endtag(self, tag):
+        if tag == 'div' and self.faq_depth:
+            self.faq_depth -= 1
     def add(self,rule,value): issues.append({'page':self.path.relative_to(ROOT).as_posix(),'rule':rule,'value':value})
+required_faq = set(json.loads(Path(__file__).with_name('product-routes.json').read_text(encoding='utf-8')))
+required_faq.update({'resheniya/index.html', 'potolki/sravnenie/index.html'})
+required_faq.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'servis').glob('*/index.html'))
 files=[p for p in ROOT.rglob('*.html') if not any(x.startswith('.') or x=='node_modules' for x in p.relative_to(ROOT).parts)]
 for p in files:
     page=Page(p);page.feed(p.read_text(encoding='utf-8'))
+    if (page.faq_counts or p.relative_to(ROOT).as_posix() in required_faq) and page.faq_counts != [10]:
+        page.add('faq-question-count', str(page.faq_counts))
     if p.name=='index.html' and page.h1!=1:page.add('h1-count',str(page.h1))
     for ident,n in collections.Counter(page.ids).items():
         if n>1:page.add('duplicate-id',ident)
