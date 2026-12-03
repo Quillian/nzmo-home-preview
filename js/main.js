@@ -396,7 +396,7 @@
   }
 
   // Попапы видов (грильято, рейка): вариант × цвет × вид, ленивые картинки, расчёт с выбранной конфигурацией
-  const configKeys = ["product", "variant", "custom", "shade", "ral", "area", "view", "tab"];
+  const configKeys = ["product", "variant", "custom", "shade", "ral", "area", "view", "tab", "length", "width"];
   function productBase() {
     const url = new URL(location.href);
     if (url.searchParams.has("product")) configKeys.forEach(key => url.searchParams.delete(key));
@@ -410,6 +410,19 @@
     var ws = (dlg.dataset.ws || "m").split(","), wl = (dlg.dataset.wl || "").split("|");
     var st = { v: "0", c: dlg.dataset.c, w: ws[0], t: "ch", vo: false, co: false };   // vo — «Другое» сечение, co — свой цвет из палитры RAL: кадр остаётся от последнего стандартного
     let paletteRequest = 0, pendingRal;
+    const dimension = dlg.querySelector("[data-case-dimension]");
+    function selectedSize(size) {
+      if (!dimension || !dimension.value || !dimension.validity.valid) return size;
+      const parts = size.split(" × ");
+      parts[dimension.dataset.caseDimension === "length" ? 0 : 1] = dimension.value;
+      return parts.join(" × ");
+    }
+    function showSize() {
+      if (!dimension) return;
+      dlg.querySelectorAll("[data-case-size]").forEach(cell => {
+        cell.textContent = selectedSize(cell.dataset.caseSize);
+      });
+    }
     function updateShare() {
       if (!dlg.open || grilyatoDialog(dlg)) return;
       const url = productBase();
@@ -417,6 +430,7 @@
       params.set("product", dlg.id.slice(3));
       var choice = dlg.querySelector('.kd__chips [data-v="' + st.v + '"]');
       if (st.vo) params.set("custom", dlg.querySelector("[data-other=v]").value.trim());
+      if (dimension && dimension.value && dimension.validity.valid) params.set(dimension.dataset.caseDimension, dimension.value);
       if (choice) params.set("variant", choice.textContent.trim());
       var customColor = dlg.querySelector("[data-cx]");
       if (pendingRal) params.set("ral", pendingRal);
@@ -454,6 +468,12 @@
     function restoreSelection(params) {
       paletteRequest++;
       pendingRal = undefined;
+      if (dimension) {
+        const fallback = dimension.tagName === "SELECT" ? dimension.options[0].value : "";
+        dimension.value = params.get(dimension.dataset.caseDimension) || fallback;
+        if (!dimension.validity.valid || !dimension.value) dimension.value = fallback;
+        showSize();
+      }
       var custom = dlg.querySelector("[data-other=v]");
       var variant = Array.from(dlg.querySelectorAll(".kd__chips [data-v]")).find(function (b) { return b.textContent.trim() === params.get("variant"); });
       st.vo = !!custom && params.has("custom");
@@ -518,7 +538,16 @@
       else if (b.closest(".kd__tabs")) st.t = b.dataset.t;
       else if (b.hasAttribute("data-kd-cta")) {
         var selected = dlg.querySelector('[data-cfg][data-v="' + (st.vo ? "o" : st.v) + '"]');
+        if (dimension && !dimension.reportValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
         var cfg = selected.value;
+        if (dimension && dimension.value) {
+          const size = dlg.querySelector('.kd__pane[data-t="ch"][data-v="' + st.v + '"] [data-case-size]');
+          if (size) cfg = cfg.replace(size.dataset.caseSize, selectedSize(size.dataset.caseSize));
+        }
         if (st.vo) cfg += ": " + (dlg.querySelector("[data-other=v]").value.trim() || "другое");
         var color = dlg.querySelector("[data-cl]");
         if (color) cfg += ", " + color.textContent.trim() + (st.co ? " под заказ" : "");
@@ -542,14 +571,16 @@
         td.textContent = (u === "шт" ? Math.ceil(x) : Math.round(x * 10) / 10).toLocaleString("ru-RU") + " " + u;
       });
     }
-    dlg.addEventListener("input", function (e) { if (e.target.matches("[data-area]")) {
-      st.area = e.target.validity.valid ? e.target.value : undefined;
-      calc();
-    }
+    dlg.addEventListener("input", function (e) {
+      if (e.target === dimension) showSize();
+      if (e.target.matches("[data-area]")) {
+        st.area = e.target.validity.valid ? e.target.value : undefined;
+        calc();
+      }
       updateShare();
     });
     // листание галереи: клавиши ← → и свайп по картинке
-    dlg.addEventListener("keydown", function (e) { if (e.target.matches("input")) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+    dlg.addEventListener("keydown", function (e) { if (e.target.matches("input")) return; if (e.target.matches("select")) return; if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
     var stg = dlg.querySelector(".kd__stage"), sx = null;
     if (stg) {
       stg.addEventListener("pointerdown", function (e) { if (!e.target.closest("button")) sx = e.clientX; });
