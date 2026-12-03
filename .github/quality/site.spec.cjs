@@ -2,6 +2,25 @@ const {test,expect}=require('@playwright/test');
 const {AxeBuilder}=require('@axe-core/playwright');
 const {PNG}=require('pngjs');
 const routes=['/','/o-zavode/','/kontakty/','/potolki/reechnye/','/potolki/kassetnye/clip-in/','/spasibo/','/dveri/protivopozharnye/','/potolki/armstrong-t24/','/maf/skulptury/','/obekty/','/servis/faq/'];
+for (const route of ['/chistye-pomeshcheniya/', '/chistye-pomeshcheniya/sendvich-paneli/', '/maf/skulptury/',
+  '/dveri/', '/potolki/grilyato/yacheyka-50/', '/steny-i-kolonny/liftovye-portaly/']) {
+  test(`product hero uses the catalogue grid on ${route}`, async ({page}) => {
+    await page.goto('http://127.0.0.1:8765' + route);
+    const hero = page.locator('main section').first();
+    const frame = await page.locator('main .container').first().evaluate(el => {
+      const bounds = el.getBoundingClientRect();
+      const style = getComputedStyle(el);
+      return [bounds.left + parseFloat(style.paddingLeft), bounds.right - parseFloat(style.paddingRight)];
+    });
+    for (const copy of [hero.locator('h1'), hero.locator('.lead')]) {
+      await expect(copy).toBeVisible();
+      await expect(copy.locator('br')).toHaveCount(0);
+      const box = await copy.boundingBox();
+      expect(Math.abs(box.x - frame[0])).toBeLessThanOrEqual(1);
+      expect(Math.abs(box.x + box.width - frame[1])).toBeLessThanOrEqual(1);
+    }
+  });
+}
 test('home delivery follows projects and the hero opens the enquiry dialog',async({page})=>{
   await page.goto('http://127.0.0.1:8765/');
   await expect(page.locator('#obekty + #dostavka')).toBeAttached();
