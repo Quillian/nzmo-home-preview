@@ -24,13 +24,7 @@
       window.ym(MID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
       queue.splice(0).forEach(goal);
     }
-    var RID = body.dataset.roistat;
-    if (RID && !window.roistat) {
-      (function (w, d, s, h) { w.roistatProjectId = RID; w.roistatHost = h; var p = d.location.protocol == "https:" ? "https://" : "http://";
-        var u = /^.*roistat_visit=[^;]+(.*)?$/.test(d.cookie) ? "/dist/module.js" : "/api/site/1.0/" + RID + "/init?referrer=" + encodeURIComponent(d.location.href);
-        var js = d.createElement(s); js.charset = "UTF-8"; js.async = 1; js.src = p + h + u; var js2 = d.getElementsByTagName(s)[0]; js2.parentNode.insertBefore(js, js2); })
-        (window, document, "script", "cloud.roistat.com");
-    }
+
   }
   if (window.nzmoConsent) startCounters();
   document.addEventListener("nzmo:consent", startCounters);

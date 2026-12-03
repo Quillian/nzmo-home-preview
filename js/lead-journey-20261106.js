@@ -7,6 +7,25 @@
   const KEY = 'nzmo_lead_v2';
   const TTL = 2 * 60 * 60 * 1000;
   const methods = {phone:'По телефону',telegram:'В Telegram',max:'В MAX',email:'По электронной почте'};
+  // The first-party receiver on the production host confirms CRM delivery.
+  if (!window.NzmoLeadTransport && ['nzmo.ru', 'www.nzmo.ru'].includes(location.hostname)) {
+    async function sendLead(path, payload, files, requestId, token) {
+      const body = new FormData();
+      body.set('payload', JSON.stringify(payload));
+      for (const file of files) body.append('files', file, file.name);
+      const headers = {'Idempotency-Key': requestId};
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const response = await fetch(path, {method:'POST', body, headers, credentials:'same-origin', redirect:'error'});
+      if (!response.ok) throw new Error('CRM delivery failed');
+      return response.json();
+    }
+    window.NzmoLeadTransport = {
+      ready: true,
+      create: (data, {requestId, files}) => sendLead('/api/leads', data, files, requestId),
+      append: (receipt, data, files, {requestId}) =>
+        sendLead('/api/leads/' + encodeURIComponent(receipt.id) + '/details', data, files, requestId, receipt.token)
+    };
+  }
   const transport = () => window.NzmoLeadTransport && window.NzmoLeadTransport.ready === true ? window.NzmoLeadTransport : null;
   const value = (form, name) => {
     const raw = form.elements.namedItem(name)?.value || '';
@@ -346,8 +365,8 @@
       e.preventDefault();if(busy||!validate(form))return;
       busy=true;button.disabled=true;output.hidden=true;
       const data=payload(form);data.kind=form.dataset.lead || 'quote';data.page=location.pathname;data.pageTitle=document.querySelector('h1')?.textContent.trim().slice(0,240)||'';
-      data.utm={};const query=new URLSearchParams(location.search);for(const k of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(query.has(k))data.utm[k]=query.get(k).slice(0,300);
       const serialized=JSON.stringify(data);if(previousPayload && serialized!==previousPayload)requestId=uuid();previousPayload=serialized;
+      Object.assign(data, window.nzmoLeadAttribution?.());
       let draft={payload:data,mode:'preview'};
       const files=attachments.get();attachments.lock(true);
       try {
