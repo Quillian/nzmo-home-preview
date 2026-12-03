@@ -35,16 +35,58 @@
 .rail-project-contact__body h2 { margin: 0 0 14px; font-size: clamp(27px, 2.65vw, 40px); line-height: 1.12; text-wrap: balance; }
 .rail-project-contact__body .lead { max-width: none; margin: 0; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; }
 .rail-project-contact__terms {
+  --icon-size: 46px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 24px;
-  list-style: none;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  gap: 22px 24px;
   margin: auto 0;
-  padding: clamp(24px, 2.4vw, 36px) 0 clamp(30px, 3vw, 44px);
+  padding: 16px 0 20px;
+  list-style: none;
+  color: var(--navy-800);
 }
-.rail-project-contact__terms li { padding-left: 12px; border-left: 2px solid var(--ochre-500); color: var(--text-strong); font-weight: 600; line-height: 1.3; }
-@media (max-width: 520px) {
-  .rail-project-contact__terms { grid-template-columns: 1fr; gap: 10px; }
+.rail-project-contact__terms li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 13px;
+  font-size: 18px;
+  font-weight: 520;
+  line-height: 1.26;
+  letter-spacing: -.018em;
+}
+.rail-project-contact__terms svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .rail-project-contact__terms { --icon-size: 38px; gap: 18px 14px; }
+  .rail-project-contact__terms li { font-size: 16px; gap: 9px; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .rail-project-contact__terms { --icon-size: 34px; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); column-gap: 11px; }
+  .rail-project-contact__terms li { font-size: 15px; gap: 7px; }
+}
+@media (max-width: 760px) {
+  .rail-project-contact__terms {
+    --icon-size: 40px;
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+    gap: 16px 18px;
+    padding-block: 40px 46px;
+  }
+  .rail-project-contact__terms li { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 16px; }
+}
+@media (max-width: 380px) {
+  .rail-project-contact__terms { grid-template-columns: minmax(0,1fr); row-gap: 8px; }
+  .rail-project-contact__terms li { flex-direction: row; align-items: center; gap: 12px; font-size: 15px; }
+}
+@media (max-width: 360px) {
+  .rail-project-contact__terms { --icon-size: 32px; }
 }
 .rail-project-contact__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
 .rail-project-contact__phone { display: inline-flex; align-items: center; min-height: 44px; font: 600 19px var(--font-tech); letter-spacing: .01em; color: var(--text-strong); white-space: nowrap; text-decoration: none; }
