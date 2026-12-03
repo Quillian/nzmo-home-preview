@@ -419,6 +419,11 @@
     }
     function showSize() {
       if (!dimension) return;
+      dlg.querySelectorAll("[data-retail-value]").forEach(price => {
+        const value = Number(dimension.value);
+        const listed = !dimension.value || (dimension.validity.valid && value >= Number(price.dataset.priceMin) && value <= Number(price.dataset.priceMax));
+        price.textContent = listed ? price.dataset.retailValue : "Цена по запросу";
+      });
       dlg.querySelectorAll("[data-case-size]").forEach(cell => {
         cell.textContent = selectedSize(cell.dataset.caseSize);
       });

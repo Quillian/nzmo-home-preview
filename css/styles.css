@@ -1121,3 +1121,11 @@ h3.card__title { margin-block-start: 0; }
   .product-grid .card__body > .card__links { grid-row: links; }
   .product-grid .card__body > .card__spec { grid-row: spec; margin-top: 0; }
 }
+
+.dg4__s--priced strong { display:block; margin-top:4px; color:var(--text-strong); }
+.card[data-kd^="kd-spektr-"] .card__spec { font-family:var(--font-text); font-size:14px; font-weight:600; letter-spacing:normal; text-transform:none; color:var(--text-strong); }
+@media (max-width:800px) {
+  .dg4__s--priced { display:block; }
+  .dg4__s--priced > span { display:none; }
+  .dg4__s--priced strong { margin-top:0; font-size:12px; }
+}

@@ -837,3 +837,22 @@ test('installation and journal requests open on the same page with their own con
     await expect(page.locator(selector)).toBeFocused();
   }
 });
+test('ceiling previews and priced lighting variants retain visible amounts and units', async ({page}) => {
+  const base = 'http://127.0.0.1:8765';
+  await page.goto(base + '/potolki/');
+  for (const [path, unit] of [['grilyato','м²'], ['reechnye','п. м'], ['armstrong-t24','м²']]) {
+    const price = page.locator('.bento__i[href="/potolki/' + path + '/"] .price');
+    await expect(price).toBeVisible();
+    await expect(price).toContainText(unit);
+    await expect(price).toContainText(/[\d\s]+₽/);
+  }
+  for (const [path, count] of [['/potolki/armstrong-t24/',20], ['/osveshchenie/lineynye/',13], ['/osveshchenie/dlya-grilyato/',4]]) {
+    await page.goto(base + path);
+    const prices = page.locator('dialog[id^="kd-spektr-"] .kd__price[data-v] > b');
+    await expect(prices).toHaveCount(count);
+    for (const value of await prices.allTextContents()) expect(value).toMatch(/[\d\s]+₽\s*\/\s*шт/);
+    const previews = page.locator('a.k3__card[href*="product=spektr-"] .k3__f');
+    expect(await previews.count()).toBeGreaterThan(0);
+    for (const value of await previews.allTextContents()) expect(value).toContain('₽');
+  }
+});
