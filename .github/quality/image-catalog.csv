@@ -5888,8 +5888,8 @@ img/montazh-armstrong-t24-mineralnaya-plita-1600.webp,0c694642089fa2491eecfa36ee
 img/montazh-armstrong-t24-mineralnaya-plita-800.webp,8a59485e8e468cd43c243eea1125adbce9f278747b558e7eab168627ac9a2ea5,117790,1,potolki/armstrong-t24/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
 img/montazh-dizaynerskogo-potolka-relefnyy-modul-1600.webp,52c7a7e5a58de51ac03b3e349c826c50b29b8af1c34d02b0aca88405b58263a5,105150,1,potolki/dizaynerskie/index.html,Монтажник устанавливает рельефный модуль дизайнерского потолка,0,0
 img/montazh-dizaynerskogo-potolka-relefnyy-modul-800.webp,eab1e7941dec7ccadd230ebab0a09ca10263f1641ef3c5f3b05aaf7bdbd41c96,41948,1,potolki/dizaynerskie/index.html,Монтажник устанавливает рельефный модуль дизайнерского потолка,0,0
-img/montazh-grilyato-yacheistyy-potolok-1600.webp,555f75b4a9385e72e0b027b092aedc880b183fffa1509f0babc2910696b98c76,171692,1,potolki/grilyato/index.html,Монтажник поднимает решётку Грильято к ячеистому потолку,0,0
-img/montazh-grilyato-yacheistyy-potolok-800.webp,79ebf1fd7ba3c3f55f07a3c568078528032ce66573abfd4d4c6c76cefca92da0,68046,1,potolki/grilyato/index.html,Монтажник поднимает решётку Грильято к ячеистому потолку,0,0
+img/montazh-grilyato-yacheistyy-potolok-1600.webp,555f75b4a9385e72e0b027b092aedc880b183fffa1509f0babc2910696b98c76,171692,0,,,0,0
+img/montazh-grilyato-yacheistyy-potolok-800.webp,79ebf1fd7ba3c3f55f07a3c568078528032ce66573abfd4d4c6c76cefca92da0,68046,0,,,0,0
 img/montazh-hook-on-kasseta-na-profile-1600.webp,63bd6a16a0deb5e3123b00e4419cfd11b3d7c7fbe8e5f4ece86bd1bab69fa753,124712,1,potolki/kassetnye/hook-on/index.html,Монтажник НЗМО навешивает белую кассету Hook-on на профиль,0,0
 img/montazh-hook-on-kasseta-na-profile-800.webp,2028d8103ac0593d928bfb8b4825f3569c199e6fdef1c67b0d9bdde4cbe98a3d,31312,1,potolki/kassetnye/hook-on/index.html,Монтажник НЗМО навешивает белую кассету Hook-on на профиль,0,0
 img/montazh-kassetnogo-potolka-clip-in-1448.webp,12f9076da92b2c3a2344c20cc71d0827d7c3f834dbbc12d15a48ec7152ddb4d5,84766,1,potolki/kassetnye/clip-in/index.html,Монтажник устанавливает кассету Clip-in в подвесной потолок,0,0
@@ -5900,6 +5900,8 @@ img/montazh-reechnogo-potolka-1600.webp,e4a4e633d8f074f71db2bf7ab70428d16a9f1ba7
 img/montazh-reechnogo-potolka-800.webp,19a07df44c3b557ecb4d7e1bced4d11789398c0b9c4a622aac5c9fc24f912fda,69214,0,,,0,0
 img/montazh-reechnogo-potolka-uroven-1600.webp,42afccfcf8781f86bc4722652867d0c50c45e0bc733444743ff445961f477b63,321938,1,potolki/reechnye/index.html,Монтажник проверяет уровнем плоскость реечного потолка,0,0
 img/montazh-reechnogo-potolka-uroven-800.webp,fb2a45f0f449453cf5f20b9d68060c8f887f1fd9c30726ce18e11e5d8b8eb66b,97054,1,potolki/reechnye/index.html,Монтажник проверяет уровнем плоскость реечного потолка,0,0
+img/montazh-reshetki-grilyato-nzmo-1600.webp,2e5b1bef77ad5857dc9cbffe10436f4f81175b5d43cc3ed8a625b8b37ab262c3,176630,1,potolki/grilyato/index.html,Монтажник поднимает решётку Грильято к ячеистому потолку,0,0
+img/montazh-reshetki-grilyato-nzmo-800.webp,6e5e4a7fb20ad65f18e4c7efd560f993c9cd98f342268cf9b0f6b0f2ba291d82,72226,1,potolki/grilyato/index.html,Монтажник поднимает решётку Грильято к ячеистому потолку,0,0
 img/montazh/grilyato-1440.webp,b07bf798ac32a7167bad1d7f08234965bb8e186929d28f38a1e699c0a015ef3d,267128,1,servis/montazh/index.html,Монтажник устанавливает светильник в ячейку потолка Грильято,0,0
 img/montazh/grilyato-2048.webp,7e1cfb885030e870b52ed936986ff9faf9417830d0f76803260f63bd16ec6cdc,564490,1,servis/montazh/index.html,Монтажник устанавливает светильник в ячейку потолка Грильято,0,0
 img/montazh/grilyato-800.webp,7d2ba92eb40a6590ad68d62ee1170a243d80eed87ebd3d8d756b4b58665af125,113120,1,servis/montazh/index.html,Монтажник устанавливает светильник в ячейку потолка Грильято,0,0
