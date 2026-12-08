@@ -434,6 +434,8 @@ button.svc__btn{background:transparent;font-family:inherit;line-height:inherit;c
 @media (max-width:800px){.pt-hero--deep .pt-hero__img{width:100%;height:400px;object-fit:cover;object-position:92% 0}}
 /* мега-меню 15.10.2026 (2): панель заполняет высоту левого списка, сетка по числу подразделов */
 @media (min-width:1280px){
+  /* Keep preview tile heights independent of the number of categories. */
+  .header .mega.mega2{height:min(785px,calc(100dvh - var(--header-h) - 12px))}
   .mega2>.mega2__panes{display:flex;flex-direction:column}
   .mega2__pane.is-active{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
   .mega2__banner{flex:none;height:128px}
