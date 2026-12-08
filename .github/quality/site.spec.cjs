@@ -1,9 +1,9 @@
 const {test,expect}=require('@playwright/test');
 const {AxeBuilder}=require('@axe-core/playwright');
 const {PNG}=require('pngjs');
-const routes=['/','/o-zavode/','/kontakty/','/potolki/reechnye/','/potolki/kassetnye/clip-in/','/spasibo/','/dveri/protivopozharnye/','/potolki/armstrong-t24/','/maf/skulptury/','/obekty/','/servis/faq/'];
+const routes=['/','/o-zavode/','/kontakty/','/potolki/reechnye/','/potolki/kassetnye/clip-in/','/spasibo/','/chistye-pomeshcheniya/dveri/','/potolki/armstrong-t24/','/maf/skulptury/','/obekty/','/servis/faq/'];
 for (const route of ['/chistye-pomeshcheniya/', '/chistye-pomeshcheniya/sendvich-paneli/', '/maf/skulptury/',
-  '/dveri/', '/potolki/grilyato/yacheyka-50/', '/steny-i-kolonny/liftovye-portaly/']) {
+  '/chistye-pomeshcheniya/gml-paneli/', '/potolki/grilyato/yacheyka-50/', '/steny-i-kolonny/liftovye-portaly/']) {
   test(`product hero uses the catalogue grid on ${route}`, async ({page}) => {
     await page.goto('http://127.0.0.1:8765' + route);
     const hero = page.locator('main section').first();
@@ -25,7 +25,9 @@ test('home delivery follows projects and the hero opens the enquiry dialog',asyn
   await page.goto('http://127.0.0.1:8765/');
   await expect(page.locator('#obekty + #dostavka')).toBeAttached();
   await expect(page.locator('#poryadok-raboty form')).toHaveCount(0);
-  await expect(page.locator('#napravleniya a[href="/dveri/"] img')).toHaveAttribute('src',/door-nzmo-render/);
+  for (const path of ['/dveri/', '/mebel/', '/kamen/', '/ograzhdeniya/', '/izdeliya-iz-metalla-po-chertezham/']) {
+    await expect(page.locator('a[href="' + path + '"]')).toHaveCount(0);
+  }
   await page.locator('main .cover').getByRole('link', { name: 'Посчитать проект', exact: true }).click();
   const modal = page.getByRole('dialog', {name:'Посчитать проект'});
   await expect(modal.locator('[data-lead-contact]')).toBeVisible();
@@ -252,15 +254,12 @@ test('cleanroom doors expose variants, project photos and one configured enquiry
   await page.keyboard.press('Escape');
   await expect(detail.getByRole('heading')).toHaveText('Раздвижная');
 });
-test('moving the configured enquiry keeps parameters linked to its form',async({page})=>{
-  await page.goto('http://127.0.0.1:8765/ograzhdeniya/zabory-zhalyuzi/');
-  await page.locator('#cta .lead-preferences summary').click();
-  const field=page.locator('#cta [data-config] input[type=number]').first();
-  await field.fill('24');
-  await expect(page.locator('#cta form input[name=config]')).toHaveValue(/24/);
-  await page.setViewportSize({width:390,height:844});
-  await expect(page.locator('#cta [data-config]')).toBeVisible();
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
+test('retired product routes return 404 and cleanroom doors remain available', async ({request}) => {
+  for (const url of ['/ograzhdeniya/zabory-zhalyuzi/', '/mebel/', '/kamen/', '/dveri/', '/izdeliya-iz-metalla-po-chertezham/']) {
+    const response = await request.get('http://127.0.0.1:8765' + url);
+    expect(response.status()).toBe(404);
+  }
+  expect((await request.get('http://127.0.0.1:8765/chistye-pomeshcheniya/dveri/')).status()).toBe(200);
 });
 if(process.env.FULL_AUDIT==='1'){
   const fs=require('node:fs'),path=require('node:path'),root=path.resolve(__dirname,'../..');
@@ -716,11 +715,11 @@ test('factory project index scrolls to every case and updates its preview',async
   await expect(page.locator('.av2-lightbox')).toBeHidden();
 
   await page.getByRole('button',{name:'МАФ',exact:true}).click();
-  await expect(page.locator('[data-project-count]')).toHaveText('7 проектов');
+  await expect(page.locator('[data-project-count]')).toHaveText('13 проектов');
   expect(await list.evaluate(el=>el.scrollTop)).toBe(0);
   await expect(page.locator('[data-project-title]')).toHaveText('Сквер «Крылья Сибири»');
   await page.getByRole('button',{name:'Все',exact:true}).click();
-  await expect(page.locator('[data-project-count]')).toHaveText('51 проект');
+  await expect(page.locator('[data-project-count]')).toHaveText('53 проекта');
   await expect(page.locator('main #cta')).toHaveCount(0);
   await expect(page.locator('main [data-partner-ribbon]')).toHaveCount(1);
 });
