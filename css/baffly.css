@@ -1,0 +1,7 @@
+.baffly-intro { max-width: 58rem; margin: 1rem 0 2.5rem; }
+.baffly-mount { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
+.baffly-mount article { display: flex; flex-direction: column; align-items: flex-start; }
+.baffly-mount img { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; }
+.baffly-mount p { margin: .6rem 0 1.2rem; line-height: 1.5; }
+.baffly-mount a { margin-top: auto; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 760px) { .baffly-mount { grid-template-columns: 1fr; gap: 2.5rem; } }
