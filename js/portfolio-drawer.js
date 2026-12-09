@@ -11,6 +11,14 @@
   let selection = 0;
   const ready = new Map();
 
+  function updateQuoteTopic() {
+    const button = body.querySelector('[data-enquiry-topic]');
+    if (!button) return;
+    const title = body.querySelector('[data-portfolio-title]').textContent.trim();
+    const caption = body.querySelector('figcaption')?.textContent.trim();
+    button.dataset.enquiryTopic = ['По примеру проекта — ' + title, caption].filter(Boolean).join(' · ');
+  }
+
   function loadFrame(button) {
     const src = button.dataset.portfolioImage;
     if (!ready.has(src)) {
@@ -42,6 +50,7 @@
     opener = link;
     body.replaceChildren(project.content.cloneNode(true));
     body.querySelector('[data-portfolio-title]').id = 'portfolio-project-title';
+    updateQuoteTopic();
     if (!drawer.open) drawer.showModal();
     body.scrollTop = 0;
     const current = body.querySelector('[data-portfolio-image][aria-pressed="true"]');
@@ -81,6 +90,7 @@
     const caption = body.querySelector('figcaption');
     caption.textContent = button.dataset.portfolioCaption;
     caption.hidden = !button.dataset.portfolioCaption;
+    updateQuoteTopic();
     warmNext(button);
   });
 

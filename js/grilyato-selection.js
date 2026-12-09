@@ -41,6 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
     d.toggleAttribute("data-custom-cell", cell === "other");
     const ral = url.searchParams.get("shade");
     const customShade = /^\d{4}$/.test(ral || "");
+    const badge = d.querySelector(".kd__tag[data-stock-program]");
+    if (badge) {
+      const shade = d.querySelector('.kd__sw [aria-pressed="true"]')?.dataset.c;
+      const stocked = sizes.includes(cell) && ["ral9003", "ral9005", "ral9006"].includes(shade);
+      badge.textContent = stocked ? "На складе" : "Под заказ";
+      badge.classList.toggle("is-stock", stocked);
+    }
     const note = d.querySelector(".gs-selection-note");
     note.hidden = cell !== "other" && !customShade;
     if (!note.hidden) note.textContent = cell === "other" ? "Нестандартная ячейка. Геометрию, расход и цену рассчитаем по вашему размеру." : "Оттенок RAL под заказ. На изображении показана форма изделия. Цену покрытия уточним при расчёте.";

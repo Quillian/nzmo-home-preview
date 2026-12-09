@@ -1,0 +1,15 @@
+/* Compatible luminaires keep the same card scale as the ceiling range. */
+.ceiling-lighting {
+  margin-block: clamp(32px, 4vw, 64px) 0;
+  padding: clamp(16px, 2.4vw, 32px);
+  background: #f1f5f6;
+  border-radius: var(--radius, 4px);
+}
+.ceiling-lighting .dlv__h { margin: 0 0 20px; color: var(--navy-900, #1b2d42); }
+.ceiling-lighting .lighting-note { margin: -8px 0 22px; }
+.ceiling-lighting .k3 { margin: 0; }
+.gs-program-label { display: block; margin: 10px 0 5px; font-size: .83rem; color: #43556a; }
+.portfolio-drawer__story > .btn { margin-top: 16px; align-self: start; }
+
+.bento-more a::after { content: none; }
+.bento-more a:hover, .bento-more a:focus-visible { text-decoration: underline; }
