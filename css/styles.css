@@ -1121,36 +1121,41 @@ h3.card__title { margin-block-start: 0; }
 
 .card[data-kd^="kd-spektr-"] .card__spec { font-family:var(--font-text); font-size:14px; font-weight:600; letter-spacing:normal; text-transform:none; color:var(--text-strong); }
 
-.dg4__ph { position: relative; margin-bottom: 0; }
 .dg4__card, .dg4__card:is(:hover, :focus-visible) { text-decoration: none; }
-.dg4__card:is(:hover, :focus-visible) .dg4__t {
-  color: var(--ochre-800);
-}
-.dg4__card .dg4__t--overlay {
+.dg4__card { container-type: inline-size; }
+.dg4__ph { position: relative; isolation: isolate; margin: 0; border-radius: 7px; }
+.dg4__ph::after {
+  content: "";
   position: absolute;
-  inset: auto 0 0;
-  padding: 36px clamp(10px, 1.2vw, 18px) clamp(10px, 1.2vw, 18px);
-  color: var(--white);
-  background: linear-gradient(0deg, rgba(11, 20, 32, .88), rgba(11, 20, 32, .64) 48%, transparent);
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(11,18,25,.89), rgba(11,18,25,.84) 8%, rgba(11,18,25,.72) 19%, rgba(11,18,25,.56) 30%, rgba(11,18,25,.37) 41%, rgba(11,18,25,.20) 53%, rgba(11,18,25,.085) 65%, rgba(11,18,25,.024) 77%, transparent 89%);
 }
-.dg4__card:is(:hover, :focus-visible) .dg4__t--overlay { color: var(--white); }
+.dg4__card .dg4__t, .dg4__card:hover .dg4__t {
+  position: absolute;
+  inset: auto 5% 7%;
+  z-index: 1;
+  color: white;
+  font-size: clamp(14px, 6.2cqi, 21px);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-shadow: 0 1px 5px rgba(0,0,0,.2);
+}
+.dg4__short { display: none; }
+@container (max-width: 234px) {
+  .dg4__short { display: inline; }
+  .dg4__long { display: none; }
+}
 .dg4__card:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 4px; }
-.dg4__card .price--chip {
-  flex-wrap: wrap;
-  height: auto;
-  min-height: 32px;
-  max-width: calc(100% - 24px);
-  padding-block: 6px;
-  row-gap: 2px;
+@media (max-width: 490px) {
+  .dg4__grid { margin-inline: calc(8px - var(--gutter)); gap: 12px 6px; }
+  .dg4__ph { aspect-ratio: 1.14; }
+  .dg4__card .dg4__t { inset: auto 7px 10px; font-size: 14px; }
+  .dg4__ph::after { background: linear-gradient(to top, rgba(11,18,25,.91), rgba(11,18,25,.83) 15%, rgba(11,18,25,.63) 32%, rgba(11,18,25,.34) 48%, rgba(11,18,25,.12) 66%, transparent 87%); }
 }
-.dg4__price-note { font: 12px/1.2 var(--font-text); color: var(--text-body); }
-@media (max-width: 600px) {
-  .dg4__card .price--chip { left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding-inline: 8px; column-gap: 3px; }
-  .dg4__price-note { flex-basis: 100%; }
-}
-
-@media (max-width: 360px) {
-  .dg4__card .price--chip { padding-inline: 5px; column-gap: 2px; }
-  .dg4__card .price--chip b { font-size: 13px; }
-  .dg4__card .price--chip .price__u { letter-spacing: 0; }
+@media (max-width: 383px) {
+  .dg4__grid { grid-template-columns: 1fr; margin-inline: 0; }
+  .dg4__ph { aspect-ratio: 2.05; }
+  .dg4__card .dg4__t { inset: auto 13px 11px; font-size: 17px; }
 }
