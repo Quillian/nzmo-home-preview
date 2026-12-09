@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <g stroke="#857f76" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round" transform="translate(32 32) scale(0.9551) translate(-10.2250 16.8190)">
+    <polygon points="0.89,-33.46 21.36,-44.04 23.03,-42.85 2.56,-32.27" fill="#ebe8e2" />
+    <polygon points="2.56,-32.27 23.03,-42.85 23.03,-9.85 2.56,0.73" fill="#c3bdb3" />
+    <polygon points="0.89,-33.46 2.56,-32.27 2.56,0.73 0.89,-0.46" fill="#a7a198" />
+    <polyline points="12.80,-4.56 12.80,-37.56" stroke="#857f76" stroke-width="0.7" fill="none" />
+    <polygon points="-2.58,-30.19 4.98,-34.10 11.44,-29.51 3.88,-25.60" fill="#ebe8e2" />
+    <polygon points="3.88,-25.60 11.44,-29.51 11.44,6.49 3.88,10.40" fill="#bcb8b0" />
+    <polygon points="-2.58,-30.19 3.88,-25.60 3.88,10.40 -2.58,5.81" fill="#97948f" />
+  </g>
+</svg>
