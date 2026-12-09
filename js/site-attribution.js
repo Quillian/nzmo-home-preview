@@ -47,10 +47,6 @@
     captureEntry();
     if (!['nzmo.ru','www.nzmo.ru'].includes(location.hostname)) return;
     window.roistatCalltrackingScripts = [scenario];
-    window.roistatProjectId = '1e2d013ad27d7da326ce06e2beffaf9c';
-    window.roistatHost = 'cloud.roistat.com';
-    window.roistatPage = location.href;
-    window.roistatReferrer = document.referrer;
     const links = document.querySelectorAll('a[href="tel:+73832349152"]');
     window.onRoistatAllModulesLoaded = () => {
       const syncPhone = () => {
@@ -65,12 +61,7 @@
       window.roistat.registerOnCalltrackingPhoneReceivedCallback(syncPhone);
       syncPhone();
     };
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://cloud.roistat.com' + (/(?:^|;\s*)roistat_visit=[^;]+/.test(document.cookie)
-      ? '/dist/module.js'
-      : '/api/site/1.0/' + window.roistatProjectId + '/init?referrer=' + encodeURIComponent(location.href));
-    document.head.append(script);
+    document.dispatchEvent(new Event('nzmo:roistat-ready'));
   }
   document.addEventListener('nzmo:consent', start);
   document.addEventListener('DOMContentLoaded', start);

@@ -30,7 +30,6 @@
 <script defer src="/js/shipment-gallery.js?v=4"></script>
 <link rel="stylesheet" href="/css/product-hero.css?v=d3820fbe">
 <link rel="stylesheet" href="/css/project-contact.css?v=29a39cba">
-<script defer src="/js/site-attribution.js?v=1260bcd1"></script>
 <link rel="stylesheet" href="/css/product-prices.css?v=1">
 </head>
 <body>
@@ -529,5 +528,18 @@
   <div class="cookie__btns"><button type="button" class="btn btn--ochre btn--sm" data-cookie-ok>Принять</button><button type="button" class="btn btn--sm cookie__no" data-cookie-no>Отклонить</button></div>
 </div>
 <script src="/js/main.js?v=0b7371f1" defer></script>
+<script defer src="/js/site-attribution.js?v=e059f0f3"></script>
+<!-- Roistat Counter Start -->
+<script>
+document.addEventListener('nzmo:roistat-ready', function () {
+  (function(w, d, s, h, id) {
+    w.roistatProjectId = id; w.roistatHost = h; w.roistatPage = d.location.href; w.roistatReferrer = d.referrer;
+    var p = d.location.protocol == "https:" ? "https://" : "http://";
+    var u = /^.*roistat_visit=[^;]+(.*)?$/.test(d.cookie) ? "/dist/module.js" : "/api/site/1.0/"+id+"/init?referrer="+encodeURIComponent(d.location.href);
+    var js = d.createElement(s); js.charset="UTF-8"; js.async = 1; js.src = p+h+u; var js2 = d.getElementsByTagName(s)[0]; js2.parentNode.insertBefore(js, js2);
+  })(window, document, 'script', 'cloud.roistat.com', '1e2d013ad27d7da326ce06e2beffaf9c');
+}, {once: true});
+</script>
+<!-- Roistat Counter End -->
 </body>
 </html>
