@@ -646,13 +646,10 @@
   // Мега-меню: слева направление — справа его панель с превью
   document.querySelectorAll("[data-mega]").forEach(function (m) {
     var links = m.querySelectorAll(".mega2__nav a[data-pane]"), panes = m.querySelectorAll(".mega2__pane"), t = null;
-    var ceilingTiles = m.querySelectorAll('.mega2__pane[data-pane="potolki"] .mega2__tile');
     function show(link) {
       links.forEach(function (a) { a.classList.toggle("is-active", a === link); });
       panes.forEach(function (p) { p.classList.toggle("is-active", p.dataset.pane === link.dataset.pane); });
-      ceilingTiles.forEach(function (tile) { tile.classList.toggle("is-previewed", tile.pathname === link.pathname); });
     }
-    if (links.length) show(links[0]);
     links.forEach(function (a) {
       a.addEventListener("mouseenter", function () { clearTimeout(t); t = setTimeout(function () { show(a); }, 80); });
       a.addEventListener("mouseleave", function () { clearTimeout(t); });

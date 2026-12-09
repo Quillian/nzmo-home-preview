@@ -1171,49 +1171,8 @@ h3.card__title { margin-block-start: 0; }
   .dg4__card .dg4__t { inset: auto 13px 11px; font-size: 17px; }
 }
 
-/* Product menu: ceiling systems and lighting share the first group. */
-.header .mega2 > .mega2__nav {
-  padding: 12px;
-}
-.header .mega2 .mega2__nav li a {
-  padding: 11px 14px;
-  min-height: 44px;
-}
-.header .mega2 .mega2__system a {
-  background: #f2f5f5;
-  color: var(--petrol-800, #05445e);
-}
-.header .mega2 .mega2__nav li a:is(:hover, .is-active) {
-  background: var(--navy-800);
-  color: white;
-}
-.mega2__break {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-soft);
-}
-.mega2__nav a:focus-visible {
-  outline: 2px solid var(--ochre-500);
-  outline-offset: -3px;
-}
-.mega2__tile.is-previewed {
-  outline: 2px solid var(--ochre-500);
-  outline-offset: 2px;
-}
+/* A small gap separates ceiling systems and lighting from other products. */
+.mega2__nav .mega2__break { margin-top: 12px; }
 @media (min-width: 1280px) {
-  .header .mega2 > .mega2__nav {
-    min-height: 0;
-    overflow-y: auto;
-  }
-}
-@media (max-width: 1279px) {
-  .header .mega2 > .mega2__nav { padding: 8px 0; }
-  .header .mega2 .mega2__nav a.is-active:not(:focus-visible) {
-    background: transparent;
-    color: inherit;
-  }
-  .header .mega2 .mega2__system a.is-active:not(:focus-visible) {
-    background: #f2f5f5;
-    color: var(--petrol-800, #05445e);
-  }
+  .mega2 > .mega2__nav { min-height: 0; overflow-y: auto; }
 }
