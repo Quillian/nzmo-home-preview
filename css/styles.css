@@ -1131,6 +1131,17 @@ h3.card__title { margin-block-start: 0; }
   pointer-events: none;
   background: linear-gradient(to top, rgba(11,18,25,.89), rgba(11,18,25,.84) 8%, rgba(11,18,25,.72) 19%, rgba(11,18,25,.56) 30%, rgba(11,18,25,.37) 41%, rgba(11,18,25,.20) 53%, rgba(11,18,25,.085) 65%, rgba(11,18,25,.024) 77%, transparent 89%);
 }
+/* Interior photographs: lift the ceiling gently and keep the shade near the caption. */
+.dg4__card:is([data-g="1"], [data-g="2"]) .dg4__ph::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 34%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,.18), rgba(255,255,255,.13) 40%, rgba(255,255,255,.04) 75%, transparent);
+  mix-blend-mode: soft-light;
+}
+.dg4__card:is([data-g="1"], [data-g="2"]) .dg4__ph::after { top: 30%; }
 .dg4__card .dg4__t, .dg4__card:hover .dg4__t {
   position: absolute;
   inset: auto 5% 7%;
