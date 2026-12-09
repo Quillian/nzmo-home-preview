@@ -5208,6 +5208,8 @@ img/k3d/v10-reechnye-wood-1-w_moren-m-1200.webp,f83216689989d7f4a232dedbb7389c8c
 img/k3d/v10-reechnye-wood-1-w_moren-m-640.webp,fc64adafa8d4285c3f9bbf253c477c3b69f861075b5e964e1527c56d979e6c16,11880,0,,,0,0
 img/k3d/v10-reechnye-wood-1-w_sosna-m-1200.webp,f70a1a5329e71aaa778d3547e61bc152898bb4faeadda9fe4e1d08389c081997,51262,0,,,0,0
 img/k3d/v10-reechnye-wood-1-w_sosna-m-640.webp,85a04dc2c761f4e165ba61a5f4179bfcacd193e1cd33927c2b02ef0a88d430d6,17222,0,,,0,0
+img/karkas-podvesnogo-potolka-profil-t24-1600.webp,6ef46069da12cd2586b3b91fb91e628e53b1fefcaddb1184645cf84bf41d6305,170780,1,potolki/armstrong-t24/t24-profil/index.html,Каркас Т24 перед укладкой плит: несущие профили на подвесах и поперечные профили образуют открытые ячейки,0,0
+img/karkas-podvesnogo-potolka-profil-t24-800.webp,6f6f70f78f8c9b4555de59552faf209eee25a7fd030ee0f7d31f0067addd48de,58530,1,potolki/armstrong-t24/t24-profil/index.html,Каркас Т24 перед укладкой плит: несущие профили на подвесах и поперечные профили образуют открытые ячейки,0,0
 img/karkasnaya-sendvich-panel-razrez-card-1440.webp,aff30b5f5e1bb7adb274447839e10867cef4628f433f44ed27768eb8d747f05a,28774,0,,,0,0
 img/karkasnaya-sendvich-panel-razrez-card-400.webp,2941961902efb47264e6b04dc8644c86a4fa75cdf12078db345373d3edbac314,4556,0,,,0,0
 img/karkasnaya-sendvich-panel-razrez-card-800.webp,38ed862155c5a4142ebb118eb502ff60c904192cfbf5723768c7b78f64819190,12448,1,chistye-pomeshcheniya/index.html,Каркасная сэндвич-панель в разрезе,0,0
@@ -5888,8 +5890,8 @@ img/mn-zabory-zhalyuzi-720.webp,a745ab69050eed5eff9f7713399b0e86fcc13f65955d2b54
 img/mn-zony-ozhidaniya-1400.webp,4b0f34c2b6952a8120e9e13fedf5105370adeaa80e7c4f3390e6fd8c4bbbfca9,294918,0,,,0,0
 img/mn-zony-ozhidaniya-720.webp,804a3b7e49df4e769b44bce2015385c36bab79896829b0e1094a3db4e6b97f89,89374,0,,,0,0
 img/monotek-stroy-320.png,517d33f40c8cef7db49c05911655b56b3a61949170e5a68b8c478f3ca422a4f2,20305,2,index.html | o-zavode/index.html,Монотек-Строй,0,2
-img/montazh-armstrong-t24-mineralnaya-plita-1600.webp,0c694642089fa2491eecfa36eea0902c1e5d18a4d3e56fcebb7258981260c9b5,439176,1,potolki/armstrong-t24/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
-img/montazh-armstrong-t24-mineralnaya-plita-800.webp,8a59485e8e468cd43c243eea1125adbce9f278747b558e7eab168627ac9a2ea5,117790,1,potolki/armstrong-t24/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
+img/montazh-armstrong-t24-mineralnaya-plita-1600.webp,0c694642089fa2491eecfa36eea0902c1e5d18a4d3e56fcebb7258981260c9b5,439176,2,potolki/armstrong-t24/index.html | potolki/armstrong-t24/t24-profil/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
+img/montazh-armstrong-t24-mineralnaya-plita-800.webp,8a59485e8e468cd43c243eea1125adbce9f278747b558e7eab168627ac9a2ea5,117790,2,potolki/armstrong-t24/index.html | potolki/armstrong-t24/t24-profil/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
 img/montazh-dizaynerskogo-potolka-relefnyy-modul-1600.webp,52c7a7e5a58de51ac03b3e349c826c50b29b8af1c34d02b0aca88405b58263a5,105150,1,potolki/dizaynerskie/index.html,Монтажник устанавливает рельефный модуль дизайнерского потолка,0,0
 img/montazh-dizaynerskogo-potolka-relefnyy-modul-800.webp,eab1e7941dec7ccadd230ebab0a09ca10263f1641ef3c5f3b05aaf7bdbd41c96,41948,1,potolki/dizaynerskie/index.html,Монтажник устанавливает рельефный модуль дизайнерского потолка,0,0
 img/montazh-grilyato-yacheistyy-potolok-1600.webp,555f75b4a9385e72e0b027b092aedc880b183fffa1509f0babc2910696b98c76,171692,0,,,0,0
@@ -7333,11 +7335,11 @@ img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-1920.webp,1f145f484f7abb8c7bd
 img/svetilniki-chistyh-pomeshcheniy-operatsionnaya-800.webp,529969ccf6dc9a6020e67957ac8d7324eea8b3e2c3c968224300095cdebba5e1,43838,0,,,0,0
 img/svobodny-zal-reechnyi-potolok-800.webp,960c21cb3edda8c6e5b919e5c207b1513d7f51933c2f30974d356b546d4610d1,187394,1,obekty/index.html,"Реечный потолок со встроенными светильниками в зале центра культуры, Свободный",0,0
 img/svobodny-zal-reechnyi-potolok-960.webp,b14a8e540b4477efa27e0d239e9fbd8dbd0b722a0e7a9bc33e52d0d6045947dc,252216,1,obekty/index.html,"Реечный потолок со встроенными светильниками в зале центра культуры, Свободный",0,0
-img/t24-1000-clean.png,7768c63f7ee55a758714b1c815abe7b8cda4b85ce88e963b491677b7af3a3fb0,385030,1,potolki/armstrong-t24/t24-profil/index.html,Профиль для потолка типа армстронг — схема,0,0
+img/t24-1000-clean.png,7768c63f7ee55a758714b1c815abe7b8cda4b85ce88e963b491677b7af3a3fb0,385030,0,,,0,0
 img/t24-800-clean.png,3f0af76619d3740524942d19b2e81d0cc05647155811f1165662a73abbcd66b2,258220,0,,,0,0
 img/t24-module-20261112.svg,c136574f843914d4db1fe6de4786f780589353bc54a2fad4f3da2a6d371cebdf,487,1,potolki/armstrong-t24/index.html,Схема модуля Т24 600 на 600 мм,0,0
 img/t24-module-600x1200.svg,33890b95a4d736c0f9fa0f74a8825f6676f6248761bde60e37376a5add186dd4,483,1,potolki/armstrong-t24/index.html,Схема модуля Т24 600 на 1200 мм,0,0
-img/t24-t24-dostup-v-zapotolochnoe-prostranstvo-1400.webp,f2d9ee0c737485a737760565e32f0850710866129e141a75a512a6b4599e92ef,91774,2,potolki/armstrong-t24/mineralnaya-plita/index.html | potolki/armstrong-t24/t24-profil/index.html,Минеральная плита в каркасе Т24 снимается рукой — доступ в запотолочное пространство,0,0
+img/t24-t24-dostup-v-zapotolochnoe-prostranstvo-1400.webp,f2d9ee0c737485a737760565e32f0850710866129e141a75a512a6b4599e92ef,91774,1,potolki/armstrong-t24/mineralnaya-plita/index.html,Минеральная плита в каркасе Т24 снимается рукой — доступ в запотолочное пространство,0,0
 img/t24_fiber-1600.webp,ce836f4f179b5c435df906f8e76d32c923ba948f38987c10b9e68c575d132ed8,59786,1,potolki/armstrong-t24/mineralnaya-plita/index.html,,0,0
 img/t24_fiber-1920.webp,3b9abb2953cf761e2d3baff7d24ad2149e384d37f1dcd2b2bf47a444840a24e1,77512,1,potolki/armstrong-t24/mineralnaya-plita/index.html,Минеральная плита для потолка типа армстронг — минераловолоконная плита · тиснение · кромка Board,0,0
 img/t24_fiber-800.webp,3a0129ac4286b80fa116f607083ecd2e36e22b9dd5b2fb69c59dfe1808e45470,22270,0,,,0,0
