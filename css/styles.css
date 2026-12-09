@@ -1122,16 +1122,18 @@ h3.card__title { margin-block-start: 0; }
 .card[data-kd^="kd-spektr-"] .card__spec { font-family:var(--font-text); font-size:14px; font-weight:600; letter-spacing:normal; text-transform:none; color:var(--text-strong); }
 
 .dg4__ph { position: relative; margin-bottom: 0; }
-.dg4__card .dg4__t {
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-}
+.dg4__card, .dg4__card:is(:hover, :focus-visible) { text-decoration: none; }
 .dg4__card:is(:hover, :focus-visible) .dg4__t {
   color: var(--ochre-800);
-  text-decoration-color: currentColor;
 }
+.dg4__card .dg4__t--overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 36px clamp(10px, 1.2vw, 18px) clamp(10px, 1.2vw, 18px);
+  color: var(--white);
+  background: linear-gradient(0deg, rgba(11, 20, 32, .88), rgba(11, 20, 32, .64) 48%, transparent);
+}
+.dg4__card:is(:hover, :focus-visible) .dg4__t--overlay { color: var(--white); }
 .dg4__card:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 4px; }
 .dg4__card .price--chip {
   flex-wrap: wrap;
