@@ -1176,3 +1176,7 @@ h3.card__title { margin-block-start: 0; }
 @media (min-width: 1280px) {
   .mega2 > .mega2__nav { min-height: 0; overflow-y: auto; }
 }
+
+/* One linked photograph per ceiling system in the product menu. */
+.mega2__pane--ceiling .mega2__tile { flex: 1; }
+.mega2__pane--ceiling .mega2__tile::after { content: none; }
