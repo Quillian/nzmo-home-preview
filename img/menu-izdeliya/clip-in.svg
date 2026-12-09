@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g stroke="#857f76" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round" transform="translate(32 32) scale(1.0996) translate(-25.0100 4.4500)">
-    <polygon points="0.00,-2.60 30.26,-18.24 50.02,-4.20 19.76,11.44" fill="#ebe8e2" />
-    <polygon points="19.76,11.44 50.02,-4.20 50.02,-1.60 19.76,14.04" fill="#c3bdb3" />
-    <polygon points="0.00,-2.60 19.76,11.44 19.76,14.04 0.00,0.00" fill="#a7a198" />
-    <polygon points="0.00,-6.60 30.26,-22.24 31.13,-21.62 0.87,-5.98" fill="#ebe8e2" />
-    <polygon points="0.87,-5.98 31.13,-21.62 31.13,-17.62 0.87,-1.98" fill="#c3bdb3" />
-    <polygon points="0.00,-6.60 0.87,-5.98 0.87,-1.98 0.00,-2.60" fill="#a7a198" />
-    <polygon points="3.56,-8.44 4.45,-11.90 9.79,-14.66 10.68,-12.12" fill="#c3bdb3" />
-    <polygon points="19.58,-16.72 20.47,-20.18 25.81,-22.94 26.70,-20.40" fill="#c3bdb3" />
+  <g stroke="#647988" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round" transform="translate(32 32) scale(1.0996) translate(-25.0100 4.4500)">
+    <polygon points="0.00,-2.60 30.26,-18.24 50.02,-4.20 19.76,11.44" fill="#e5ecf0" />
+    <polygon points="19.76,11.44 50.02,-4.20 50.02,-1.60 19.76,14.04" fill="#bacad4" />
+    <polygon points="0.00,-2.60 19.76,11.44 19.76,14.04 0.00,0.00" fill="#94a8b6" />
+    <polygon points="0.00,-6.60 30.26,-22.24 31.13,-21.62 0.87,-5.98" fill="#e5ecf0" />
+    <polygon points="0.87,-5.98 31.13,-21.62 31.13,-17.62 0.87,-1.98" fill="#bacad4" />
+    <polygon points="0.00,-6.60 0.87,-5.98 0.87,-1.98 0.00,-2.60" fill="#94a8b6" />
+    <polygon points="3.56,-8.44 4.45,-11.90 9.79,-14.66 10.68,-12.12" fill="#bacad4" />
+    <polygon points="19.58,-16.72 20.47,-20.18 25.81,-22.94 26.70,-20.40" fill="#bacad4" />
   </g>
 </svg>

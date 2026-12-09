@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g stroke="#857f76" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round" transform="translate(32 32) scale(1.1443) translate(-22.8150 20.0215)">
-    <polyline points="5.08,-5.76 5.08,-21.76" stroke="#857f76" stroke-width="0.85" fill="none" />
-    <polygon points="1.70,-23.15 5.80,-25.26 8.46,-23.37 4.36,-21.26" fill="#ebe8e2" />
-    <polygon points="4.36,-21.26 8.46,-23.37 8.46,-21.87 4.36,-19.76" fill="#c3bdb3" />
-    <polygon points="1.70,-23.15 4.36,-21.26 4.36,-19.76 1.70,-21.65" fill="#a7a198" />
-    <polyline points="38.90,-23.24 38.90,-39.24" stroke="#857f76" stroke-width="0.85" fill="none" />
-    <polygon points="35.52,-40.63 39.62,-42.74 42.28,-40.85 38.18,-38.74" fill="#ebe8e2" />
-    <polygon points="38.18,-38.74 42.28,-40.85 42.28,-39.35 38.18,-37.24" fill="#c3bdb3" />
-    <polygon points="35.52,-40.63 38.18,-38.74 38.18,-37.24 35.52,-39.13" fill="#a7a198" />
-    <polygon points="0.00,-3.80 41.83,-25.42 45.63,-22.72 3.80,-1.10" fill="#ebe8e2" />
-    <polygon points="3.80,-1.10 45.63,-22.72 45.63,-18.92 3.80,2.70" fill="#c3bdb3" />
-    <polygon points="0.00,-3.80 3.80,-1.10 3.80,2.70 0.00,0.00" fill="#a7a198" />
-    <polygon points="0.61,0.33 42.44,-21.29 45.25,-19.29 3.42,2.33" fill="#fff3ce" />
+  <g stroke="#647988" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round" transform="translate(32 32) scale(1.1443) translate(-22.8150 20.0215)">
+    <polyline points="5.08,-5.76 5.08,-21.76" stroke="#647988" stroke-width="0.85" fill="none" />
+    <polygon points="1.70,-23.15 5.80,-25.26 8.46,-23.37 4.36,-21.26" fill="#e5ecf0" />
+    <polygon points="4.36,-21.26 8.46,-23.37 8.46,-21.87 4.36,-19.76" fill="#bacad4" />
+    <polygon points="1.70,-23.15 4.36,-21.26 4.36,-19.76 1.70,-21.65" fill="#94a8b6" />
+    <polyline points="38.90,-23.24 38.90,-39.24" stroke="#647988" stroke-width="0.85" fill="none" />
+    <polygon points="35.52,-40.63 39.62,-42.74 42.28,-40.85 38.18,-38.74" fill="#e5ecf0" />
+    <polygon points="38.18,-38.74 42.28,-40.85 42.28,-39.35 38.18,-37.24" fill="#bacad4" />
+    <polygon points="35.52,-40.63 38.18,-38.74 38.18,-37.24 35.52,-39.13" fill="#94a8b6" />
+    <polygon points="0.00,-3.80 41.83,-25.42 45.63,-22.72 3.80,-1.10" fill="#e5ecf0" />
+    <polygon points="3.80,-1.10 45.63,-22.72 45.63,-18.92 3.80,2.70" fill="#bacad4" />
+    <polygon points="0.00,-3.80 3.80,-1.10 3.80,2.70 0.00,0.00" fill="#94a8b6" />
+    <polygon points="0.61,0.33 42.44,-21.29 45.25,-19.29 3.42,2.33" fill="#eff8fb" />
   </g>
 </svg>
