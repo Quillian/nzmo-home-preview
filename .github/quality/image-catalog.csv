@@ -139,16 +139,24 @@ img/authors/seliverstov-320.webp,bf52c38ad57f22cd6c37ea78c04740288207067ad6febac
 img/authors/seliverstov-800.webp,3f42d889461919ce9094b1761757f618bfd4cfaf075b726fa261cae49403d7e7,42438,1,stati/avtor/seliverstov/index.html,Андрей Селиверстов,0,0
 img/authors/zarechnaya-320.webp,d2f57bd972bbc440dfbc279b140467f8bf2ae095205df2d5708d0dd5b478a2e8,15230,11,stati/baffly-reyki-i-oblaka/index.html | stati/kakoy-potolok-v-ofis/index.html | stati/korziny-dlya-konditsionerov-razmery-i-ustanovka/index.html | stati/kuboobraznyy-reechnyy-potolok-gid/index.html | stati/maf-2026-menshe-dekora/index.html,Ирина Заречная,0,0
 img/authors/zarechnaya-800.webp,5478ca1e35b7a19aed7736d657aea29c02bc9dc5eb5a21fd50bddecd20ef9c17,53504,1,stati/avtor/zarechnaya/index.html,Ирина Заречная,0,0
-img/baffly/kruglye-1920.webp,f786c3bfee4f7d0ee4eb361bfbc1e1c2450b1141ac6c5a12fceb48ee904c9055,103882,1,potolki/baffly/index.html,Круглые металлические баффлы над столами в читальном зале,0,0
-img/baffly/kruglye-800.webp,55555099c64264707587bee4a51928421a187cc4a0a73d0e3f15574c4ebbdb78,35464,1,potolki/baffly/index.html,Круглые металлические баффлы над столами в читальном зале,0,1
-img/baffly/kvadratnye-1920.webp,ffcf56c91a8a06580d0e055c3d190cd965a3984b9af36ff94d018727ad39c4f8,94428,1,potolki/baffly/index.html,Квадратные горизонтальные баффлы над читальным залом,0,0
-img/baffly/kvadratnye-800.webp,314d9a257d6d7994f72d70223a5648acef5e58866757cafbdfc12ad3a848f333,32786,1,potolki/baffly/index.html,Квадратные горизонтальные баффлы над читальным залом,0,1
+img/baffly/admiral-paneli-krupno-800.webp,6e19250f6ecbddecc87b4a620b8830ff7db024923e2345d15094e9186e984bab,96736,1,potolki/baffly/index.html,Глухие круглые панели рядом с перфорированными светильниками в БЦ «Адмирал»,0,1
+img/baffly/admiral-paneli-krupno-960.webp,46d2b191496e656e41df6e722c6edac07acb4fdaeff56c134ecc2a99ff5f345c,135188,1,potolki/baffly/index.html,Глухие круглые панели рядом с перфорированными светильниками в БЦ «Адмирал»,0,0
+img/baffly/kruglye-1920.webp,f786c3bfee4f7d0ee4eb361bfbc1e1c2450b1141ac6c5a12fceb48ee904c9055,103882,0,,,0,0
+img/baffly/kruglye-800.webp,55555099c64264707587bee4a51928421a187cc4a0a73d0e3f15574c4ebbdb78,35464,0,,,0,0
+img/baffly/kvadratnye-1920.webp,ffcf56c91a8a06580d0e055c3d190cd965a3984b9af36ff94d018727ad39c4f8,94428,0,,,0,0
+img/baffly/kvadratnye-800.webp,314d9a257d6d7994f72d70223a5648acef5e58866757cafbdfc12ad3a848f333,32786,0,,,0,0
+img/baffly/kvantorium-kruglye-paneli-1920.webp,134dc9a3c79e331590015d76bca76f9c78f3c6d5e7fd95981b2f3ef5d493776a,236114,1,potolki/baffly/index.html,Круглые потолочные панели и дисковые светильники над столами в «Кванториуме»,0,0
+img/baffly/kvantorium-kruglye-paneli-800.webp,b00e5c00632cf0c6e92e26c56aae734e47c1247557ece74db24031ec439362ee,62700,1,potolki/baffly/index.html,Круглые потолочные панели и дисковые светильники над столами в «Кванториуме»,0,1
+img/baffly/kvantorium-masterskaya-1920.webp,c577fbfc747022c5582f692121bc2bf03dfbdffbc2fb6011c2f8160c5a5b96cf,318146,1,potolki/baffly/index.html,Прямоугольные потолочные панели между балками над верстаками «Кванториума»,0,0
+img/baffly/kvantorium-masterskaya-800.webp,48a500fb69499a56c329b744ec8230af43f1620c6d15726ea8381525247b8eb1,82142,1,potolki/baffly/index.html,Прямоугольные потолочные панели между балками над верстаками «Кванториума»,0,1
+img/baffly/kvantorium-soty-1920.webp,31bbe9c3358040d645c920f11ce6c47611616db11927c524e310809d8ddfb5c8,261526,1,potolki/baffly/index.html,Шестиугольные подвесные панели и линейные светильники в лаборатории «Кванториума»,0,0
+img/baffly/kvantorium-soty-800.webp,edab0ff78b170d50459974b2dbbf013686d1f7232eeff39fd973abb12f5352b7,76254,1,potolki/baffly/index.html,Шестиугольные подвесные панели и линейные светильники в лаборатории «Кванториума»,0,1
 img/baffly/uzel-kruglye.webp,8fc4cfa0b4226657cb1e62a96c32c3fd44db801c88b2e8265bc336039c57c24c,42772,1,potolki/baffly/index.html,Сборочный чертёж НЗМО. Круглый баффл и его точки подвеса,0,0
 img/baffly/uzel-kvadratnye.webp,ccaeefd963d1e9b631a1d6a226cd3bace3d5660053ac70f321bf9534716a72d5,55882,1,potolki/baffly/index.html,Сборочный чертёж НЗМО. Квадратный баффл и его точки подвеса,0,0
 img/baffly/uzel-shpilka.webp,b70ec6eb534b5c99c19ba3dc6eccdd3fab4d46b6dadc235cae43cdcd0579864e,29012,1,potolki/baffly/index.html,Узел крепления шпильки М8 к верхней грани вертикального баффла,0,0
 img/baffly/uzel-vertikalnye.webp,88b9cb4d51377ddedeab86e95fb990953424325f45c606756a102315ae312f73,13352,1,potolki/baffly/index.html,Сборочный чертёж НЗМО. Вертикальный баффл и его точки подвеса,0,0
-img/baffly/vertikalnye-1920.webp,30da372fb20a2e3a76292fa05f7555c4df984dc8082565408156c1d0200430a0,81880,1,potolki/baffly/index.html,Ряды вертикальных белых баффлов в читальном зале | Ряды вертикальных металлических баффлов на шпильках в читальном зале,0,0
-img/baffly/vertikalnye-800.webp,232d6e5a5de1b15b1b4a5725fe9222298a345a5ffb445c435732773cab8c6e4c,28168,1,potolki/baffly/index.html,Ряды вертикальных белых баффлов в читальном зале | Ряды вертикальных металлических баффлов на шпильках в читальном зале,0,1
+img/baffly/vertikalnye-1920.webp,30da372fb20a2e3a76292fa05f7555c4df984dc8082565408156c1d0200430a0,81880,0,,,0,0
+img/baffly/vertikalnye-800.webp,232d6e5a5de1b15b1b4a5725fe9222298a345a5ffb445c435732773cab8c6e4c,28168,0,,,0,0
 img/bnr_katalog-800.webp,26d95c9483580cf7e38e23311324e53439ca7abfa266ca33a534ed650ac496ec,11092,0,,,0,0
 img/bnr_materialy-800.webp,43db6f5b1a1b79cf84ed8a68cec415362070ea222777387bae434b51289233a8,10898,0,,,0,0
 img/bnr_rabota-1000.webp,4a66eb0fa85460d03f89d6aafc0a02f652ef74fd92525e82a567f0590be4cd12,43148,5,fasady/index.html | osveshchenie/index.html | potolki/index.html | potolki/kassetnye/index.html | steny-i-kolonny/index.html,Цех завода НЗМО в Новосибирске,0,0
@@ -430,9 +438,9 @@ img/door-nzmo-catalog-20261109.webp,17d82bea12c80112b3e53f47d625889222923fe967a6
 img/door-nzmo-catalog-detail-20261109.webp,8167235c2361a8186bb9384933c905af4fa3c5dc0bbb068d4fac1df151a4ac2b,22968,0,,,0,0
 img/door-nzmo-render-20261109.webp,2edd581c5a66b112bdeba6d24aa697f5635fd5d05d552871ca595b206dd27fa3,51910,0,,,0,0
 img/door-nzmo-render-single-v2-20261109.webp,65046eb4e66138db5d53fa9e8a460d96ba3198141cd86d50be6291a16090e8d0,31960,0,,,0,0
-img/ds-prityazhenie-hall-1920.webp,da2da1d27b2de72047af5afd98c7fd32025f231225b9d7055b0eafaf040db000,1176828,1,potolki/dizaynerskie/index.html,"Световые круги на потолке холла ЖК «Притяжение», Новосибирск",0,0
+img/ds-prityazhenie-hall-1920.webp,da2da1d27b2de72047af5afd98c7fd32025f231225b9d7055b0eafaf040db000,1176828,2,potolki/baffly/index.html | potolki/dizaynerskie/index.html,"Белые потолочные острова и цветные ободки светильников в холле ЖК «Притяжение» | Световые круги на потолке холла ЖК «Притяжение», Новосибирск",0,0
 img/ds-prityazhenie-hall-2560.webp,c5f7be5001095d89f3cd61e3933d7e4f8f9ce673000cf61e837d61b519d8e2ed,2510986,1,potolki/dizaynerskie/index.html,"Световые круги на потолке холла ЖК «Притяжение», Новосибирск",0,0
-img/ds-prityazhenie-hall-800.webp,0e200c84d59b4aa07415ed65a5c76ed81e8044a640558b9aa812d25bc8a06fd6,118286,1,potolki/dizaynerskie/index.html,"Световые круги на потолке холла ЖК «Притяжение», Новосибирск",0,1
+img/ds-prityazhenie-hall-800.webp,0e200c84d59b4aa07415ed65a5c76ed81e8044a640558b9aa812d25bc8a06fd6,118286,2,potolki/baffly/index.html | potolki/dizaynerskie/index.html,"Белые потолочные острова и цветные ободки светильников в холле ЖК «Притяжение» | Световые круги на потолке холла ЖК «Притяжение», Новосибирск",0,2
 img/dver-chistogo-pomeshcheniya-s-oknom-oblozhka-1440.webp,7550b66b3cf153cf3362d6989727012343e4128de5767b73f499ff4e8e3453a1,47700,1,chistye-pomeshcheniya/dveri/index.html,Одностворчатая дверь со смотровым окном и верхним доводчиком,0,0
 img/dver-chistogo-pomeshcheniya-s-oknom-oblozhka-1664.webp,e59f2d742933410f22a7215876930ccb4a2f576a164e1e6f8ebdd1f9737f660a,99376,1,chistye-pomeshcheniya/dveri/index.html,Одностворчатая дверь со смотровым окном и верхним доводчиком,0,0
 img/dver-chistogo-pomeshcheniya-s-oknom-oblozhka-800.webp,da6204c7f5bdeba7271ee0d749432a42311d0ea8c0b61706378875879ad4d36c,14290,1,chistye-pomeshcheniya/dveri/index.html,Одностворчатая дверь со смотровым окном и верхним доводчиком,0,0
