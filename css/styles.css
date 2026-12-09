@@ -1083,11 +1083,6 @@ h3.card__title { margin-block-start: 0; }
 .light-heading > h3.light-name { font: inherit; margin: 0; }
 
 /* Adjacent product cards share text tracks within their own visual row. */
-.dg4__grid > .dg4__card:not([hidden]) {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-}
 .dg4__grid .dg4__t { min-height: 0; }
 @media (min-width: 641px) {
   .k3 > .k3__card:not([hidden]),
@@ -1124,10 +1119,36 @@ h3.card__title { margin-block-start: 0; }
   .product-grid .card__body > .card__spec { grid-row: spec; margin-top: 0; }
 }
 
-.dg4__s--priced strong { display:block; margin-top:4px; color:var(--text-strong); }
 .card[data-kd^="kd-spektr-"] .card__spec { font-family:var(--font-text); font-size:14px; font-weight:600; letter-spacing:normal; text-transform:none; color:var(--text-strong); }
-@media (max-width:800px) {
-  .dg4__s--priced { display:block; }
-  .dg4__s--priced > span { display:none; }
-  .dg4__s--priced strong { margin-top:0; font-size:12px; }
+
+.dg4__ph { position: relative; margin-bottom: 0; }
+.dg4__card .dg4__t {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.dg4__card:is(:hover, :focus-visible) .dg4__t {
+  color: var(--ochre-800);
+  text-decoration-color: currentColor;
+}
+.dg4__card:focus-visible { outline: 2px solid var(--navy-800); outline-offset: 4px; }
+.dg4__card .price--chip {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 32px;
+  max-width: calc(100% - 24px);
+  padding-block: 6px;
+  row-gap: 2px;
+}
+.dg4__price-note { font: 12px/1.2 var(--font-text); color: var(--text-body); }
+@media (max-width: 600px) {
+  .dg4__card .price--chip { left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding-inline: 8px; column-gap: 3px; }
+  .dg4__price-note { flex-basis: 100%; }
+}
+
+@media (max-width: 360px) {
+  .dg4__card .price--chip { padding-inline: 5px; column-gap: 2px; }
+  .dg4__card .price--chip b { font-size: 13px; }
+  .dg4__card .price--chip .price__u { letter-spacing: 0; }
 }
