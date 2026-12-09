@@ -4296,7 +4296,7 @@ img/k3d/st3-ph-fkass-open-fkass_open_viz-m-1200.webp,fc0f0509415c651a43fd1e28de3
 img/k3d/st3-ph-fkass-open-fkass_open_viz-m-640.webp,7de7bba35baa526a2da8ed91f09205d46768916ba6c463c80ff23c0586dd5bb4,17062,1,fasady/kassety/index.html,"Открытое крепление, Алюминий без покрытия",0,0
 img/k3d/st3-ph-lin-ln-5055-ln_5055_viz-m-1200.webp,965d9004d084421602cefea3c939ca32a78e7643cfc2fec37ccb623a7bb4d055,20034,0,,,0,0
 img/k3d/st3-ph-lin-ln-5055-ln_5055_viz-m-640.webp,53100cbb960ec0bc8ad40699999a7128df02544f6a05791b4497af659be56861,6328,0,,,0,0
-img/k3d/st3-ph-minplita-mp-wool-t24_wool-m-1200.webp,fa4c096a97f9d4db740cb1cc218620a009e675e2a65f39e44d1d339f7f6ac92f,80544,1,k3d/minplita-mp-wool.html,"Минераловатная акустическая, RAL 9003 белый — визуализация · плита крупным планом",0,0
+img/k3d/st3-ph-minplita-mp-wool-t24_wool-m-1200.webp,fa4c096a97f9d4db740cb1cc218620a009e675e2a65f39e44d1d339f7f6ac92f,80544,0,,,0,0
 img/k3d/st3-ph-minplita-mp-wool-t24_wool-m-640.webp,19f7a5c24779707c3062be3546977ba8dc8f27593ab339288ca3850fc53907f1,33108,0,,,0,0
 img/k3d/st3-ph-minplita-perf-t24_fiber-m-1200.webp,41a1401fce0fbeb57f7b3c73f3a220a8e1b47a60cfb5e0db7b7bf8b27210971e,88488,1,k3d/minplita-perf.html,"С перфорацией, RAL 9003 белый — визуализация · плита крупным планом",0,0
 img/k3d/st3-ph-minplita-perf-t24_fiber-m-640.webp,b0f2a8a87f0e8472388b05ecd273366c273f92f08d6d5a8f748c0774781a8c3c,43634,0,,,0,0
@@ -4319,7 +4319,7 @@ img/k3d/st3-ph-t24-steel-t24_steel_ral7035-m-1200.webp,5fbedd23cd782d6452e989a27
 img/k3d/st3-ph-t24-steel-t24_steel_ral9006-m-1200.webp,c5bcaed0c757321cdf881fab759ab5bc0c164abd1628371faf86dd1b79c64c6d,116620,0,,,0,0
 img/k3d/st3-ph-t24-steel-t24_steel_v2-m-1200.webp,4050e0137ceadfa9d93a758cd3f349d04dd2c74c1ab80506b32a7bb2bcebc988,96640,0,,,0,0
 img/k3d/st3-ph-t24-steel-t24_steel_v2-m-640.webp,1cc156d1e2c080ff96efec39e47c186f6ff466d56e15cf9383ca5f0ca00310c0,31442,0,,,0,0
-img/k3d/st3-ph-t24-wool-t24_wool-m-1200.webp,a135842a824701ca6dc159715e2acff46281414345b80c0df4fbc9a2aa76f9ec,80548,1,k3d/t24-wool.html,"Минераловатная, RAL 9003 белый — визуализация · плита крупным планом",0,0
+img/k3d/st3-ph-t24-wool-t24_wool-m-1200.webp,a135842a824701ca6dc159715e2acff46281414345b80c0df4fbc9a2aa76f9ec,80548,0,,,0,0
 img/k3d/st3-ph-t24-wool-t24_wool-m-640.webp,0366d6f96f76a782da2c3de30f63b07d2ab88e07d24ab1220a2c4436e756b79a,33046,0,,,0,0
 img/k3d/st3-sendv-glukh-0-ral1011-m-1200.webp,3728c24844fc2cc12460732608f9c4eead9750fe655167ed782fe26cadb5708e,8544,1,k3d/sendv-glukh.html,"Глухая панель, RAL 1011 коричнево-бежевый — фрагмент стены",0,0
 img/k3d/st3-sendv-glukh-0-ral1011-m-2400.webp,6e9c485ba14b3742b6604a4fa73662bf84b21522a6b595dc9f685cac7255d740,21434,1,k3d/sendv-glukh.html,"Глухая панель, RAL 1011 коричнево-бежевый — фрагмент стены",0,0
@@ -6687,6 +6687,8 @@ img/product-previews/cove-r50-1200.webp,e76c1bd518c991babb5cdbe6f42378fabe77db40
 img/product-previews/cove-r50-640.webp,4ce2b3df6a74b29e34e7732fabf7638368fa694cf23dfbc114dffb2c5efff1fd,6298,1,potolki/kassetnye/clip-in/index.html,Радиусный профиль,0,0
 img/product-previews/light-1200.webp,18b81ff852d5f5ac4dd0596eacacd9991c621ba73d06ff464e7a1a0a4e8a560c,37402,4,osveshchenie/dizaynerskie-svetilniki/index.html | potolki/baffly/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,Световая панель для металлического потолка,0,0
 img/product-previews/light-640.webp,891eda101eadbd375fd560bf3b374a9172d636955fa8863d53e28743336d7220,12536,4,osveshchenie/dizaynerskie-svetilniki/index.html | potolki/baffly/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,Световая панель для металлического потолка,0,0
+img/product-previews/mineralovatnaya-plita-t24-1200.webp,f33170dba0584cbeb32fdebfbeb79313ac87c693f109cef4379fdf4d6dfd77bb,42950,4,k3d/minplita-mp-wool.html | k3d/t24-wool.html | potolki/armstrong-t24/index.html | potolki/armstrong-t24/mineralnaya-plita/index.html,Минераловатная плита для потолка Т24 с белой лицевой стороной и открытой кромкой,0,0
+img/product-previews/mineralovatnaya-plita-t24-640.webp,c0045e8dbfa2483502411638f54f3038062e0e336aa8c0d0bd4925b517a974e3,12514,2,potolki/armstrong-t24/index.html | potolki/armstrong-t24/mineralnaya-plita/index.html,Минераловатная плита для потолка Т24 с белой лицевой стороной и открытой кромкой,0,0
 img/product-previews/office-1195-595-white-1200.webp,d142a3ca993e6a763015045dc101096df51507ba2e8a1c8f788e0281216106e8,12668,4,osveshchenie/index.html | potolki/armstrong-t24/index.html | potolki/armstrong-t24/mineralnaya-plita/index.html | potolki/armstrong-t24/t24-profil/index.html,"Офисная панель 1195 × 595 мм · 5000 К, белый корпус",0,0
 img/product-previews/office-1195-595-white-640.webp,11bcbe330bd24961d665bd3aac485c4297492297ad628b380a30fff0c4036ad5,4902,4,osveshchenie/index.html | potolki/armstrong-t24/index.html | potolki/armstrong-t24/mineralnaya-plita/index.html | potolki/armstrong-t24/t24-profil/index.html,"Офисная панель 1195 × 595 мм · 5000 К, белый корпус",0,0
 img/product-previews/office-1200-150-white-1200.webp,7f9dda1507c58dc9bbe8f907e97feba45c71a30b97b4a8bae4f78ba2243a368e,11668,2,osveshchenie/index.html | potolki/armstrong-t24/index.html,"Офисная панель 1200 × 100–199 мм · 5000 К, белый корпус",0,0
@@ -6865,8 +6867,8 @@ img/product-previews/st3-ph-dob-otliv-dob_otliv_viz-m-1200.webp,20fcfca286afc097
 img/product-previews/st3-ph-dob-otliv-dob_otliv_viz-m-640.webp,01cb6000bc2daedd01b691a5be2af72905bbbc738982602b8e4e1545d053e1c4,15076,1,fasady/dobornye-elementy/index.html,"Отлив, Алюминий без покрытия",0,0
 img/product-previews/st3-ph-dob-parapet-dob_parapet_viz-m-1200.webp,9c734666b07780ef3b936f9c704fb1338d432aab12e8866d4d3e1e8f039ee67c,20542,1,fasady/dobornye-elementy/index.html,"Парапетная крышка, Алюминий без покрытия",0,0
 img/product-previews/st3-ph-dob-parapet-dob_parapet_viz-m-640.webp,9a4296ff9a3134ea7505ad8356cbed5f5ea5d9a4f905a76d5bf82183f31f361d,7398,1,fasady/dobornye-elementy/index.html,"Парапетная крышка, Алюминий без покрытия",0,0
-img/product-previews/st3-ph-minplita-mp-wool-t24_wool-m-1200.webp,7629ad523844727e6e92c7b3cf562873724686488135ce3cd016b535c263a151,64790,1,potolki/armstrong-t24/mineralnaya-plita/index.html,"Минераловатная акустическая, RAL 9003 белый",0,0
-img/product-previews/st3-ph-minplita-mp-wool-t24_wool-m-640.webp,7f5e835e7bf70e15834aef9376b0d3c7b44d8a381d788067c90c4b34433a9e58,23174,1,potolki/armstrong-t24/mineralnaya-plita/index.html,"Минераловатная акустическая, RAL 9003 белый",0,0
+img/product-previews/st3-ph-minplita-mp-wool-t24_wool-m-1200.webp,7629ad523844727e6e92c7b3cf562873724686488135ce3cd016b535c263a151,64790,0,,,0,0
+img/product-previews/st3-ph-minplita-mp-wool-t24_wool-m-640.webp,7f5e835e7bf70e15834aef9376b0d3c7b44d8a381d788067c90c4b34433a9e58,23174,0,,,0,0
 img/product-previews/st3-ph-minplita-perf-t24_fiber-m-1200.webp,ffbad01ea5905b72a04b467552d4075efa2dbb00304a9d32059a2a93161272c0,71810,1,potolki/armstrong-t24/mineralnaya-plita/index.html,"С перфорацией, RAL 9003 белый",0,0
 img/product-previews/st3-ph-minplita-perf-t24_fiber-m-640.webp,4b0610f9e9592479d69dc19ccfc1d8165e0ba1cfc68e161b3285a1072a07969e,30174,1,potolki/armstrong-t24/mineralnaya-plita/index.html,"С перфорацией, RAL 9003 белый",0,0
 img/product-previews/st3-ph-minplita-smooth-t24_smooth-m-1200.webp,8eca96142ad555a83ed5350663437efa4085cbe95b75e53b935cff203eb436e5,74674,1,potolki/armstrong-t24/mineralnaya-plita/index.html,"Гладкая, RAL 9003 белый",0,0
@@ -6875,8 +6877,8 @@ img/product-previews/st3-ph-sendv-vytyazhnaya-sendv_vent_viz-m-1200.webp,ae1eded
 img/product-previews/st3-ph-sendv-vytyazhnaya-sendv_vent_viz-m-640.webp,da53e00c8dde1f7b3d9bff583da6a27b5bea7c58e83913dac68f36e9f19545a8,12834,2,chistye-pomeshcheniya/index.html | chistye-pomeshcheniya/sendvich-paneli/index.html,"Панель с вытяжной решёткой, RAL 9003 белый",0,0
 img/product-previews/st3-ph-t24-perf-t24_fiber-m-1200.webp,c7ed695e9b8e022b6b36ff869638b9423b4c62b781c81ef78c047313a32022d6,71816,1,potolki/armstrong-t24/index.html,"Минераловолоконная, RAL 9003 белый",0,0
 img/product-previews/st3-ph-t24-perf-t24_fiber-m-640.webp,7aaf6ef650f4bea8dffeae11e0faf8a4928b432f70d6c046f1e082a7eafc49cc,30176,1,potolki/armstrong-t24/index.html,"Минераловолоконная, RAL 9003 белый",0,0
-img/product-previews/st3-ph-t24-wool-t24_wool-m-1200.webp,ff2f9974a9444cf926074f1fc4f70e5905d1ba20405274684db01b91a3bc9ff1,64982,1,potolki/armstrong-t24/index.html,"Минераловатная, RAL 9003 белый",0,0
-img/product-previews/st3-ph-t24-wool-t24_wool-m-640.webp,281b9a1e76ca0378a0d692dab01d76503a75b44ef6dda6e9d32e0939570cd8ad,23178,1,potolki/armstrong-t24/index.html,"Минераловатная, RAL 9003 белый",0,0
+img/product-previews/st3-ph-t24-wool-t24_wool-m-1200.webp,ff2f9974a9444cf926074f1fc4f70e5905d1ba20405274684db01b91a3bc9ff1,64982,0,,,0,0
+img/product-previews/st3-ph-t24-wool-t24_wool-m-640.webp,281b9a1e76ca0378a0d692dab01d76503a75b44ef6dda6e9d32e0939570cd8ad,23178,0,,,0,0
 img/product-previews/st3-sendv-glukh-0-ral9003-m-1200.webp,07575b6472db9702741d1ef53c99732c23a33d744a67f5ad86567d23e1b134a9,10994,1,chistye-pomeshcheniya/sendvich-paneli/index.html,"Глухая панель, RAL 9003 белый",0,0
 img/product-previews/st3-sendv-glukh-0-ral9003-m-640.webp,d32ff713edef7b248da55757ae08d46bf78d1acd4d488a21b3f359ae45ff08d6,4466,1,chistye-pomeshcheniya/sendvich-paneli/index.html,"Глухая панель, RAL 9003 белый",0,0
 img/product-previews/st3-sendv-svet-0-ral9003-m-1200.webp,21e4072493690dfd662a6bccb8808460c909e3f5f729626a9e8a46110c7443f0,13802,2,chistye-pomeshcheniya/index.html | chistye-pomeshcheniya/sendvich-paneli/index.html,"Остекление в стеновой панели чистого помещения | Светопрозрачная панель, RAL 9003 белый",0,0
