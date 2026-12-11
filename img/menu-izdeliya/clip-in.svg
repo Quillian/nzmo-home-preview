@@ -1,10 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g transform="translate(0 7)" stroke="#627887" stroke-width="1.15" stroke-linejoin="round">
-    <path fill="#a2b5c2" d="M4 27 32 12l28 15-28 16z"/>
-    <path fill="#d4dfe6" d="M4 27v-7l6-3v-2l5-3v3l10-6V7l5-3v3l2-1v7z"/>
-    <path fill="#a0b3c1" d="m32 13 28 14v-6L32 6z"/>
-    <path fill="#eef2f5" d="m5 27 27-14 27 14-27 16z"/>
-    <path fill="#bdccd7" d="m4 21 28 15v8L4 29z"/>
-    <path fill="#91a7b7" d="m32 36 4-2v-3l5-3v3l10-5v-3l5-3v3l4-2v8L32 44z"/>
+  <defs>
+    <linearGradient id="face" x2=".35" y2="1">
+      <stop stop-color="#c0d0db"/><stop offset=".55" stop-color="#edf2f5"/><stop offset="1" stop-color="#dce5eb"/>
+    </linearGradient>
+    <g id="cassette" stroke="#607888" stroke-width="1" stroke-linejoin="round">
+      <path fill="url(#face)" d="m0 12 12-12 32 10-12 12z"/>
+      <path fill="#b2c4d0" d="M0 12 12 0v-3L0 9z"/>
+      <path fill="#e3ebf0" d="m12 0 32 10V7L12-3z"/>
+      <path fill="#97adbd" d="m0 12 32 10v2L0 14z"/>
+      <path fill="#8198a9" d="m32 22 12-12V7L32 19z"/>
+    </g>
+  </defs>
+  <use href="#cassette" x="16" y="10"/>
+  <use href="#cassette" x="3" y="34"/>
+  <g stroke="#526c7d" stroke-width=".9" stroke-linejoin="round">
+    <path fill="#829baa" d="m18 35 28-29v4L18 39z"/>
+    <path fill="#dce6ec" d="m15 34 28-29 3 1-28 29z"/>
+    <path fill="#a4b9c7" d="m15 34 3 1v4l-3-1z"/>
   </g>
 </svg>
