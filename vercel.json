@@ -5,6 +5,8 @@
   "outputDirectory": "public-site",
   "cleanUrls": false,
   "redirects": [
+    {"source":"/fasady/kronshteyny","destination":"/fasady/#kronshteyny","statusCode":301},
+    {"source":"/fasady/kronshteyny/","destination":"/fasady/#kronshteyny","statusCode":301},
     {"source":"/chistye-pomeshcheniya/dveri-chistyh","destination":"/chistye-pomeshcheniya/dveri/","statusCode":301},
     {"source":"/chistye-pomeshcheniya/dveri-chistyh/","destination":"/chistye-pomeshcheniya/dveri/","statusCode":301},
     {"source":"/chistye-pomeshcheniya/ventilyatsiya-chistyh","destination":"/chistye-pomeshcheniya/vozdukhoraspredeliteli/","statusCode":301},

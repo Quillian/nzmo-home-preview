@@ -510,6 +510,17 @@
       dlg.querySelectorAll(".kd__chips button").forEach(function (b) { b.setAttribute("aria-pressed", b.hasAttribute("data-vo") ? st.vo : !st.vo && b.dataset.v === st.v); });
       dlg.querySelectorAll(".kd__sw button:not([data-co])").forEach(function (b) { var p = b.hasAttribute("data-cx") ? st.co : !st.co && b.dataset.c === st.c; b.setAttribute("aria-pressed", p); if (p) { var l = dlg.querySelector("[data-cl]"); if (l) l.textContent = b.dataset.clLabel; } });
       dlg.querySelectorAll("[data-other]").forEach(function (i) { i.hidden = !st[i.dataset.other + "o"]; });
+
+      var availability = dlg.querySelector(".kd__tag.is-stock, [data-catalog-availability]");
+      if (availability && !grilyatoDialog(dlg) && dlg.querySelector('.kd__sw[role="group"]')) {
+        availability.dataset.catalogAvailability = "";
+        var chosen = dlg.querySelector('.kd__sw [aria-pressed="true"]');
+        var group = chosen && chosen.closest(".kd__sw").getAttribute("aria-label");
+        var ordered = group === "Под заказ" || st.vo;
+        var stockColor = group && group.startsWith("На складе");
+        availability.textContent = ordered ? "Под заказ" : stockColor ? "На складе" : "Наличие уточним";
+        availability.classList.toggle("is-stock", !ordered && stockColor);
+      }
       var wi = ws.indexOf(st.w), cap = dlg.querySelector("[data-kd-cap]"); if (cap) cap.textContent = wl[wi] || "";
       dlg.querySelectorAll(".kd__dots i").forEach(function (d, k) { d.classList.toggle("is-on", k === wi); });
       calc();
