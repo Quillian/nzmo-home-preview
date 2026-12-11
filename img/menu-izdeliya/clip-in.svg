@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <g stroke="#647988" stroke-width=".63" stroke-linejoin="round" stroke-linecap="round" transform="translate(32 32) scale(1.0996) translate(-25.0100 4.4500)">
-    <polygon points="0.00,-2.60 30.26,-18.24 50.02,-4.20 19.76,11.44" fill="#e5ecf0" />
-    <polygon points="19.76,11.44 50.02,-4.20 50.02,-1.60 19.76,14.04" fill="#bacad4" />
-    <polygon points="0.00,-2.60 19.76,11.44 19.76,14.04 0.00,0.00" fill="#94a8b6" />
-    <polygon points="0.00,-6.60 30.26,-22.24 31.13,-21.62 0.87,-5.98" fill="#e5ecf0" />
-    <polygon points="0.87,-5.98 31.13,-21.62 31.13,-17.62 0.87,-1.98" fill="#bacad4" />
-    <polygon points="0.00,-6.60 0.87,-5.98 0.87,-1.98 0.00,-2.60" fill="#94a8b6" />
-    <polygon points="3.56,-8.44 4.45,-11.90 9.79,-14.66 10.68,-12.12" fill="#bacad4" />
-    <polygon points="19.58,-16.72 20.47,-20.18 25.81,-22.94 26.70,-20.40" fill="#bacad4" />
+  <g transform="translate(0 7)" stroke="#627887" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#a2b5c2" d="M4 27 32 12l28 15-28 16z"/>
+    <path fill="#d4dfe6" d="M4 27v-7l6-3v-2l5-3v3l10-6V7l5-3v3l2-1v7z"/>
+    <path fill="#a0b3c1" d="m32 13 28 14v-6L32 6z"/>
+    <path fill="#eef2f5" d="m5 27 27-14 27 14-27 16z"/>
+    <path fill="#bdccd7" d="m4 21 28 15v8L4 29z"/>
+    <path fill="#91a7b7" d="m32 36 4-2v-3l5-3v3l10-5v-3l5-3v3l4-2v8L32 44z"/>
   </g>
 </svg>
