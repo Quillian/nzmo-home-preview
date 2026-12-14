@@ -1174,14 +1174,17 @@ h3.card__title { margin-block-start: 0; }
 /* A small gap separates ceiling systems and lighting from other products. */
 .mega2__nav .mega2__break { margin-top: 12px; }
 @media (min-width: 1280px) {
-  .mega2 > .mega2__nav { min-height: 0; overflow-y: auto; }
+  .mega2 > .mega2__nav { display:flex; flex-direction:column; min-height:0; overflow-y:auto; }
+  .mega2__nav > li { display:flex; flex-direction:column; flex:0 1 62px; }
+  .header .mega2 .mega2__nav li a { flex:1; padding-block:2px; min-height:44px; }
 }
 
 /* One linked photograph per ceiling system in the product menu. */
 .mega2__pane--ceiling .mega2__tile { flex: 1; }
 .mega2__pane--ceiling .mega2__tile::after { content: none; }
-.header .mega2 a.maf-menu { display:block; min-height:0; padding:0; border:0; }
-.maf-menu img { display:block; width:100%; height:auto; border-radius:8px; }
+.header .mega2 a.maf-menu { display:flex; flex:1 1 0; min-height:0; min-width:0; padding:0; border:0; justify-content:center; align-items:center; }
+.maf-menu picture { display:contents; }
+.maf-menu img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; }
 
 
 .kd__opt:has(> .kd__sw) {
