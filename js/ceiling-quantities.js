@@ -1,5 +1,5 @@
 // Both columns come from the same product calculator. Per-m² values include lot rounding.
-window.nzmoQuantities = function (box, area, rows, note) {
+window.nzmoQuantities = function (box, area, rows) {
   const target = box.querySelector('[data-quantities]');
   const format = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:3});
   const per = n => n && n / area < 0.001 ? '<0,001' : format.format(n / area);
@@ -19,7 +19,5 @@ window.nzmoQuantities = function (box, area, rows, note) {
     for (const val of counts) tr.insertCell().textContent = val;
     result.push(label + ' — ' + counts.join(' / '));
   }
-  const explanation = target.querySelector('[data-quantity-note]');
-  if (explanation) explanation.textContent = note || '';
   target.dataset.summary = ['Шт. на м² / без запаса / с запасом ' + reserve + ' %', ...result].join('\n');
 };

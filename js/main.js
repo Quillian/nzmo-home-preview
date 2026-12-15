@@ -309,8 +309,7 @@
       q("[data-gc-kg]").innerHTML = f(kg) + " <small>кг</small>";
       var quantities = P.map(function (x, i) { return [x[0], base[i][1], x[1]]; });
       quantities.push(["Подвес", up(s * r.podves), up(sf * r.podves)]);
-      window.nzmoQuantities(box, s, quantities,
-        "На 1 м² — расход без запаса после округления. Модули собирают из профилей «мама» и «папа». Уголок считаем по периметру без запаса.");
+      window.nzmoQuantities(box, s, quantities);
       cta.dataset.cfg = "грильято " + c + "×" + c + ", h" + h + ", площадь " + f(s) + " м², периметр " + f(p) + " м";
       cta.href = "/produktsiya/?config=" + encodeURIComponent(cta.dataset.cfg) + "#cta";
     }
@@ -364,8 +363,7 @@
       }
       var parts = bill(sf), base = bill(s);
       calcTable(rows, parts);
-      window.nzmoQuantities(box, s, parts.map(function (x, i) { return [x[0], base[i][1], x[1]]; }),
-        "На 1 м² — расход без запаса после округления. Количество плит, кассет и деталей каркаса округляем вверх. Пристенный уголок считаем по периметру без запаса.");
+      window.nzmoQuantities(box, s, parts.map(function (x, i) { return [x[0], base[i][1], x[1]]; }));
       cta.href = "/produktsiya/?config=" + encodeURIComponent("потолок Т24, заполнение: " + t + ", модуль " + dimensions + " мм, площадь " + s + " м², периметр " + p + " м") + "#cta";
     }
     materials.forEach(function (button) {
