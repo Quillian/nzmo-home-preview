@@ -411,7 +411,7 @@ test('lead details cannot submit when the script does not load', async ({page}) 
 });
 
 test('factory photo opens and closes without navigation',async({page})=>{
- await page.route('https://widgets.2gis.com/**',route=>route.abort());
+ await page.route('https://widgets.2gis.com/**',route=>route.fulfill({body:'Map'}));
  await page.goto('http://127.0.0.1:8765/o-zavode/');
  await page.locator('[data-photo]').first().click();
  const dialog=page.locator('dialog.av2-lightbox');
@@ -582,7 +582,7 @@ test('calculator rejects invalid inputs and retains draft after adapter failure'
  expect((await page.evaluate(()=>window.capturedLead)).config).toContain('Площадь: 120 м²');await expect(dlg.locator('[data-lead-submit]')).toBeEnabled();
 });
 test('contacts are compact and company details remain downloadable',async({page,request})=>{
- await page.route('https://widgets.2gis.com/**',route=>route.abort());
+ await page.route('https://widgets.2gis.com/**',route=>route.fulfill({body:'Map'}));
  await page.goto('http://127.0.0.1:8765/kontakty/');await expect(page.locator('main form')).toHaveCount(0);await expect(page.locator('.contacts-legal')).toHaveCount(0);
  await expect(page.locator('.contacts-departments article')).toHaveCount(3);await expect(page.locator('.contacts-company-card')).toHaveAttribute('download','');
  const href=await page.locator('.contacts-company-card').getAttribute('href');const response=await request.get('http://127.0.0.1:8765'+href);expect(response.ok()).toBe(true);expect((await response.body()).subarray(0,4).toString()).toBe('%PDF');
@@ -591,14 +591,9 @@ test('contacts are compact and company details remain downloadable',async({page,
 });
 
 for(const route of ['/kontakty/','/o-zavode/']) test('map loads automatically and switches locations '+route,async({page})=>{
- let requests=0;await page.route('https://widgets.2gis.com/**',async r=>{requests++;await r.fulfill({status:200,contentType:'text/html',body:'<html lang="ru"><title>Карта для проверки</title><body>2ГИС mock</body></html>'});});
+ let requests=0;await page.route('https://widgets.2gis.com/**',async r=>{if(r.request().method()==='GET')requests++;await r.fulfill({status:200,contentType:'text/html',body:'<html lang="ru"><title>Карта для проверки</title><body>2ГИС mock</body></html>'});});
  await page.goto('http://127.0.0.1:8765'+route);const frame=page.locator('#nzmo-map');
- if(route==='/o-zavode/'){
-  await expect(frame).toHaveAttribute('loading','lazy');
-  await frame.scrollIntoViewIfNeeded();
- }else{
-  await expect(frame).toHaveAttribute('loading','eager');
- }
+ await expect(frame).toHaveAttribute('loading','eager');
  await expect.poll(()=>requests).toBe(1);
  await expect(frame).toHaveAttribute('src',/widgets\.2gis\.com/);
  await expect(frame).toHaveAttribute('src',/70000001090500146%2C70000001053671670/);
@@ -612,6 +607,26 @@ for(const route of ['/kontakty/','/o-zavode/']) test('map loads automatically an
   await expect(overview).toHaveCount(0);
  }
  await expect(page.locator('.location-card a[href*="directions"]')).toHaveCount(2);await expect(page.locator('.location-fallback a')).toHaveCount(2);
+});
+for(const route of ['/kontakty/','/o-zavode/']) test('map keeps both addresses when 2GIS is unreachable '+route,async({page})=>{
+ await page.route('https://widgets.2gis.com/**',r=>r.abort());
+ await page.route('https://yandex.ru/map-widget/**',r=>r.fulfill({body:'Map'}));
+ await page.goto('http://127.0.0.1:8765'+route);
+ const frame=page.locator('#nzmo-map');
+ await expect(frame).toHaveAttribute('src',/^https:\/\/yandex\.ru\/map-widget\//);
+ const markers=new URL(await frame.getAttribute('src')).searchParams.get('pt');
+ expect(markers.split('~').map(point=>point.split(',').slice(0,2).join(','))).toEqual(['82.838785,55.005844','82.907333,55.03897']);
+ await expect(page.locator('.location-fallback a[href^="https://2gis.ru/"]')).toHaveCount(2);
+ for(const [key,lon,lat] of [['office','82.907333','55.03897'],['production','82.838785','55.005844']]){
+   const button=page.locator('[data-map="'+key+'"]');
+   await button.click();
+   await expect(button).toHaveAttribute('aria-pressed','true');
+   expect(new URL(await frame.getAttribute('src')).searchParams.get('ll')).toBe(lon+','+lat);
+   await expect(page.locator('.location-card').filter({has:button}).locator('a')).toHaveAttribute('href','https://yandex.ru/maps/?rtext=~'+lat+','+lon);
+ }
+ await page.getByRole('button',{name:'Вернуться к 2ГИС'}).click();
+ await expect(frame).toHaveAttribute('src',await frame.getAttribute('data-production'));
+ await expect(page.locator('.location-card a[href*="directions"]')).toHaveCount(2);
 });
 test('slow map never hides the frame or blocks address links',async({page})=>{
  await page.route('https://widgets.2gis.com/**',()=>new Promise(()=>{}));
@@ -645,17 +660,36 @@ test('T24 rectangular module updates the count, profiles and quote',async({page}
   await expect(page.locator('.calc-lead [data-calc-parameters]')).toContainText('Размер модуля: 600 × 1200 мм');
 });
 
+test('team note aligns with the outer portraits',async({page})=>{
+  await page.route('https://widgets.2gis.com/**',r=>r.fulfill({body:'Map'}));
+  await page.goto('http://127.0.0.1:8765/o-zavode/');
+  await expect(page.locator('#komanda .team-person__role')).toHaveCount(15);
+  await expect(page.locator('#komanda').getByRole('heading',{name:/^(Руководство|Руководители проектов)$/})).toHaveCount(0);
+  for(const width of [1366,820,390]){
+    await page.setViewportSize({width,height:850});
+    const portraits=page.locator('.team__grid--projects .team-person__portrait');
+    const left=await portraits.first().boundingBox(),right=await portraits.last().boundingBox();
+    const note=await page.locator('.team__project-note').boundingBox();
+    expect(Math.abs(note.x-left.x)).toBeLessThan(1);
+    expect(Math.abs(note.x+note.width-right.x-right.width)).toBeLessThan(1);
+  }
+});
+
 test('factory photos expand on hover, support keyboard and mobile controls, and open full-size',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.route('https://widgets.2gis.com/**',route=>route.abort());
+  await page.route('https://widgets.2gis.com/**',route=>route.fulfill({body:'Map'}));
   await page.goto('http://127.0.0.1:8765/o-zavode/');
   const gallery=page.getByRole('tablist',{name:'Фотографии производства'});
   const views=gallery.getByRole('tab');
-  await expect(views).toHaveCount(6);
+  await expect(views).toHaveText(['Склад','Резка рулона','Подача листа','Рейка','Окраска']);
   await expect(views.first()).toHaveAttribute('aria-selected','true');
   const warehouse=gallery.getByRole('tab',{name:'Склад'});
-  const collapsed=await warehouse.boundingBox();
+  const paint=gallery.getByRole('tab',{name:'Окраска'});
+  const collapsed=await paint.boundingBox();
   await page.mouse.move(collapsed.x+collapsed.width/2,collapsed.y+collapsed.height/2);
+  await expect(paint).toHaveAttribute('aria-selected','true');
+  await expect.poll(async()=> (await paint.boundingBox()).width).toBeGreaterThan(collapsed.width*2);
+  await paint.press('ArrowRight');
   await expect(warehouse).toHaveAttribute('aria-selected','true');
   await expect.poll(async()=> (await warehouse.boundingBox()).width).toBeGreaterThan(collapsed.width*2);
   const warehousePhoto=page.getByRole('link',{name:'Увеличить фото — Склад рулонного металла'});
@@ -670,14 +704,15 @@ test('factory photos expand on hover, support keyboard and mobile controls, and 
 
   await page.setViewportSize({width:390,height:844});
   await page.reload();
-  await gallery.getByRole('tab',{name:'Конвейер'}).click();
-  await expect(page.getByRole('tabpanel',{name:'Конвейер'})).toBeVisible();
+  await expect(warehouse).toHaveAttribute('aria-selected','true');
+  await gallery.getByRole('tab',{name:'Подача листа'}).click();
+  await expect(page.getByRole('tabpanel',{name:'Подача листа'})).toBeVisible();
   await expect(page.locator('#about-factory-panel-razmotka')).toBeHidden();
 });
 
 test('factory project index scrolls to every case and updates its preview',async({page})=>{
   await page.setViewportSize({width:1440,height:960});
-  await page.route('https://widgets.2gis.com/**',route=>route.abort());
+  await page.route('https://widgets.2gis.com/**',route=>route.fulfill({body:'Map'}));
   await page.goto('http://127.0.0.1:8765/obekty/');
   const expected=await page.locator('main [data-case] .card__title a').evaluateAll(links=>links.map(link=>link.getAttribute('href')).sort());
   await page.goto('http://127.0.0.1:8765/o-zavode/');
