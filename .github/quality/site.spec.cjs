@@ -869,8 +869,39 @@ test('ceiling previews and priced lighting variants retain visible amounts and u
     const prices = page.locator('dialog[id^="kd-spektr-"] .kd__price[data-v] > b');
     await expect(prices).toHaveCount(count);
     for (const value of await prices.allTextContents()) expect(value).toMatch(/[\d\s]+₽\s*\/\s*шт/);
-    const previews = page.locator('a.k3__card[href*="product=spektr-"] .k3__f');
+    const previews = page.locator('a.k3__card[href*="product=spektr-"] .price--chip');
     expect(await previews.count()).toBeGreaterThan(0);
-    for (const value of await previews.allTextContents()) expect(value).toContain('₽');
+    for (const preview of await previews.all()) {
+      await expect(preview).toBeVisible();
+      await expect(preview).toContainText(/[\d\s]+₽\s*\/\s*шт/);
+    }
+  }
+});
+
+test('retail starting prices match the ceiling cards and structured offers', async ({page}) => {
+  const amount = s => Number(s.replace(/\s/g, '').replace(',', '.').match(/\d+(?:\.\d+)?/)[0]);
+  for (const [route, expected] of [
+    ['grilyato', [1239, 1239, 1363]],
+    ['grilyato/yacheyka-100', [1239, 1239, 1363]],
+    ['grilyato/yacheyka-75', [1554, 1554, 1710]],
+    ['grilyato/yacheyka-50', [2473, 2473, 2721]],
+    ['reechnye', [258]],
+    ['reechnye/kuboobraznye', [258]],
+    ['armstrong-t24', [444.44]],
+    ['armstrong-t24/mineralnaya-plita', [444.44, 444.44]],
+    ['armstrong-t24/t24-profil', [41.67, 43.75, 45]],
+  ]) {
+    await page.goto('http://127.0.0.1:8765/potolki/' + route + '/');
+    const hero = page.locator('.price--hero');
+    await expect(hero).toBeVisible();
+    await expect(hero).toContainText('от');
+    expect(amount(await hero.innerText()), route).toBe(expected[0]);
+    const cards = await page.locator('.price--chip b').allTextContents();
+    expect(cards.slice(0, expected.length).map(amount), route).toEqual(expected);
+    const json = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const offers = json.flatMap(text => [...text.matchAll(/"lowPrice"\s*:\s*"?([\d.]+)/g)].map(m => Number(m[1])));
+    if (offers.length || ['grilyato','reechnye/kuboobraznye','armstrong-t24','armstrong-t24/mineralnaya-plita','armstrong-t24/t24-profil'].includes(route)) {
+      expect(offers, route).toContain(expected[0]);
+    }
   }
 });
