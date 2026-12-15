@@ -100,6 +100,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function restore() {
     document.querySelector(".gs-alert")?.remove();
     const url = new URL(location.href);
+    // Ссылки на прежнюю комплектацию ведут к отдельному выбору светильников.
+    if (url.searchParams.get("finish") === "light" || url.hash === "#kd-grilyato-light" || url.searchParams.get("product") === "grilyato-light") {
+      if (active?.open) active.close();
+      active = null;
+      const target = new URL(base);
+      target.searchParams.delete("product");
+      target.hash = "compatible-lighting";
+      history.replaceState(null, "", target);
+      document.getElementById("compatible-lighting")?.scrollIntoView({block: "center"});
+      return;
+    }
     if (url.searchParams.has("product")) { active = null; return; }
     const legacy = url.hash.startsWith("#kd-grilyato-");
     const finish = url.searchParams.get("finish") || (legacy && url.hash.slice("#kd-grilyato-".length));
@@ -146,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     e.stopImmediatePropagation();
     history.pushState({grilyatoDialog:true}, "", location.href);
-    openSelection(a.dataset.gsFinish || a.dataset.kd.slice("kd-grilyato-".length), pageSize);
+    openSelection(a.dataset.gsFinish || a.dataset.kd.slice("kd-grilyato-".length), a.dataset.gsCell || pageSize);
   }, true);
   window.addEventListener("popstate", restore);
   restore();
