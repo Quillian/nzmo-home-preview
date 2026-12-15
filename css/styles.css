@@ -1321,3 +1321,8 @@ h3.card__title { margin-block-start: 0; }
 @media (max-width:460px) {
   .kd__dl>div {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;overflow-wrap:anywhere}
 }
+
+/* Clip-in: room, detail and installation share the same link. */
+.header .mega2 .mega2__tile>.clip-scenes{position:absolute;inset:0;display:grid;grid-template-columns:1.72fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;background:#fff}
+.header .mega2 .clip-scenes img{position:static;min-width:0;min-height:0;object-position:50% 40%;transform:none}
+.header .mega2 .clip-scenes img:first-child{grid-row:span 2;object-position:50% 8%}

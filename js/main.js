@@ -507,17 +507,10 @@
         cell.textContent = selectedSize(cell.dataset.caseSize);
       });
     }
-    const temperature = dlg.querySelector("[data-light-temperature]");
-    function showTemperature() {
-      const value = temperature.value;
-      const chip = dlg.querySelector(".kd__t .light-kelvin");
-      chip.dataset.kelvin = value;
-      chip.lastChild.textContent = value + " К";
-      const label = dlg.querySelector(".kd__tag");
-      label.textContent = value === "5000" ? "В наличии" : "Под заказ";
-      label.classList.toggle("is-stock", value === "5000");
-    }
-    temperature?.addEventListener("change", () => { showTemperature(); updateShare(); });
+    const temperature = dlg.hasAttribute("data-cct-product") ? window.nzmoLightPicker(dlg, () => {
+      if (st.w.startsWith("r")) st.w = ws[0];
+      sync();
+    }) : null;
     function updateShare() {
       if (!dlg.open || grilyatoDialog(dlg)) return;
       const url = productBase();
@@ -570,11 +563,7 @@
         if (!dimension.validity.valid || !dimension.value) dimension.value = fallback;
         showSize();
       }
-      if (temperature) {
-        temperature.value = params.get("kelvin") || "5000";
-        if (!temperature.value) temperature.value = "5000";
-        showTemperature();
-      }
+      temperature?.restore(params.get("kelvin"));
       var custom = dlg.querySelector("[data-other=v]");
       var variant = Array.from(dlg.querySelectorAll(".kd__chips [data-v]")).find(function (b) { return b.textContent.trim() === params.get("variant"); });
       st.vo = !!custom && params.has("custom");
