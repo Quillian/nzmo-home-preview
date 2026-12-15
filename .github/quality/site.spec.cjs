@@ -901,10 +901,10 @@ test('ceiling previews and priced lighting variants retain visible amounts and u
   }
   for (const [path, count] of [['/potolki/armstrong-t24/',20], ['/osveshchenie/lineynye/',13], ['/osveshchenie/dlya-grilyato/',4]]) {
     await page.goto(base + path);
-    const prices = page.locator('dialog[id^="kd-spektr-"] .kd__price[data-v] > b');
+    const prices = page.locator('dialog[id^="kd-led-"] .kd__price[data-v] > b');
     await expect(prices).toHaveCount(count);
     for (const value of await prices.allTextContents()) expect(value).toMatch(/[\d\s]+₽\s*\/\s*шт/);
-    const previews = page.locator('a.k3__card[href*="product=spektr-"] .price--chip');
+    const previews = page.locator('a.k3__card[href*="product=led-"] .price--chip');
     expect(await previews.count()).toBeGreaterThan(0);
     for (const preview of await previews.all()) {
       await expect(preview).toBeVisible();

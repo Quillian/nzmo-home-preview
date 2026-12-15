@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const section = location.pathname.split('/')[1];
-  const scenarios = {potolki: 5, 'suspended-ceiling': 5, 'chistye-pomeshcheniya': 6, cleanmodule: 6, maf: 4};
+  const scenarios = {potolki: 5, kalkulyatory: 5, 'suspended-ceiling': 5, 'chistye-pomeshcheniya': 6, cleanmodule: 6, maf: 4};
   const scenario = Object.hasOwn(scenarios, section) ? scenarios[section] : 1;
   const storageKey = 'nzmo-entry-v1';
   const params = new URLSearchParams(location.search);

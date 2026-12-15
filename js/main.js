@@ -709,7 +709,9 @@
     };
   });
   function openKd(id, params, push) {
-    const dlg = document.getElementById(id);
+    // Keep shared lighting links usable after changing the product prefix.
+    const dlg = document.getElementById(id) ||
+      document.getElementById(id.replace(/^kd-[a-z]+-(office|grid|rail)-/, "kd-led-$1-"));
     if (!dlg?._open || grilyatoDialog(dlg)) return;
     const active = document.querySelector("dialog.kd[open]");
     if (active && active !== dlg) active.close();
@@ -725,6 +727,14 @@
   }));
   function openLinkedProduct() {
     const url = new URL(location.href);
+    if (/^#svetilniki-[a-z]+$/.test(url.hash) && !document.getElementById(url.hash.slice(1))) {
+      const lights = document.getElementById("svetilniki-led");
+      if (lights) {
+        url.hash = lights.id;
+        history.replaceState(history.state, "", url);
+        lights.scrollIntoView();
+      }
+    }
     if (url.hash.startsWith("#kd-")) {
       const [id, query] = url.hash.slice(1).split("?");
       openKd(id, new URLSearchParams(query), false);
@@ -742,6 +752,11 @@
   // Мега-меню: слева направление — справа его панель с превью
   document.querySelectorAll("[data-mega]").forEach(function (m) {
     var links = m.querySelectorAll(".mega2__nav a[data-pane]"), panes = m.querySelectorAll(".mega2__pane"), t = null;
+    m.querySelector(".mega2__panes").addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      m.querySelector(".mega2__nav a.is-active")?.focus();
+    });
     function show(link) {
       links.forEach(function (a) { a.classList.toggle("is-active", a === link); });
       panes.forEach(function (p) { p.classList.toggle("is-active", p.dataset.pane === link.dataset.pane); });
@@ -749,7 +764,12 @@
     links.forEach(function (a) {
       a.addEventListener("mouseenter", function () { clearTimeout(t); t = setTimeout(function () { show(a); }, 80); });
       a.addEventListener("mouseleave", function () { clearTimeout(t); });
-      a.addEventListener("focus", function () { show(a); });
+      a.addEventListener("focus", function () { clearTimeout(t); show(a); });
+      a.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" || window.innerWidth < 1280) return;
+        event.preventDefault();
+        m.querySelector(".mega2__pane.is-active :is(.menu-card,.maf-menu)")?.focus();
+      });
     });
   });
 
@@ -872,4 +892,26 @@
   });}
   update();window.addEventListener('resize',update,{passive:true});
   if(window.ResizeObserver){var observer=new ResizeObserver(update);targets.forEach(function(el){observer.observe(el);});}
+})();
+
+// Калькуляторы используют те же поля и расчёты, что и страницы потолков.
+(() => {
+  const types = document.querySelectorAll('.calc-types button');
+  if (!types.length) return;
+  function selectType(active) {
+    types.forEach(button => {
+      const selected = button === active;
+      button.setAttribute('aria-pressed', String(selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+    });
+  }
+  function syncType() {
+    selectType([...types].find(button => button.getAttribute('aria-controls') === location.hash.slice(1)) || types[0]);
+  }
+  types.forEach(button => button.addEventListener('click', () => {
+    selectType(button);
+    history.replaceState(history.state, '', '#' + button.getAttribute('aria-controls'));
+  }));
+  window.addEventListener('hashchange', syncType);
+  syncType();
 })();

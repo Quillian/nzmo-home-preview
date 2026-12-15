@@ -1,13 +1,15 @@
 (() => {
-  // Planck spectrum integrated against CIE 1931 2° CMFs, sampled every 100 K.
-  // Normalize to a fixed 4500 K studio white and encode as sRGB for display.
-  const samples = [[255,199,123],[255,203,132],[255,208,141],[255,212,150],[255,215,159],[255,219,167],[255,223,175],[255,226,183],[255,229,190],[255,232,198],[255,235,205],[255,238,212],[255,241,218],[255,243,225],[255,246,231],[255,248,237],[255,251,243],[255,253,249],[255,255,255],[250,252,255],[244,248,255],[240,245,255],[235,243,255],[231,240,255],[227,237,255],[223,235,255],[220,232,255],[216,230,255],[213,228,255],[210,226,255],[207,224,255],[204,222,255],[202,221,255],[199,219,255],[197,217,255],[195,216,255],[193,214,255],[190,213,255],[188,212,255]];
-  function rgb(kelvin) {
-    const pos = (Number(kelvin) - 2700) / 100;
-    const left = Math.floor(pos);
-    const next = samples[left + 1] || samples[left];
-    return samples[left].map((v, i) => v + (next[i] - v) * (pos - left));
-  }
+  // Planck radiators, CIE 1931 2° observer, fixed 4500 K studio white, sRGB.
+  const colors = {
+    2700: [255, 199, 123],
+    3000: [255, 212, 150],
+    4000: [255, 243, 225],
+    5000: [231, 240, 255],
+    5700: [207, 224, 255],
+    6000: [199, 219, 255],
+    6500: [188, 212, 255]
+  };
+  const rgb = k => colors[k];
   // Apply a highlight curve to the diffuser and halo, keeping the dark housing neutral.
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("width", "0");
@@ -59,22 +61,19 @@
   };
   const demo = document.querySelector("[data-light-demo]");
   if (!demo) return;
-  const slider = demo.querySelector("input");
   const output = demo.querySelector("output");
   const tone = demo.querySelector("[data-tone]");
   const marks = [...demo.querySelectorAll("[data-cct]")];
-  function illuminate() {
-    const k = Number(slider.value);
-    demo.style.setProperty("--tone", "rgb(" + rgb(k).join(",") + ")");
+  function illuminate(button) {
+    const k = button.dataset.cct;
+    demo.style.setProperty("--tone", button.style.getPropertyValue("--swatch"));
     output.value = k + " К";
-    tone.textContent = k < 3500 ? "Тёплый белый" : k < 4700 ? "Нейтральный белый" : k < 5500 ? "Дневной белый" : "Холодный белый";
-    slider.setAttribute("aria-valuetext", k + " К, " + tone.textContent);
-    marks.forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.cct) === k));
+    tone.textContent = button.dataset.name;
+    marks.forEach(b => b.setAttribute("aria-pressed", String(button === b)));
   }
-  slider.addEventListener("input", illuminate);
-  marks.forEach(b => b.addEventListener("click", () => {
-    slider.value = b.dataset.cct;
-    illuminate();
-  }));
-  illuminate();
+  marks.forEach(button => {
+    button.style.setProperty("--swatch", "rgb(" + rgb(button.dataset.cct).join(",") + ")");
+    button.addEventListener("click", () => illuminate(button));
+  });
+  illuminate(marks.find(b => b.getAttribute("aria-pressed") === "true"));
 })();
