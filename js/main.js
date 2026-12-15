@@ -97,7 +97,12 @@
     });
     header.addEventListener("click", async e => {
       if (e.target.closest(".burger, [data-search-open]")) closeOthers(null);
-      if (e.target.closest(".calc-menu__links a")) {
+      const request = e.target.closest(".menu-calc__request");
+      if (request) {
+        const section = request.closest("[data-mega]").querySelector(".mega2__nav a.is-active span");
+        request.dataset.enquiryTopic = section.textContent.trim();
+      }
+      if (e.target.closest(".calc-menu__links a, .mega2 a")) {
         closeOthers(null);
         header.classList.remove("is-open");
         burger?.setAttribute("aria-expanded", "false");

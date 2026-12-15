@@ -1273,7 +1273,7 @@ h3.card__title { margin-block-start: 0; }
 .calc-menu__links {position:absolute;left:-18px;top:100%;padding:10px 0;min-width:214px;background:white;box-shadow:var(--shadow-card);border:1px solid var(--border-hair);border-radius:0 0 10px 10px}
 .nav .calc-menu__links a {padding:12px 18px;border:none}
 .nav .calc-menu__links a:is(:hover,:focus-visible) {background:#f4f3f1;text-decoration:underline;text-underline-offset:4px}
-#kalkulyator {scroll-margin-top:var(--header-h)}
+#kalkulyator, #komplektuyushchie {scroll-margin-top:var(--header-h)}
 .contact-toggle {background:none;color:var(--text-strong);border:none;cursor:pointer;justify-content:center;min-height:38px;padding:0 6px}
 .header .phone {gap:0}
 .header .phone__pop {width:292px;right:-12px}
@@ -1316,32 +1316,37 @@ h3.card__title { margin-block-start: 0; }
 
 /* Меню продукции */
 .mobile-systems{display:none}
-.header .mega2 .mega2__nav li.menu-calc{margin:18px 20px 8px;flex:0 0 auto}
-.header .mega2 .mega2__nav li.menu-calc a{
-  flex:none;align-self:flex-start;width:fit-content;gap:9px;padding:0 18px;
-  min-height:42px;border:1px solid var(--border-strong);border-radius:24px
-}
-.header .mega2 .mega2__nav li.menu-calc a:is(:hover,:focus-visible){background:var(--surface-page);border-color:var(--navy-800)}
 .footer .calc-footer .k a{font:inherit;color:inherit}
 .footer .calc-footer .k a:hover{text-decoration:underline}
 @media(min-width:1280px){
   .mega2>.mega2__nav{padding:18px 0}
-  .mega2__nav>li{flex:1 1 62px;max-height:86px}
+  .mega2__nav>li{flex:1 1 62px;max-height:90px}
+  .header .mega2 .mega2__nav li.menu-calc{
+    margin:auto 20px 6px;padding-top:16px;border-top:1px solid var(--border-hair);
+    max-height:none;flex:none;gap:14px
+  }
+  .header .mega2 .menu-calc a.menu-calc__link{
+    flex:none;gap:16px;padding:6px;min-height:56px;font-size:16px;font-weight:600
+  }
+  .menu-calc__link small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--text-muted)}
+  .menu-calc__link svg{color:var(--navy-800);stroke-width:1.4}
+  .menu-calc__link:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:4px}
+  .header .mega2 .menu-calc a.menu-calc__request{
+    flex:none;justify-content:center;min-height:50px;padding:0 12px;color:white;
+    font-size:15px;font-weight:600;background:var(--navy-800);border-radius:var(--radius)
+  }
+  .header .mega2 .menu-calc a.menu-calc__request:is(:hover,:focus-visible){background:var(--navy-700)}
   .mega2>.mega2__panes{max-height:none;padding:18px 26px 24px}
   .mega2__pane.is-active{gap:18px}
   .mega2__grid{gap:16px;grid-auto-rows:minmax(128px,1fr)}
-  /* Две одинаковые ячейки на карточку, неполный ряд по центру. */
-  .mega2__grid--ceilings{grid-template-columns:repeat(8,minmax(0,1fr))}
-  .mega2__grid--5{grid-template-columns:repeat(6,minmax(0,1fr))}
-  :is(.mega2__grid--ceilings,.mega2__grid--5) .menu-card{grid-column:span 2}
-  .mega2__grid--5 .menu-card:nth-child(4),
-  .mega2__grid--ceilings .menu-card:nth-child(5){grid-column:2/span 2}
+  .mega2__grid--ceilings{grid-template-columns:repeat(4,minmax(0,1fr))}
   .header .mega2 .mega2__grid a.menu-card{
     position:relative;display:block;padding:0;min-width:0;min-height:0;
     border:0;border-radius:10px;background:var(--navy-900);color:white;
     font-size:clamp(16px,1.23vw,21px);font-weight:600;line-height:1.22;white-space:normal
   }
   .menu-card .mega2__tile{position:absolute;inset:0;min-height:0;border-radius:inherit}
+  .mega2__pane[data-pane="osveshchenie"] .menu-card:nth-child(n+3) img{object-position:50% 17%}
   .menu-card .mega2__tile::after{
     background:linear-gradient(to top,rgba(7,17,30,.86),rgba(7,17,30,.71) 18%,rgba(7,17,30,.45) 39%,rgba(7,17,30,.15) 62%,rgba(7,17,30,0) 87%);
     top:auto;height:min(100%,175px)
