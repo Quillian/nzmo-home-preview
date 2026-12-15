@@ -19,6 +19,7 @@ window.nzmoQuantities = function (box, area, rows, note) {
     for (const val of counts) tr.insertCell().textContent = val;
     result.push(label + ' — ' + counts.join(' / '));
   }
-  target.querySelector('[data-quantity-note]').textContent = note;
+  const explanation = target.querySelector('[data-quantity-note]');
+  if (explanation) explanation.textContent = note || '';
   target.dataset.summary = ['Шт. на м² / без запаса / с запасом ' + reserve + ' %', ...result].join('\n');
 };

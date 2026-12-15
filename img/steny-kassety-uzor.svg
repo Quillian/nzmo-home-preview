@@ -1,15 +1,197 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
   <defs>
-    <pattern id="holes" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="7" cy="7.9" r="3.65" fill="white" opacity=".42"/>
-      <circle cx="7" cy="7" r="3.65" fill="#161920" opacity=".94"/>
-    </pattern>
-    <rect id="panel" width="406" height="182" fill="url(#holes)"/>
+    <g id="column">
+      <circle cy="0.0000" r=".246"/>
+      <circle cy="1.0000" r=".246"/>
+      <circle cy="2.0000" r=".246"/>
+      <circle cy="3.0000" r=".246"/>
+      <circle cy="4.0000" r=".246"/>
+      <circle cy="5.0000" r=".246"/>
+      <circle cy="6.0000" r=".246"/>
+      <circle cy="7.0000" r=".246"/>
+      <circle cy="8.0000" r=".246"/>
+      <circle cy="9.0000" r=".246"/>
+      <circle cy="10.0000" r=".246"/>
+      <circle cy="11.0000" r=".246"/>
+      <circle cy="12.0000" r=".246"/>
+    </g>
+    <g id="holes">
+      <use href="#column" transform="matrix(18.02707 0.51228 -0 11.96378 57.4626 204.07278)"/>
+      <use href="#column" transform="matrix(17.82481 0.50653 0 11.90566 75.38811 204.93086)"/>
+      <use href="#column" transform="matrix(17.62592 0.50088 0 11.8482 93.11305 205.77933)"/>
+      <use href="#column" transform="matrix(17.43035 0.49532 0 11.79138 110.64078 206.61836)"/>
+      <use href="#column" transform="matrix(17.23802 0.48986 0 11.73518 127.97457 207.44811)"/>
+      <use href="#column" transform="matrix(17.04885 0.48448 0 11.67961 145.11761 208.26872)"/>
+      <use href="#column" transform="matrix(16.86278 0.47919 0 11.62464 162.07304 209.08036)"/>
+      <use href="#column" transform="matrix(16.67973 0.47399 -0 11.57027 178.84392 209.88316)"/>
+      <use href="#column" transform="matrix(16.49966 0.46887 -0 11.51649 195.43324 210.67727)"/>
+      <use href="#column" transform="matrix(16.32248 0.46384 0 11.46328 211.84395 211.46283)"/>
+      <use href="#column" transform="matrix(16.14814 0.45888 -0 11.41065 228.07891 212.23998)"/>
+      <use href="#column" transform="matrix(15.97658 0.45401 -0 11.35858 244.14092 213.00885)"/>
+      <use href="#column" transform="matrix(15.80774 0.44921 0 11.30706 260.03274 213.76957)"/>
+      <use href="#column" transform="matrix(15.64156 0.44449 0 11.25608 275.75706 214.52227)"/>
+      <use href="#column" transform="matrix(15.47799 0.43984 0 11.20564 291.31651 215.26708)"/>
+      <use href="#column" transform="matrix(15.31697 0.43527 -0 11.15572 306.71368 216.00413)"/>
+      <use href="#column" transform="matrix(15.15845 0.43076 -0 11.10632 321.95107 216.73352)"/>
+      <use href="#column" transform="matrix(15.00238 0.42633 0 11.05744 337.03118 217.45539)"/>
+      <use href="#column" transform="matrix(14.8487 0.42196 0 11.00905 351.95643 218.16984)"/>
+      <use href="#column" transform="matrix(14.69738 0.41766 0 10.96116 366.72918 218.877)"/>
+      <use href="#column" transform="matrix(14.54836 0.41342 -0 10.91375 381.35176 219.57696)"/>
+      <use href="#column" transform="matrix(14.40159 0.40925 -0 10.86682 395.82645 220.26985)"/>
+      <use href="#column" transform="matrix(14.25703 0.40514 0 10.82037 410.15549 220.95576)"/>
+      <use href="#column" transform="matrix(14.11464 0.4011 0 10.77438 424.34105 221.63481)"/>
+      <use href="#column" transform="matrix(13.97437 0.39711 -0 10.72885 438.38529 222.30709)"/>
+      <use href="#column" transform="matrix(13.83618 0.39319 0 10.68377 452.29031 222.9727)"/>
+      <use href="#column" transform="matrix(13.70003 0.38932 0 10.63914 466.05816 223.63175)"/>
+      <use href="#column" transform="matrix(13.56588 0.3855 0 10.59494 479.69087 224.28433)"/>
+      <use href="#column" transform="matrix(13.43369 0.38175 -0 10.55118 493.19041 224.93054)"/>
+      <use href="#column" transform="matrix(12.83282 0.3004 0 10.4125 539.14762 226.95513)"/>
+      <use href="#column" transform="matrix(12.71046 0.29754 0 10.37692 551.91904 227.46761)"/>
+      <use href="#column" transform="matrix(12.58983 0.29472 0 10.34167 564.56897 227.97522)"/>
+      <use href="#column" transform="matrix(12.47092 0.29193 0 10.30676 577.09913 228.47802)"/>
+      <use href="#column" transform="matrix(12.35369 0.28919 0 10.27217 589.51123 228.97609)"/>
+      <use href="#column" transform="matrix(12.2381 0.28648 0 10.23791 601.80692 229.46948)"/>
+      <use href="#column" transform="matrix(12.12412 0.28381 0 10.20397 613.98783 229.95827)"/>
+      <use href="#column" transform="matrix(12.01173 0.28118 0 10.17035 626.05556 230.44251)"/>
+      <use href="#column" transform="matrix(11.9009 0.27859 0 10.13703 638.01168 230.92228)"/>
+      <use href="#column" transform="matrix(11.79159 0.27603 0 10.10402 649.85773 231.39763)"/>
+      <use href="#column" transform="matrix(11.68378 0.27351 -0 10.07132 661.59523 231.86862)"/>
+      <use href="#column" transform="matrix(11.57744 0.27102 0 10.03891 673.22566 232.33532)"/>
+      <use href="#column" transform="matrix(11.47255 0.26856 0 10.0068 684.75047 232.79778)"/>
+      <use href="#column" transform="matrix(11.36908 0.26614 0 9.97498 696.17111 233.25606)"/>
+      <use href="#column" transform="matrix(11.267 0.26375 -0 9.94344 707.48898 233.71022)"/>
+      <use href="#column" transform="matrix(11.16629 0.26139 0 9.91219 718.70545 234.1603)"/>
+      <use href="#column" transform="matrix(11.06692 0.25907 0 9.88121 729.82189 234.60638)"/>
+      <use href="#column" transform="matrix(10.96888 0.25677 0 9.85051 740.83962 235.04849)"/>
+      <use href="#column" transform="matrix(10.87213 0.25451 0 9.82009 751.75996 235.48669)"/>
+      <use href="#column" transform="matrix(10.77665 0.25227 0 9.78993 762.5842 235.92104)"/>
+      <use href="#column" transform="matrix(10.68243 0.25007 0 9.76003 773.31358 236.35158)"/>
+      <use href="#column" transform="matrix(10.58944 0.24789 -0 9.73039 783.94936 236.77837)"/>
+      <use href="#column" transform="matrix(10.49766 0.24574 0 9.70102 794.49276 237.20145)"/>
+      <use href="#column" transform="matrix(10.40706 0.24362 -0 9.67189 804.94497 237.62086)"/>
+      <use href="#column" transform="matrix(10.31763 0.24153 0 9.64302 815.30718 238.03667)"/>
+      <use href="#column" transform="matrix(10.22936 0.23946 0 9.61439 825.58053 238.44891)"/>
+      <use href="#column" transform="matrix(10.1422 0.23742 -0 9.58601 835.76617 238.85764)"/>
+      <use href="#column" transform="matrix(10.05616 0.2354 -0 9.55787 845.86521 239.26288)"/>
+      <use href="#column" transform="matrix(9.97121 0.23342 -0 9.52997 855.87877 239.6647)"/>
+      <use href="#column" transform="matrix(9.85878 0.22849 0 9.43182 890.57964 241.06185)"/>
+      <use href="#column" transform="matrix(9.77705 0.2266 -0 9.40364 900.39743 241.45847)"/>
+      <use href="#column" transform="matrix(9.69633 0.22473 0 9.3757 910.13399 241.8518)"/>
+      <use href="#column" transform="matrix(9.6166 0.22288 0 9.34798 919.79033 242.2419)"/>
+      <use href="#column" transform="matrix(9.53786 0.22105 -0 9.32049 929.36744 242.62879)"/>
+      <use href="#column" transform="matrix(9.46008 0.21925 -0 9.29323 938.86629 243.01252)"/>
+      <use href="#column" transform="matrix(9.38325 0.21747 -0 9.26619 948.28784 243.39313)"/>
+      <use href="#column" transform="matrix(9.30735 0.21571 0 9.23937 957.63302 243.77066)"/>
+      <use href="#column" transform="matrix(9.23236 0.21397 -0 9.21276 966.90276 244.14513)"/>
+      <use href="#column" transform="matrix(9.15828 0.21226 0 9.18637 976.09797 244.5166)"/>
+      <use href="#column" transform="matrix(9.08509 0.21056 -0 9.16019 985.21954 244.88509)"/>
+      <use href="#column" transform="matrix(9.01277 0.20888 -0 9.13422 994.26836 245.25064)"/>
+      <use href="#column" transform="matrix(8.94131 0.20723 0 9.10845 1003.24529 245.61329)"/>
+      <use href="#column" transform="matrix(8.8707 0.20559 -0 9.08289 1012.15119 245.97307)"/>
+      <use href="#column" transform="matrix(8.80092 0.20397 0 9.05753 1020.9869 246.33001)"/>
+      <use href="#column" transform="matrix(8.73196 0.20238 0 9.03237 1029.75323 246.68415)"/>
+      <use href="#column" transform="matrix(8.66381 0.2008 0 9.0074 1038.45102 247.03552)"/>
+      <use href="#column" transform="matrix(8.59645 0.19923 0 8.98263 1047.08105 247.38415)"/>
+      <use href="#column" transform="matrix(8.52987 0.19769 0 8.95805 1055.64411 247.73008)"/>
+      <use href="#column" transform="matrix(8.46407 0.19617 0 8.93367 1064.14099 248.07333)"/>
+      <use href="#column" transform="matrix(8.39903 0.19466 0 8.90947 1072.57244 248.41395)"/>
+      <use href="#column" transform="matrix(8.33473 0.19317 0 8.88545 1080.93922 248.75195)"/>
+      <use href="#column" transform="matrix(8.27116 0.1917 0 8.86162 1089.24208 249.08736)"/>
+      <use href="#column" transform="matrix(8.20832 0.19024 0 8.83797 1097.48173 249.42022)"/>
+      <use href="#column" transform="matrix(8.1462 0.1888 0 8.8145 1105.6589 249.75056)"/>
+      <use href="#column" transform="matrix(8.08478 0.18738 0 8.79121 1113.7743 250.07841)"/>
+      <use href="#column" transform="matrix(8.02405 0.18597 0 8.76809 1121.82863 250.40378)"/>
+      <use href="#column" transform="matrix(7.964 0.18458 0 8.74515 1129.82257 250.72672)"/>
+      <use href="#column" transform="matrix(7.90462 0.1832 0 8.72237 1137.75679 251.04724)"/>
+      <use href="#column" transform="matrix(18.02707 -0.42965 -0 11.65636 57.4626 399.60241)"/>
+      <use href="#column" transform="matrix(17.82481 -0.42483 0 11.60025 75.38811 399.51184)"/>
+      <use href="#column" transform="matrix(17.62592 -0.42009 0 11.54477 93.11305 399.42228)"/>
+      <use href="#column" transform="matrix(17.43035 -0.41543 0 11.48991 110.64078 399.33371)"/>
+      <use href="#column" transform="matrix(17.23802 -0.41085 0 11.43565 127.97457 399.24612)"/>
+      <use href="#column" transform="matrix(17.04885 -0.40634 0 11.38199 145.11761 399.1595)"/>
+      <use href="#column" transform="matrix(16.86278 -0.4019 0 11.32892 162.07304 399.07382)"/>
+      <use href="#column" transform="matrix(16.67973 -0.39754 -0 11.27642 178.84392 398.98908)"/>
+      <use href="#column" transform="matrix(16.49966 -0.39325 -0 11.2245 195.43324 398.90526)"/>
+      <use href="#column" transform="matrix(16.32248 -0.38903 0 11.17313 211.84395 398.82234)"/>
+      <use href="#column" transform="matrix(16.14814 -0.38487 -0 11.12231 228.07891 398.7403)"/>
+      <use href="#column" transform="matrix(15.97658 -0.38078 -0 11.07203 244.14092 398.65914)"/>
+      <use href="#column" transform="matrix(15.80774 -0.37676 0 11.02229 260.03274 398.57884)"/>
+      <use href="#column" transform="matrix(15.64156 -0.3728 0 10.97307 275.75706 398.49939)"/>
+      <use href="#column" transform="matrix(15.47799 -0.3689 0 10.92437 291.31651 398.42077)"/>
+      <use href="#column" transform="matrix(15.31697 -0.36506 -0 10.87617 306.71368 398.34296)"/>
+      <use href="#column" transform="matrix(15.15845 -0.36128 -0 10.82848 321.95107 398.26597)"/>
+      <use href="#column" transform="matrix(15.00238 -0.35756 0 10.78127 337.03118 398.18977)"/>
+      <use href="#column" transform="matrix(14.8487 -0.3539 0 10.73456 351.95643 398.11436)"/>
+      <use href="#column" transform="matrix(14.69738 -0.35029 0 10.68832 366.72918 398.03971)"/>
+      <use href="#column" transform="matrix(14.54836 -0.34674 -0 10.64255 381.35176 397.96582)"/>
+      <use href="#column" transform="matrix(14.40159 -0.34324 -0 10.59724 395.82645 397.89268)"/>
+      <use href="#column" transform="matrix(14.25703 -0.3398 0 10.55239 410.15549 397.82028)"/>
+      <use href="#column" transform="matrix(14.11464 -0.33641 0 10.50798 424.34105 397.7486)"/>
+      <use href="#column" transform="matrix(13.97437 -0.33306 -0 10.46402 438.38529 397.67764)"/>
+      <use href="#column" transform="matrix(13.83618 -0.32977 0 10.4205 452.29031 397.60737)"/>
+      <use href="#column" transform="matrix(13.70003 -0.32652 0 10.3774 466.05816 397.53781)"/>
+      <use href="#column" transform="matrix(13.56588 -0.32333 0 10.33473 479.69087 397.46892)"/>
+      <use href="#column" transform="matrix(13.43369 -0.32018 -0 10.29247 493.19041 397.40071)"/>
+      <use href="#column" transform="matrix(12.83282 -0.3004 0 10.15331 539.14762 397.14998)"/>
+      <use href="#column" transform="matrix(12.71046 -0.29754 0 10.11598 551.91904 397.07501)"/>
+      <use href="#column" transform="matrix(12.58983 -0.29472 0 10.079 564.56897 397.00075)"/>
+      <use href="#column" transform="matrix(12.47092 -0.29193 0 10.04237 577.09913 396.9272)"/>
+      <use href="#column" transform="matrix(12.35369 -0.28919 0 10.00609 589.51123 396.85434)"/>
+      <use href="#column" transform="matrix(12.2381 -0.28648 0 9.97015 601.80692 396.78216)"/>
+      <use href="#column" transform="matrix(12.12412 -0.28381 0 9.93454 613.98783 396.71065)"/>
+      <use href="#column" transform="matrix(12.01173 -0.28118 0 9.89927 626.05556 396.63981)"/>
+      <use href="#column" transform="matrix(11.9009 -0.27859 0 9.86432 638.01168 396.56963)"/>
+      <use href="#column" transform="matrix(11.79159 -0.27603 0 9.82969 649.85773 396.50009)"/>
+      <use href="#column" transform="matrix(11.68378 -0.27351 -0 9.79538 661.59523 396.43119)"/>
+      <use href="#column" transform="matrix(11.57744 -0.27102 0 9.76138 673.22566 396.36291)"/>
+      <use href="#column" transform="matrix(11.47255 -0.26856 0 9.72769 684.75047 396.29526)"/>
+      <use href="#column" transform="matrix(11.36908 -0.26614 0 9.69431 696.17111 396.22822)"/>
+      <use href="#column" transform="matrix(11.267 -0.26375 -0 9.66123 707.48898 396.16178)"/>
+      <use href="#column" transform="matrix(11.16629 -0.26139 0 9.62844 718.70545 396.09594)"/>
+      <use href="#column" transform="matrix(11.06692 -0.25907 0 9.59594 729.82189 396.03068)"/>
+      <use href="#column" transform="matrix(10.96888 -0.25677 0 9.56374 740.83962 395.96601)"/>
+      <use href="#column" transform="matrix(10.87213 -0.25451 0 9.53182 751.75996 395.9019)"/>
+      <use href="#column" transform="matrix(10.77665 -0.25227 0 9.50017 762.5842 395.83836)"/>
+      <use href="#column" transform="matrix(10.68243 -0.25007 0 9.46881 773.31358 395.77538)"/>
+      <use href="#column" transform="matrix(10.58944 -0.24789 -0 9.43772 783.94936 395.71294)"/>
+      <use href="#column" transform="matrix(10.49766 -0.24574 0 9.4069 794.49276 395.65105)"/>
+      <use href="#column" transform="matrix(10.40706 -0.24362 -0 9.37635 804.94497 395.5897)"/>
+      <use href="#column" transform="matrix(10.31763 -0.24153 0 9.34606 815.30718 395.52887)"/>
+      <use href="#column" transform="matrix(10.22936 -0.23946 0 9.31603 825.58053 395.46856)"/>
+      <use href="#column" transform="matrix(10.1422 -0.23742 -0 9.28625 835.76617 395.40877)"/>
+      <use href="#column" transform="matrix(10.05616 -0.2354 -0 9.25673 845.86521 395.34949)"/>
+      <use href="#column" transform="matrix(9.97121 -0.23342 -0 9.22746 855.87877 395.2907)"/>
+      <use href="#column" transform="matrix(9.85878 -0.22141 0 9.12999 890.57964 395.07974)"/>
+      <use href="#column" transform="matrix(9.77705 -0.21957 -0 9.10353 900.39743 395.018)"/>
+      <use href="#column" transform="matrix(9.69633 -0.21776 0 9.07729 910.13399 394.95678)"/>
+      <use href="#column" transform="matrix(9.6166 -0.21597 0 9.05127 919.79033 394.89606)"/>
+      <use href="#column" transform="matrix(9.53786 -0.2142 -0 9.02546 929.36744 394.83583)"/>
+      <use href="#column" transform="matrix(9.46008 -0.21245 -0 8.99986 938.86629 394.7761)"/>
+      <use href="#column" transform="matrix(9.38325 -0.21073 -0 8.97447 948.28784 394.71686)"/>
+      <use href="#column" transform="matrix(9.30735 -0.20902 0 8.94929 957.63302 394.65809)"/>
+      <use href="#column" transform="matrix(9.23236 -0.20734 -0 8.92431 966.90276 394.5998)"/>
+      <use href="#column" transform="matrix(9.15828 -0.20567 0 8.89953 976.09797 394.54198)"/>
+      <use href="#column" transform="matrix(9.08509 -0.20403 -0 8.87494 985.21954 394.48463)"/>
+      <use href="#column" transform="matrix(9.01277 -0.20241 -0 8.85056 994.26836 394.42772)"/>
+      <use href="#column" transform="matrix(8.94131 -0.2008 0 8.82637 1003.24529 394.37128)"/>
+      <use href="#column" transform="matrix(8.8707 -0.19922 -0 8.80237 1012.15119 394.31527)"/>
+      <use href="#column" transform="matrix(8.80092 -0.19765 0 8.77855 1020.9869 394.25971)"/>
+      <use href="#column" transform="matrix(8.73196 -0.1961 0 8.75493 1029.75323 394.20459)"/>
+      <use href="#column" transform="matrix(8.66381 -0.19457 0 8.73149 1038.45102 394.1499)"/>
+      <use href="#column" transform="matrix(8.59645 -0.19306 0 8.70823 1047.08105 394.09563)"/>
+      <use href="#column" transform="matrix(8.52987 -0.19156 0 8.68515 1055.64411 394.04178)"/>
+      <use href="#column" transform="matrix(8.46407 -0.19008 0 8.66226 1064.14099 393.98835)"/>
+      <use href="#column" transform="matrix(8.39903 -0.18862 0 8.63953 1072.57244 393.93533)"/>
+      <use href="#column" transform="matrix(8.33473 -0.18718 0 8.61699 1080.93922 393.88272)"/>
+      <use href="#column" transform="matrix(8.27116 -0.18575 0 8.59461 1089.24208 393.83051)"/>
+      <use href="#column" transform="matrix(8.20832 -0.18434 0 8.5724 1097.48173 393.7787)"/>
+      <use href="#column" transform="matrix(8.1462 -0.18295 0 8.55037 1105.6589 393.72728)"/>
+      <use href="#column" transform="matrix(8.08478 -0.18157 0 8.5285 1113.7743 393.67625)"/>
+      <use href="#column" transform="matrix(8.02405 -0.1802 0 8.50679 1121.82863 393.6256)"/>
+      <use href="#column" transform="matrix(7.964 -0.17885 0 8.48525 1129.82257 393.57534)"/>
+      <use href="#column" transform="matrix(7.90462 -0.17752 0 8.46387 1137.75679 393.52544)"/>
+    </g>
   </defs>
-  <use href="#panel" transform="matrix(1.12 .029 0 .84 43 198)"/>
-  <use href="#panel" transform="matrix(.81 .019 0 .76 528 218)"/>
-  <use href="#panel" transform="matrix(.62 .015 0 .69 885 232)"/>
-  <use href="#panel" transform="matrix(1.12 -.029 0 .84 43 395)"/>
-  <use href="#panel" transform="matrix(.81 -.019 0 .76 528 392)"/>
-  <use href="#panel" transform="matrix(.62 -.015 0 .69 885 387)"/>
+  <use href="#holes" y="0.84" fill="white" opacity=".45"/>
+  <use href="#holes" fill="#14181b"/>
 </svg>

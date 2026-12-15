@@ -57,8 +57,8 @@
 [data-kd="kd-steny-hookon"] .k3__ph::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url(/img/steny-hook-on-perforatsiya.svg) center / contain no-repeat;
+  inset: var(--panel-clearance, 0px) 0 0;
+  background: url(/img/steny-hook-on-perforatsiya.svg?v=f3ceef720) center / contain no-repeat;
   pointer-events: none;
 }
 [data-kd="kd-steny-hookon"] .k3__ph::before {
@@ -70,10 +70,23 @@
 [data-kd="kd-steny-hookon"]:hover .k3__ph::before { transform: scale(1.04); }
 [data-kd="kd-steny-hookon"] .k3__ph > span { z-index: 2; }
 
+/* Leave room above the panel for wrapped badges. */
+@media (max-width: 620px) {
+  #kd-steny-hookon .kd__stage {
+    --panel-clearance: 58px;
+    height: calc(75vw + var(--panel-clearance));
+    aspect-ratio: auto;
+  }
+  #kd-steny-hookon .kd__fig { padding-top: var(--panel-clearance); }
+}
+@media (max-width: 380px) {
+  #kd-steny-hookon .kd__stage { --panel-clearance: 90px; }
+}
+
 .panel-sample { position: relative; }
 .panel-sample:has([value="perforated"]:checked)::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: url(/img/steny-kassety-uzor.svg) center / contain no-repeat;
+  background: url(/img/steny-kassety-uzor.svg?v=68d5aacbc) center / contain no-repeat;
 }
 .panel-sample__controls {
   position: absolute; bottom: 12px; right: 12px; display: flex;

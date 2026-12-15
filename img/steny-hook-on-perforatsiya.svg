@@ -1,12 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
   <defs>
-    <pattern id="holes" width="5.8" height="6.3" patternUnits="userSpaceOnUse">
-      <circle cx="2.9" cy="3.45" r="1.55" fill="#fff" opacity=".45"/>
-      <circle cx="2.9" cy="3" r="1.55" fill="#14181b"/>
-    </pattern>
+    <g id="column">
+      <circle cy="0.0000" r=".246"/>
+      <circle cy="1.0255" r=".246"/>
+      <circle cy="2.0499" r=".246"/>
+      <circle cy="3.0734" r=".246"/>
+      <circle cy="4.0958" r=".246"/>
+      <circle cy="5.1173" r=".246"/>
+      <circle cy="6.1377" r=".246"/>
+      <circle cy="7.1572" r=".246"/>
+      <circle cy="8.1757" r=".246"/>
+      <circle cy="9.1931" r=".246"/>
+      <circle cy="10.2096" r=".246"/>
+      <circle cy="11.2251" r=".246"/>
+      <circle cy="12.2396" r=".246"/>
+      <circle cy="13.2531" r=".246"/>
+      <circle cy="14.2657" r=".246"/>
+      <circle cy="15.2772" r=".246"/>
+      <circle cy="16.2878" r=".246"/>
+      <circle cy="17.2973" r=".246"/>
+      <circle cy="18.3059" r=".246"/>
+      <circle cy="19.3135" r=".246"/>
+      <circle cy="20.3202" r=".246"/>
+      <circle cy="21.3258" r=".246"/>
+      <circle cy="22.3305" r=".246"/>
+      <circle cy="23.3342" r=".246"/>
+      <circle cy="24.3370" r=".246"/>
+      <circle cy="25.3388" r=".246"/>
+      <circle cy="26.3396" r=".246"/>
+      <circle cy="27.3394" r=".246"/>
+      <circle cy="28.3383" r=".246"/>
+      <circle cy="29.3362" r=".246"/>
+      <circle cy="30.3331" r=".246"/>
+      <circle cy="31.3291" r=".246"/>
+      <circle cy="32.3241" r=".246"/>
+      <circle cy="33.3182" r=".246"/>
+      <circle cy="34.3113" r=".246"/>
+      <circle cy="35.3034" r=".246"/>
+      <circle cy="36.2946" r=".246"/>
+      <circle cy="37.2848" r=".246"/>
+      <circle cy="38.2741" r=".246"/>
+      <circle cy="39.2625" r=".246"/>
+      <circle cy="40.2498" r=".246"/>
+      <circle cy="41.2363" r=".246"/>
+      <circle cy="42.2218" r=".246"/>
+      <circle cy="43.2063" r=".246"/>
+      <circle cy="44.1899" r=".246"/>
+      <circle cy="45.1726" r=".246"/>
+      <circle cy="46.1543" r=".246"/>
+      <circle cy="47.1350" r=".246"/>
+      <circle cy="48.1149" r=".246"/>
+      <circle cy="49.0938" r=".246"/>
+      <circle cy="50.0717" r=".246"/>
+      <circle cy="51.0487" r=".246"/>
+      <circle cy="52.0248" r=".246"/>
+      <circle cy="53.0000" r=".246"/>
+    </g>
+    <g id="holes">
+      <use href="#column" transform="matrix(5.30816 0.41167 0.0758 6.11459 164.29143 58.44475)"/>
+      <use href="#column" transform="matrix(5.32765 0.41319 0.07298 6.12549 169.68379 58.56905)"/>
+      <use href="#column" transform="matrix(5.34724 0.41471 0.07015 6.13642 175.09595 58.69381)"/>
+      <use href="#column" transform="matrix(5.36694 0.41623 0.06732 6.1474 180.52804 58.81902)"/>
+      <use href="#column" transform="matrix(5.38676 0.41777 0.06447 6.15841 185.98016 58.9447)"/>
+      <use href="#column" transform="matrix(5.40668 0.41932 0.06161 6.16947 191.45243 59.07084)"/>
+      <use href="#column" transform="matrix(5.42671 0.42087 0.05875 6.18057 196.94495 59.19744)"/>
+      <use href="#column" transform="matrix(5.44685 0.42243 0.05587 6.19171 202.45785 59.32452)"/>
+      <use href="#column" transform="matrix(5.46711 0.424 0.05298 6.20289 207.99122 59.45207)"/>
+      <use href="#column" transform="matrix(5.48748 0.42558 0.05008 6.21411 213.54519 59.58009)"/>
+      <use href="#column" transform="matrix(5.50796 0.42717 0.04717 6.22537 219.11988 59.70859)"/>
+      <use href="#column" transform="matrix(5.52856 0.42877 0.04424 6.23668 224.71539 59.83757)"/>
+      <use href="#column" transform="matrix(5.54927 0.43037 0.04131 6.24803 230.33185 59.96704)"/>
+      <use href="#column" transform="matrix(5.5701 0.43199 0.03837 6.25942 235.96937 60.09699)"/>
+      <use href="#column" transform="matrix(5.59105 0.43361 0.03541 6.27085 241.62807 60.22743)"/>
+      <use href="#column" transform="matrix(5.61212 0.43525 0.03245 6.28233 247.30807 60.35835)"/>
+      <use href="#column" transform="matrix(5.6333 0.43689 0.02947 6.29385 253.0095 60.48978)"/>
+      <use href="#column" transform="matrix(5.65461 0.43854 0.02648 6.30541 258.73247 60.6217)"/>
+      <use href="#column" transform="matrix(5.67604 0.44021 0.02348 6.31702 264.4771 60.75411)"/>
+      <use href="#column" transform="matrix(5.69759 0.44188 0.02047 6.32867 270.24353 60.88703)"/>
+      <use href="#column" transform="matrix(5.71926 0.44356 0.01745 6.34037 276.03186 61.02046)"/>
+      <use href="#column" transform="matrix(5.74106 0.44525 0.01442 6.35211 281.84224 61.15439)"/>
+      <use href="#column" transform="matrix(5.76298 0.44695 0.01137 6.36389 287.67478 61.28884)"/>
+      <use href="#column" transform="matrix(5.78502 0.44866 0.00831 6.37572 293.52961 61.4238)"/>
+      <use href="#column" transform="matrix(5.8072 0.45038 0.00524 6.38759 299.40686 61.55927)"/>
+      <use href="#column" transform="matrix(5.85551 0.44373 -0.00454 6.42782 319.49202 62.01555)"/>
+      <use href="#column" transform="matrix(5.87815 0.44545 -0.00723 6.4396 325.42989 62.14846)"/>
+      <use href="#column" transform="matrix(5.90091 0.44717 -0.00993 6.45144 331.39073 62.28188)"/>
+      <use href="#column" transform="matrix(5.92381 0.44891 -0.01264 6.46331 337.37469 62.41582)"/>
+      <use href="#column" transform="matrix(5.94684 0.45065 -0.01535 6.47524 343.38188 62.55028)"/>
+      <use href="#column" transform="matrix(5.97001 0.45241 -0.01808 6.48721 349.41245 62.68527)"/>
+      <use href="#column" transform="matrix(5.99331 0.45417 -0.02082 6.49922 355.46654 62.82078)"/>
+      <use href="#column" transform="matrix(6.01675 0.45595 -0.02357 6.51129 361.54429 62.95681)"/>
+      <use href="#column" transform="matrix(6.04033 0.45774 -0.02633 6.5234 367.64582 63.09339)"/>
+      <use href="#column" transform="matrix(6.06404 0.45953 -0.02911 6.53555 373.77129 63.23049)"/>
+      <use href="#column" transform="matrix(6.0879 0.46134 -0.03189 6.54776 379.92083 63.36814)"/>
+      <use href="#column" transform="matrix(6.11189 0.46316 -0.03468 6.56001 386.09458 63.50633)"/>
+      <use href="#column" transform="matrix(6.13603 0.46499 -0.03749 6.57232 392.2927 63.64506)"/>
+      <use href="#column" transform="matrix(6.16031 0.46683 -0.0403 6.58467 398.51532 63.78435)"/>
+      <use href="#column" transform="matrix(6.18474 0.46868 -0.04313 6.59707 404.76259 63.92418)"/>
+      <use href="#column" transform="matrix(6.20931 0.47054 -0.04597 6.60952 411.03465 64.06457)"/>
+      <use href="#column" transform="matrix(6.23403 0.47242 -0.04882 6.62202 417.33165 64.20552)"/>
+      <use href="#column" transform="matrix(6.2589 0.4743 -0.05168 6.63456 423.65375 64.34703)"/>
+      <use href="#column" transform="matrix(6.28391 0.4762 -0.05455 6.64716 430.0011 64.4891)"/>
+      <use href="#column" transform="matrix(6.30908 0.4781 -0.05743 6.65981 436.37383 64.63174)"/>
+      <use href="#column" transform="matrix(6.3344 0.48002 -0.06033 6.67251 442.77212 64.77496)"/>
+      <use href="#column" transform="matrix(6.35987 0.48195 -0.06324 6.68526 449.1961 64.91875)"/>
+      <use href="#column" transform="matrix(6.38549 0.48389 -0.06615 6.69806 455.64594 65.06312)"/>
+      <use href="#column" transform="matrix(6.41127 0.48585 -0.06908 6.71092 462.1218 65.20807)"/>
+      <use href="#column" transform="matrix(6.4372 0.48781 -0.07203 6.72382 468.62382 65.3536)"/>
+    </g>
   </defs>
-  <g fill="url(#holes)">
-    <rect x="0" y="0" width="139.2" height="340.2" transform="matrix(.984 .075 .006 .989 163 53)"/>
-    <rect x="0" y="0" width="150.8" height="352.8" transform="matrix(1.01 .075 -.01 1 319 58)"/>
-  </g>
+  <use href="#holes" y="0.46" fill="white" opacity=".45"/>
+  <use href="#holes" fill="#14181b"/>
 </svg>
