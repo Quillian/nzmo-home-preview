@@ -9,7 +9,11 @@
     header.classList.toggle("is-open");
     burger.setAttribute("aria-expanded", header.classList.contains("is-open"));
   });
-  document.querySelectorAll(".nav > li.has-mega").forEach(function (li) {
+  const closePanels = new Map();
+  function closeOthers(current) {
+    closePanels.forEach((close, el) => { if (el !== current) close(); });
+  }
+  document.querySelectorAll(".nav > li.has-mega, .nav > li.calc-menu").forEach(function (li) {
     var btn = li.querySelector("button"), timer = null, pinned = false;
     var desk = function () { return window.innerWidth > 1279; };
     // знак на кнопке: три рейки логотипа складываются в три линии меню и обратно
@@ -38,6 +42,7 @@
     function set(open) {
       clearTimeout(timer);
       if (!open) pinned = false;
+      else closeOthers(li);
       li.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", open);
       morph(open);
@@ -47,13 +52,76 @@
       if (pinned) { set(false); return; }
       pinned = true; set(true);
     });
-    li.addEventListener("mouseenter", function () { if (desk()) set(true); });
+    closePanels.set(li, () => set(false));
+    li.addEventListener("mouseenter", function () {
+      clearTimeout(timer);
+      if (desk() && !li.classList.contains("is-open") && matchMedia("(hover: hover)").matches)
+        timer = setTimeout(() => set(true), 300);
+    });
     li.addEventListener("mouseleave", function () {
-      if (desk() && !pinned) timer = setTimeout(function () { set(false); }, 600);
+      clearTimeout(timer);
+      if (desk() && !pinned) timer = setTimeout(function () { set(false); }, 220);
     });
     document.addEventListener("click", function (e) { if (!li.contains(e.target)) set(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && li.classList.contains("is-open")) { set(false); btn.focus(); } });
   });
+
+  if (header) {
+    const contact = header.querySelector(".phone");
+    const toggle = contact?.querySelector(".contact-toggle");
+    if (toggle) {
+      let timeout;
+      const open = on => {
+        clearTimeout(timeout);
+        if (on) closeOthers(contact);
+        contact.classList.toggle("is-open", on);
+        toggle.setAttribute("aria-expanded", String(on));
+      };
+      closePanels.set(contact, () => open(false));
+      contact.addEventListener("mouseenter", () => {
+        if (matchMedia("(hover: hover)").matches) timeout = setTimeout(() => open(true), 180);
+      });
+      contact.addEventListener("mouseleave", () => {
+        if (!contact.matches(":focus-within")) timeout = setTimeout(() => open(false), 200);
+      });
+      toggle.addEventListener("click", () => open(!contact.classList.contains("is-open")));
+      document.addEventListener("click", e => { if (!contact.contains(e.target)) open(false); });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && contact.classList.contains("is-open")) { open(false); toggle.focus(); }
+      });
+    }
+    closePanels.forEach((close, panel) => {
+      panel.addEventListener("focusout", e => {
+        if (e.relatedTarget && !panel.contains(e.relatedTarget)) close();
+      });
+    });
+    header.addEventListener("click", async e => {
+      if (e.target.closest(".burger, [data-search-open]")) closeOthers(null);
+      if (e.target.closest(".calc-menu__links a")) {
+        closeOthers(null);
+        header.classList.remove("is-open");
+        burger?.setAttribute("aria-expanded", "false");
+      }
+      const copy = e.target.closest("[data-contact-copy]");
+      if (!copy) return;
+      const link = copy.previousElementSibling;
+      const status = copy.closest(".contact-links").querySelector(".contact-status");
+      clearTimeout(status.reset);
+      try {
+        // Read the current visible value, including a call-tracking replacement.
+        await navigator.clipboard.writeText(link.textContent.trim());
+        status.textContent = link.protocol === "tel:" ? "Номер скопирован" : "Почта скопирована";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "Скопируйте выделенный текст";
+      }
+      status.reset = setTimeout(() => { status.textContent = ""; }, 2200);
+    });
+  }
 
   // Формы: MVP без бэкенда — валидация и переход на /spasibo/.
   // Под Битрикс: заменить на bitrix:form.result.new / CRM-форму Битрикс24, поля name, phone + скрытые page, kind.
@@ -409,7 +477,7 @@
   }
 
   // Попапы видов (грильято, рейка): вариант × цвет × вид, ленивые картинки, расчёт с выбранной конфигурацией
-  const configKeys = ["product", "variant", "custom", "shade", "ral", "area", "view", "tab", "length", "width"];
+  const configKeys = ["product", "variant", "custom", "shade", "ral", "area", "view", "tab", "length", "width", "kelvin"];
   function productBase() {
     const url = new URL(location.href);
     if (url.searchParams.has("product")) configKeys.forEach(key => url.searchParams.delete(key));
@@ -441,6 +509,17 @@
         cell.textContent = selectedSize(cell.dataset.caseSize);
       });
     }
+    const temperature = dlg.querySelector("[data-light-temperature]");
+    function showTemperature() {
+      const value = temperature.value;
+      const chip = dlg.querySelector(".kd__t .light-kelvin");
+      chip.dataset.kelvin = value;
+      chip.lastChild.textContent = value + " К";
+      const label = dlg.querySelector(".kd__tag");
+      label.textContent = value === "5000" ? "В наличии" : "Под заказ";
+      label.classList.toggle("is-stock", value === "5000");
+    }
+    temperature?.addEventListener("change", () => { showTemperature(); updateShare(); });
     function updateShare() {
       if (!dlg.open || grilyatoDialog(dlg)) return;
       const url = productBase();
@@ -450,6 +529,7 @@
       if (st.vo) params.set("custom", dlg.querySelector("[data-other=v]").value.trim());
       if (dimension && dimension.value && dimension.validity.valid) params.set(dimension.dataset.caseDimension, dimension.value);
       if (choice) params.set("variant", choice.textContent.trim());
+      if (temperature) params.set("kelvin", temperature.value);
       var customColor = dlg.querySelector("[data-cx]");
       if (pendingRal) params.set("ral", pendingRal);
       else if (st.co && customColor) params.set("ral", customColor.dataset.clLabel.split(" ")[1]);
@@ -491,6 +571,11 @@
         dimension.value = params.get(dimension.dataset.caseDimension) || fallback;
         if (!dimension.validity.valid || !dimension.value) dimension.value = fallback;
         showSize();
+      }
+      if (temperature) {
+        temperature.value = params.get("kelvin") || "5000";
+        if (!temperature.value) temperature.value = "5000";
+        showTemperature();
       }
       var custom = dlg.querySelector("[data-other=v]");
       var variant = Array.from(dlg.querySelectorAll(".kd__chips [data-v]")).find(function (b) { return b.textContent.trim() === params.get("variant"); });

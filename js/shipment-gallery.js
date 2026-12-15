@@ -54,7 +54,7 @@
       toggle.dataset.play = playing ? 'on' : 'off';
       toggle.title = playing ? 'Приостановить показ' : 'Включить автопоказ';
       toggle.setAttribute('aria-label', toggle.title);
-      const reading = reviews && strip.matches(':focus-within');
+      const reading = reviews && (strip.matches(':focus-visible') || !!strip.querySelector(':focus-visible'));
       if (playing && inView && !dragging && !reading && !document.hidden) frame = requestAnimationFrame(tick);
     }
 
@@ -114,9 +114,53 @@
       event.preventDefault();
       step(event.key === 'ArrowLeft' ? -1 : 1);
     });
-    strip.addEventListener('pointerdown', beginDrag);
-    window.addEventListener('pointerup', endDrag);
-    window.addEventListener('pointercancel', endDrag);
+    if (reviews) {
+      let drag = null;
+      let suppressClick = false;
+      strip.addEventListener('dragstart', event => event.preventDefault());
+      strip.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        beginDrag();
+        suppressClick = false;
+        drag = { id: event.pointerId, x: event.clientX, start: strip.scrollLeft, moved: false };
+      });
+      strip.addEventListener('pointermove', event => {
+        if (drag?.id !== event.pointerId || !cycle) return;
+        const dx = event.clientX - drag.x;
+        if (!drag.moved) {
+          if (Math.abs(dx) < 5) return;
+          drag.moved = true;
+          strip.setPointerCapture(event.pointerId);
+          strip.classList.add('is-dragging');
+        }
+        position = ((drag.start - dx) % cycle + cycle) % cycle;
+        strip.scrollLeft = position;
+      });
+      function release(event) {
+        if (!drag || (event.pointerId != null && event.pointerId !== drag.id)) return;
+        suppressClick = drag.moved;
+        drag = null;
+        strip.classList.remove('is-dragging');
+        endDrag();
+      }
+      strip.addEventListener('click', event => {
+        if (suppressClick && event.detail) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        suppressClick = false;
+      }, true);
+      strip.addEventListener('lostpointercapture', event => {
+        if (event.target === strip) release(event);
+      });
+      window.addEventListener('pointerup', release);
+      window.addEventListener('pointercancel', release);
+      window.addEventListener('blur', release);
+    } else {
+      strip.addEventListener('pointerdown', beginDrag);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+    }
     strip.addEventListener('wheel', event => {
       if (event.deltaX || event.shiftKey) { beginDrag(); endDrag(); }
     }, { passive: true });
