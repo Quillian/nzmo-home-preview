@@ -1182,9 +1182,19 @@ h3.card__title { margin-block-start: 0; }
 /* One linked photograph per ceiling system in the product menu. */
 .mega2__pane--ceiling .mega2__tile { flex: 1; }
 .mega2__pane--ceiling .mega2__tile::after { content: none; }
-.header .mega2 a.maf-menu { display:flex; flex:1 1 0; min-height:0; min-width:0; padding:0; border:0; justify-content:center; align-items:center; }
-.maf-menu picture { display:contents; }
-.maf-menu img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; border-radius:8px; }
+/* Keep the sculpture's faces visible when the menu crops the collage. */
+.maf-menu { container-type:size; }
+.mega2__tile.maf-menu:hover img { transform:none; }
+.maf-menu img { object-position:50% 6%; }
+@container (aspect-ratio < 1.35) {
+  .maf-menu img { object-position:10% 6%; }
+}
+@container (1.8 < aspect-ratio < 2.24) {
+  .maf-menu img { object-position:clamp(-12cqh, 100% + 33cqh, 0px) 32%; }
+}
+@container (aspect-ratio >= 2.24) {
+  .maf-menu img { object-position:50% max(32%, -5cqh); }
+}
 
 
 .kd__opt:has(> .kd__sw) {
