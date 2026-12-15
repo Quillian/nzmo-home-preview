@@ -123,6 +123,9 @@
 .engineering-page .system-panels{display:grid}
 .engineering-page .system-copy{grid-area:1/1}
 .engineering-page .coord figure{grid-area:1/1}
+@media(min-width:1101px){
+  .engineering-page .coord figure{min-height:clamp(360px,24vw,490px)}
+}
 .engineering-page .coord-body{grid-column:2}
 .engineering-page .system-copy h3:not(:first-child){margin-top:24px}
 .engineering-page .collision{border-left:2px solid var(--ochre-500);margin-top:26px;padding:3px 0 3px 20px}
