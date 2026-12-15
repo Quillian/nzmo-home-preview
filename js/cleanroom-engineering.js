@@ -44,19 +44,50 @@ for (const [groupName, indices] of groups) {
 }
 
 
+// Все подписи делят одну ячейку сетки. Высоту задаёт самый длинный вариант
+// на текущей ширине экрана, даже если выбран более короткий текст.
+function reserveText(selector, texts) {
+  const target = scope.querySelector(selector);
+  target.classList.add('stacked-text');
+  const items = texts.map(text => {
+    const span = document.createElement('span');
+    span.textContent = text;
+    target.append(span);
+    return span;
+  });
+  return active => items.forEach((item, i) => item.setAttribute('aria-hidden', String(i !== active)));
+}
+const updateLabels = [
+  reserveText('#node-title', sheets.map(s => s[0])),
+  reserveText('#node-copy', sheets.map(s => s[2])),
+  reserveText('#origin', sheets.map(s => s[3] ? 'Каталог НЗМО «Чистые помещения», 2026 · страница PDF ' + s[3] : 'НЗМО · лист из раздела монтажных схем')),
+  reserveText('#file-meta', sheets.map((s, i) => {
+    const pages = i === 3 ? '2 страницы' : i === 4 || s[3] ? '1 страница' : '6 страниц';
+    return 'PDF · ' + pages + ' · ' + sizes[i] + ' МБ';
+  }))
+];
+
+const preview = scope.querySelector('#large');
+const pager = scope.querySelector('.drawing-pager');
+let drawingIndex = 0;
+function selectImage(index) {
+  const count = preview.childElementCount;
+  drawingIndex = (index + count) % count;
+  Array.from(preview.children).forEach((item, i) => item.classList.toggle('selected', i === drawingIndex));
+  pager.hidden = count < 2;
+  pager.querySelector('span').textContent = (drawingIndex + 1) + ' из ' + count;
+}
+pager.querySelector('[data-back]').addEventListener('click', () => selectImage(drawingIndex - 1));
+pager.querySelector('[data-forward]').addEventListener('click', () => selectImage(drawingIndex + 1));
+
 function showDrawing() {
-  const [title, key, description, page] = sheets[picker.selectedIndex];
-  scope.querySelector('#node-title').textContent = title;
-  scope.querySelector('#node-copy').textContent = description;
-  scope.querySelector('#origin').textContent = page ? 'Каталог НЗМО «Чистые помещения», 2026 · страница PDF ' + page : 'НЗМО · лист из раздела монтажных схем';
   const index = picker.selectedIndex;
-  const pages = index === 3 ? '2 страницы' : index === 4 || page ? '1 страница' : '6 страниц';
-  scope.querySelector('#file-meta').textContent = 'PDF · ' + pages + ' · ' + sizes[index] + ' МБ';
+  const key = sheets[index][1];
+  updateLabels.forEach(update => update(index));
   for (const button of sheetList.querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button.dataset.sheet === key));
   }
-  scope.querySelector('.assembly-link').hidden = index !== 0;
-  const preview = scope.querySelector('#large');
+  scope.querySelector('.assembly-link').setAttribute('aria-hidden', String(index !== 0));
   const template = document.getElementById('diagrams-' + key);
   const diagrams = template.content.cloneNode(true);
   const images = Array.from(diagrams.querySelectorAll('img'));
@@ -75,6 +106,7 @@ function showDrawing() {
     button.addEventListener('click', () => openPreview(images, i));
     return button;
   }));
+  selectImage(0);
   scope.querySelector('#pdf').href = template.dataset.pdf + (/^(gml-|clip-in-)/.test(key) ? '#page=2' : '');
 }
 picker.addEventListener('change', showDrawing);
@@ -103,7 +135,9 @@ function showDiscipline() {
     panel.inert = inactive;
     panel.setAttribute('aria-hidden', String(inactive));
   }
-  scope.querySelector('.collision').setAttribute('aria-hidden', String(!['sys-2','sys-3'].includes(discipline.value)));
+  for (const figure of scope.querySelectorAll('[data-system]')) {
+    figure.setAttribute('aria-hidden', String(figure.dataset.system !== discipline.value));
+  }
 }
 discipline.addEventListener('change', showDiscipline);
 showDiscipline();
