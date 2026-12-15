@@ -33,7 +33,13 @@
     const title=rail?'Реечный потолок':grill?'Потолок Грильято':'Потолок Т24';
     const fields=rail?[['s','Площадь','м²'],['p','Стены у торцов реек','м'],['sec','Сечение: высота × ширина','мм'],['g','Шаг между рейками','мм'],['l','Длина рейки','мм'],['z','Запас на подрезку','%']]:grill?[['s','Площадь','м²'],['p','Периметр','м'],['c','Ячейка','мм'],['h','Высота профиля','мм'],['z','Запас на подрезку','%']]:[['s','Площадь','м²'],['p','Периметр','м'],['t','Заполнение',''],['module','Размер модуля','мм'],['z','Запас на подрезку','%']];
     const lines=fields.map(([key,label,unit])=>label+': '+box.querySelector('[name="'+key+'"]').value.replace('x',' × ')+(unit?' '+unit:''));
-    const result=rail||grill?[text(box,'.rc__hero'),...Array.from(box.querySelectorAll('.rc__kpi>div,.rc__parts>li'),el=>el.innerText.replace(/\s*\n\s*/g,' — '))].join('\n'):text(box,'.gc-out table');
+    const result = [
+      text(box, '.rc__hero'),
+      text(box, '.rc__kpi'),
+      box.querySelector('[data-quantities]').dataset.summary,
+      box.querySelector('.t24-table table')?.textContent && Array.from(box.querySelectorAll('.t24-table tr'),
+        tr => Array.from(tr.cells, cell => cell.textContent).join(' · ')).join('\n')
+    ].filter(Boolean).join('\n');
     const area=box.querySelector('[name=s]').value;
     return {title,area,summary:title+' · '+area+' м²',config:[title,...lines,'','Предварительный расчёт комплектующих:',result].join('\n')};
   }
@@ -44,7 +50,6 @@
     trigger.addEventListener('click',event=>{
       event.preventDefault();event.stopImmediatePropagation();
       for(const input of box.querySelectorAll('input[type=number]')){
-        if(!input.value.trim()){input.setCustomValidity('Укажите значение.');}else input.setCustomValidity('');
         if(!input.reportValidity())return;
       }
       const data=snapshot(box);
@@ -59,7 +64,6 @@
       dialog.querySelector('details').open=false;
       opener=trigger;dialog.showModal();document.documentElement.classList.add('calc-lead-open');phone.focus({preventScroll:true});
     },true);
-    box.addEventListener('input',e=>{if(e.target.matches('input'))e.target.setCustomValidity('');});
   });
   dialog.querySelector('.calc-lead__close').addEventListener('click',()=>dialog.close());
   let backdrop=false;

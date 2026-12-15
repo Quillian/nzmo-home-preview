@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <pattern id="holes" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7.9" r="3.65" fill="white" opacity=".42"/>
+      <circle cx="7" cy="7" r="3.65" fill="#161920" opacity=".94"/>
+    </pattern>
+    <rect id="panel" width="406" height="182" fill="url(#holes)"/>
+  </defs>
+  <use href="#panel" transform="matrix(1.12 .029 0 .84 43 198)"/>
+  <use href="#panel" transform="matrix(.81 .019 0 .76 528 218)"/>
+  <use href="#panel" transform="matrix(.62 .015 0 .69 885 232)"/>
+  <use href="#panel" transform="matrix(1.12 -.029 0 .84 43 395)"/>
+  <use href="#panel" transform="matrix(.81 -.019 0 .76 528 392)"/>
+  <use href="#panel" transform="matrix(.62 -.015 0 .69 885 387)"/>
+</svg>

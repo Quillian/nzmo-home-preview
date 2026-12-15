@@ -226,8 +226,8 @@
     <div class="rc" data-gcalc='{"100": {"mama": 13.88, "n06": 1.4, "n12": 1.4, "n24": 0.35, "papa": 13.88, "podves": 1.0, "soed": 0.35}}'>
       <div class="rc__in">
         <div class="rc__two">
-          <label class="rc__big"><span>Площадь потолка</span><span class="rc__num"><input type="number" name="s" min="1" step="1" value="100" inputmode="decimal"><i>м²</i></span></label>
-          <label class="rc__big"><span title="Длина всех стен помещения — по ней считаем пристенный уголок">Периметр помещения</span><span class="rc__num"><input type="number" name="p" min="0" step="1" value="40" inputmode="decimal"><i>м</i></span></label>
+          <label class="rc__big"><span>Площадь потолка</span><span class="rc__num"><input type="number" required name="s" min="1" step="1" value="100" inputmode="decimal"><i>м²</i></span></label>
+          <label class="rc__big"><span title="Длина всех стен помещения — по ней считаем пристенный уголок">Периметр помещения</span><span class="rc__num"><input type="number" required name="p" min="0" step="1" value="40" inputmode="decimal"><i>м</i></span></label>
         </div>
         <div class="rc__f"><span class="rc__k">Ячейка</span>
           <div class="rc__chips" data-rc-set="c"><button type="button" data-v="100" aria-pressed="true">100 × 100</button></div>
@@ -238,7 +238,7 @@
             <div class="rc__chips rc__chips--sm" data-rc-set="h"><button type="button" data-v="30" aria-pressed="true">30</button><button type="button" data-v="40">40 · под заказ</button></div>
             <input type="hidden" name="h" value="30"></div>
           <div class="rc__f"><span class="rc__k">Запас на подрезку</span>
-            <div class="rc__step"><button type="button" data-rc-step="-1" aria-label="Меньше">−</button><input aria-label="Запас на подрезку, %" type="number" name="z" min="0" max="20" step="1" value="5" inputmode="numeric"><i>%</i><button type="button" data-rc-step="1" aria-label="Больше">+</button></div></div>
+            <div class="rc__step"><button type="button" data-rc-step="-1" aria-label="Меньше">−</button><input aria-label="Запас на подрезку, %" type="number" required name="z" min="0" max="20" step="1" value="5" inputmode="numeric"><i>%</i><button type="button" data-rc-step="1" aria-label="Больше">+</button></div></div>
         </div>
       </div>
       <div class="rc__out">
@@ -249,15 +249,19 @@
           <div><dt>Подвесы</dt><dd data-gc-hang>—</dd></div>
           <div><dt>Вес</dt><dd data-gc-kg>—</dd></div>
         </dl>
-        <ul class="rc__parts" data-gc-parts></ul>
+        <div class="rc__quantities" data-quantities>
+          <table aria-label="Расход комплектующих в штуках"><thead><tr><th scope="col">Позиция, шт.</th><th scope="col">На 1 м²</th><th scope="col">Без запаса</th><th scope="col">С запасом<br><span data-reserve></span></th></tr></thead><tbody></tbody></table>
+          <p data-quantity-note></p>
+        </div>
+        <p class="rc__invalid">Проверьте значения в полях расчёта.</p>
         <a class="btn btn--ochre rc__cta" data-gc-cta href="#cta">Получить точный расчёт </a>
-        <p class="rc__note">Штучные позиции округляем вверх, уголок — до целых профилей по 3 м. Вес ориентировочный, для алюминиевой решётки. Если в помещении колонны, ниши или перепады, берите запас 5–12 %. Точную спецификацию с раскладкой и ценой посчитаем по вашему плану</p>
+        <p class="rc__note">Вес указан для алюминиевых профилей и уголка, без подвесов и соединителей. Раскладку и стоимость уточним по плану помещения.</p>
       </div>
     </div>
   </div>
 </section>
-<link rel="stylesheet" href="/css/calculator-lead-20261109.css?v=808243f2">
-<script src="/js/calculator-lead-20261109.js?v=75a48905" defer></script><section class="section section--page" id="dostavka">
+<link rel="stylesheet" href="/css/calculator-lead-20261109.css?v=c097e0a63">
+<script src="/js/calculator-lead-20261109.js?v=fa39df18b" defer></script><section class="section section--page" id="dostavka">
   <div class="container">
 <div class="kicker"><span class="n"></span><span class="l">Доставка и оплата</span></div>
     <div class="section-head"><div><h2 class="t-2">Доставка и оплата</h2><p class="lead">Упаковку подбираем под вес партии, маршрут и способ разгрузки. Комплект маркируем по объекту и вкладываем упаковочный лист</p></div></div>    <div class="dlv dlv--3"><div class="dlv__i"><span class="dlv__k">Доставка</span><b>РФ и СНГ</b><p>Включая Крым и Абхазию. Везём сами или через транспортную компанию. Чаще всего — в Сибирь, на Дальний Восток и Урал</p></div><div class="dlv__i"><span class="dlv__k">Отгрузка</span><b>Партиями</b><p>Под график монтажа, чтобы на объекте не копились лишние материалы</p></div><div class="dlv__i"><span class="dlv__k">Маркировка</span><b>По объекту</b><p>В каждой партии упаковочный лист: видно, что пришло и куда это ставить</p></div></div>
@@ -663,7 +667,8 @@
   <p>Файлы cookie статистики и учёта обращений включим, только если вы нажмёте «Принять». <a href="/ispolzovanie-cookie/">Подробнее</a></p>
   <div class="cookie__btns"><button type="button" class="btn btn--ochre btn--sm" data-cookie-ok>Принять</button><button type="button" class="btn btn--sm cookie__no" data-cookie-no>Отклонить</button></div>
 </div>
-<script src="/js/main.js?v=c7103fc7" defer></script>
+<script src="/js/ceiling-quantities.js?v=ff2c27fd4" defer></script>
+<script src="/js/main.js?v=9b346a4a4" defer></script>
 <script defer src="/js/site-attribution.js?v=e059f0f3"></script>
 <!-- Roistat Counter Start -->
 <script>

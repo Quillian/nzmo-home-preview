@@ -59,15 +59,23 @@
       viz(h, b, g);
       var i = { area: n("s"), perimeter: n("p"), h: h, b: b, gap: g, length: L, scrapPct: n("z"), thickness: 0.45 };
       q("[data-rc-area]").textContent = f(i.area);
-      if (!(i.area > 0)) { q("[data-rc-rails]").textContent = "—"; return; }
+      if (box.querySelector("input:invalid") || !i.area) return;
       var r = calc(i);
       q("[data-rc-rails]").textContent = f(r.rails);
       q("[data-rc-rails-note]").innerHTML = "реек " + h + " × " + b + " по " + f(L) + " мм<br>≈ " + f(r.railM) + " п. м" + (r.railsScrap ? ", запас " + f(r.railsScrap) + " шт" : "");
       q("[data-rc-st]").innerHTML = f(r.stringers) + " <small>шт</small>"; q("[data-rc-st-l]").textContent = "по " + f(r.stringerLen) + " мм";
       q("[data-rc-hang]").innerHTML = f(r.hangers) + " <small>шт</small>";
       q("[data-rc-kg]").innerHTML = f(r.kg) + " <small>кг</small>";
-      q("[data-rc-parts]").innerHTML = [["Соединитель рейки", r.conn], ["Замок рейки", r.lock], ["Торцевая заглушка", r.caps], ["Соединитель стрингера", r.stringerConn]]
-        .map(function (x) { return "<li><span>" + x[0] + "</span><b>" + (x[1] ? f(x[1]) + " шт" : "—") + "</b></li>"; }).join("");
+      var base = calc(Object.assign({}, i, { scrapPct: 0 }));
+      window.nzmoQuantities(box, i.area, [
+        ["Рейка " + f(L) + " мм", base.rails, r.rails],
+        ["Стрингер " + f(r.stringerLen) + " мм", base.stringers, r.stringers],
+        ["Подвес", base.hangers, r.hangers],
+        ["Соединитель рейки", base.conn, r.conn],
+        ["Замок рейки", base.lock, r.lock],
+        ["Торцевая заглушка", base.caps, r.caps],
+        ["Соединитель стрингера", base.stringerConn, r.stringerConn]
+      ], "На 1 м² — расход без запаса с учётом округления. Рейки считаем кратно трём. Соединители и замки — десятками, с учётом раскроя. Число стыков уточним по плану помещения.");
       if (cta) cta.dataset.cfg = "рейка " + h + " × " + b + ", шаг " + g + " мм, длина " + f(L) + " мм, " + f(i.area) + " м²";
     }
     box.addEventListener("click", function (e) {

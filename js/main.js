@@ -226,17 +226,23 @@
       var s = calcNum(box, "s"), p = calcNum(box, "p"), c = q("[name=c]").value, h = q("[name=h]").value, z = calcNum(box, "z");
       var r = R[c], sf = s * (1 + z / 100);
       q("[data-gc-area]").textContent = f(s); viz(+c, +h);
-      if (!(s > 0)) { q("[data-gc-mod]").textContent = "—"; return; }
-      var P = [["Профиль «мама» 0,6 м", up(sf * r.mama), 0.04665], ["Профиль «папа» 0,6 м", up(sf * r.papa), 0.04665], ["Несущая 2,4 м", up(sf * r.n24), 0.23328],
+      if (box.querySelector("input:invalid") || !s) return;
+      function profiles(sf) {
+        return [["Профиль «мама» 0,6 м", up(sf * r.mama), 0.04665], ["Профиль «папа» 0,6 м", up(sf * r.papa), 0.04665], ["Несущая 2,4 м", up(sf * r.n24), 0.23328],
                ["Поперечная 1,2 м", up(sf * r.n12), 0.11664], ["Поперечная 0,6 м", up(sf * r.n06), 0.04665], ["Соединитель несущих", up(sf * r.soed), 0],
                ["Уголок пристенный 3 м", up(p / 3), 0.168]];
+      }
+      var P = profiles(sf), base = profiles(s);
       var kg = P.reduce(function (a, x) { return a + x[1] * x[2]; }, 0);
       q("[data-gc-mod]").textContent = f(up(sf / 0.36));
       q("[data-gc-mod-note]").innerHTML = "модулей 600 × 600<br>ячейка " + c + " × " + c + ", профиль h" + h;
       q("[data-gc-prof]").innerHTML = f(P[0][1] + P[1][1]) + " <small>шт</small>";
       q("[data-gc-hang]").innerHTML = f(up(sf * r.podves)) + " <small>шт</small>";
       q("[data-gc-kg]").innerHTML = f(kg) + " <small>кг</small>";
-      q("[data-gc-parts]").innerHTML = P.slice(2).map(function (x) { return "<li><span>" + x[0] + "</span><b>" + (x[1] ? f(x[1]) + " шт" : "—") + "</b></li>"; }).join("");
+      var quantities = P.map(function (x, i) { return [x[0], base[i][1], x[1]]; });
+      quantities.push(["Подвес", up(s * r.podves), up(sf * r.podves)]);
+      window.nzmoQuantities(box, s, quantities,
+        "На 1 м² — расход без запаса после округления. Модули собирают из профилей «мама» и «папа». Уголок считаем по периметру без запаса.");
       cta.dataset.cfg = "грильято " + c + "×" + c + ", h" + h + ", площадь " + f(s) + " м², периметр " + f(p) + " м";
       cta.href = "/produktsiya/?config=" + encodeURIComponent(cta.dataset.cfg) + "#cta";
     }
@@ -279,12 +285,19 @@
           { one: "плита", few: "плиты", many: "плит" };
         moduleLabel.textContent = forms[plural.select(tiles)] + " " + dimensions + " мм";
       }
-      var parts = [[part + " " + dimensions, tiles, 0, moduleArea * 0.015],
-        ["Т-профиль несущий 3,6 м", up(sf * 0.23), 0.923, 0.0026],
-        ["Т-профиль поперечный 1,2 м", up(sf * 1.4), 0.3, 0.0008]];
-      if (moduleLength === 600) parts.push(["Т-профиль поперечный 0,6 м", up(sf * 1.4), 0.147, 0.0004]);
-      parts.push(["Подвес", up(sf * 1.3)], ["Уголок пристенный 3 м", up(p / 3), 0.156, 0.00054]);
+      if (box.querySelector("input:invalid") || !s) return;
+      function bill(sf) {
+        var parts = [[part + " " + dimensions, up(sf / moduleArea), 0, moduleArea * 0.015],
+          ["Т-профиль несущий 3,6 м", up(sf * 0.23), 0.923, 0.0026],
+          ["Т-профиль поперечный 1,2 м", up(sf * 1.4), 0.3, 0.0008]];
+        if (moduleLength === 600) parts.push(["Т-профиль поперечный 0,6 м", up(sf * 1.4), 0.147, 0.0004]);
+        parts.push(["Подвес", up(sf * 1.3)], ["Уголок пристенный 3 м", up(p / 3), 0.156, 0.00054]);
+        return parts;
+      }
+      var parts = bill(sf), base = bill(s);
       calcTable(rows, parts);
+      window.nzmoQuantities(box, s, parts.map(function (x, i) { return [x[0], base[i][1], x[1]]; }),
+        "На 1 м² — расход без запаса после округления. Количество плит, кассет и деталей каркаса округляем вверх. Пристенный уголок считаем по периметру без запаса.");
       cta.href = "/produktsiya/?config=" + encodeURIComponent("потолок Т24, заполнение: " + t + ", модуль " + dimensions + " мм, площадь " + s + " м², периметр " + p + " м") + "#cta";
     }
     materials.forEach(function (button) {

@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u0413\u043b\u0430\u0432\u043d\u0430\u044f","item":"https://nzmo-home.vercel.app/"},{"@type":"ListItem","position":2,"name":"\u041f\u043e\u0442\u043e\u043b\u043e\u0447\u043d\u044b\u0435 \u0440\u0435\u0448\u0435\u043d\u0438\u044f","item":"https://nzmo-home.vercel.app/potolki/"},{"@type":"ListItem","position":3,"name":"\u0420\u0435\u0435\u0447\u043d\u044b\u0435 \u043f\u043e\u0442\u043e\u043b\u043a\u0438","item":"https://nzmo-home.vercel.app/potolki/reechnye/"}]}</script>
 <link rel="stylesheet" href="/css/lead-journey-20261106.css?v=9d4c36cb">
 <script src="/js/lead-journey-20261106.js?v=d111f96c" defer></script>
-<link rel="stylesheet" href="/css/calculator-lead-20261109.css?v=808243f2">
+<link rel="stylesheet" href="/css/calculator-lead-20261109.css?v=c097e0a63">
 <script defer src="/js/project-enquiry.js?v=a1a34ef7"></script>
 <link rel="stylesheet" href="/css/linear-lights.css?v=8de76cc1">
 <link rel="stylesheet" href="/css/review-gallery.css?v=2">
@@ -186,7 +186,7 @@
 <a class="k3__card" href="?product=reechnye-wood" data-kd="kd-reechnye-wood">
         <span class="k3__ph"><img src="/img/product-previews/st-reechnye-wood-0-w_kedr-m-640.webp" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 25vw" alt="Под дерево — 90 × 50, Кедр" loading="lazy" width="640" height="480" srcset="/img/product-previews/st-reechnye-wood-0-w_kedr-m-640.webp 640w, /img/product-previews/st-reechnye-wood-0-w_kedr-m-1200.webp 1200w"><span class="price price--chip"><b>Цена по проекту</b></span><span class="kinds__tag is-stock">В наличии</span><span class="k3__more">Размеры и характеристики</span></span>
         <h3 class="k3__t">Под дерево</h3>
-        <span class="k3__d">Рейка коробом в 7 текстурах дерева, металл не горит и не ведёт</span>
+        <span class="k3__d">Кубообразная рейка с покрытием под дерево. На выбор 7 текстур, от белёного дуба до кедра.</span>
       </a>
 </div>
     <div class="ceiling-lighting" aria-labelledby="compatible-lighting"><h3 class="dlv__h" id="compatible-lighting">Светильники для реечного потолка</h3><div class="k3">
@@ -230,8 +230,8 @@
     <div class="rc" data-railcalc>
       <div class="rc__in">
         <div class="rc__two">
-          <label class="rc__big"><span>Площадь потолка</span><span class="rc__num"><input type="number" name="s" min="1" step="1" value="100" inputmode="decimal"><i>м²</i></span></label>
-          <label class="rc__big"><span title="Длина стен, в которые упираются торцы реек — обычно две стены поперёк реек. По ней считаем торцевые заглушки">Стены у торцов реек</span><span class="rc__num"><input type="number" name="p" min="0" step="1" value="20" inputmode="decimal"><i>м</i></span></label>
+          <label class="rc__big"><span>Площадь потолка</span><span class="rc__num"><input required type="number" name="s" min="1" step="1" value="100" inputmode="decimal"><i>м²</i></span></label>
+          <label class="rc__big"><span title="Длина стен, в которые упираются торцы реек — обычно две стены поперёк реек. По ней считаем торцевые заглушки">Стены у торцов реек</span><span class="rc__num"><input required type="number" name="p" min="0" step="1" value="20" inputmode="decimal"><i>м</i></span></label>
         </div>
         <div class="rc__f"><span class="rc__k">Сечение, высота × ширина</span>
           <div class="rc__chips" data-rc-set="sec"><button type="button" data-v="90x50" data-gap="100" aria-pressed="true">90 × 50</button><button type="button" data-v="120x70" data-gap="200">120 × 70</button><button type="button" data-v="100x40" data-gap="40">100 × 40</button><button type="button" data-v="200x40" data-gap="160">200 × 40</button></div>
@@ -244,7 +244,7 @@
             <div class="rc__chips rc__chips--sm" data-rc-set="l"><button type="button" data-v="3000" aria-pressed="true">3 000</button><button type="button" data-v="2500">2 500</button><button type="button" data-v="2000">2 000</button><button type="button" data-v="1500">1 500</button></div>
             <input type="hidden" name="l" value="3000"></div>
           <div class="rc__f"><span class="rc__k">Запас на подрезку</span>
-            <div class="rc__step"><button type="button" data-rc-step="-1" aria-label="Меньше">−</button><input aria-label="Запас на подрезку, %" type="number" name="z" min="0" max="20" step="1" value="3" inputmode="numeric"><i>%</i><button type="button" data-rc-step="1" aria-label="Больше">+</button></div></div>
+            <div class="rc__step"><button type="button" data-rc-step="-1" aria-label="Меньше">−</button><input required aria-label="Запас на подрезку, %" type="number" name="z" min="0" max="20" step="1" value="3" inputmode="numeric"><i>%</i><button type="button" data-rc-step="1" aria-label="Больше">+</button></div></div>
         </div>
       </div>
       <div class="rc__out">
@@ -255,9 +255,13 @@
           <div><dt>Подвесы</dt><dd data-rc-hang>—</dd></div>
           <div><dt>Вес</dt><dd data-rc-kg>—</dd></div>
         </dl>
-        <ul class="rc__parts" data-rc-parts></ul>
+        <div class="rc__quantities" data-quantities>
+          <table aria-label="Расход комплектующих в штуках"><thead><tr><th scope="col">Позиция, шт.</th><th scope="col">На 1 м²</th><th scope="col">Без запаса</th><th scope="col">С запасом<br><span data-reserve></span></th></tr></thead><tbody></tbody></table>
+          <p data-quantity-note></p>
+        </div>
+        <p class="rc__invalid">Проверьте значения в полях расчёта.</p>
         <a class="btn btn--ochre rc__cta" data-rc-cta href="#cta">Получить точный расчёт </a>
-        <p class="rc__note">Рассчитаем точную комплектацию за рабочий день по вашему проекту. Опытные конструкторы учтут размеры помещений, узлы примыкания и особенности монтажа.</p>
+        <p class="rc__note">Вес рассчитан для стали толщиной 0,45 мм. За рабочий день подготовим точную комплектацию по вашему проекту.</p>
       </div>
     </div>
   </div>
@@ -338,7 +342,7 @@
 
 <section class="section section--deep minst" id="montazh-pod-klyuch">
   <div class="container minst__in">
-<figure class="minst__ph"><img src="/img/montazh-reechnogo-potolka-uroven-1600.webp" srcset="/img/montazh-reechnogo-potolka-uroven-800.webp 800w, /img/montazh-reechnogo-potolka-uroven-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="Монтажник проверяет уровнем плоскость реечного потолка" loading="lazy" decoding="async"></figure>    <div class="minst__tx">
+<figure class="minst__ph"><img src="/img/montazh-reyki-proverka-urovnem-1600.webp" srcset="/img/montazh-reyki-proverka-urovnem-800.webp 800w, /img/montazh-reyki-proverka-urovnem-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1000" alt="Монтажник проверяет уровнем плоскость реечного потолка" loading="lazy" decoding="async"></figure>    <div class="minst__tx">
       <h2 class="minst__t">Готовый потолок под ключ</h2>
       <p class="minst__lead">Только за 2025 год наши специалисты смонтировали более 100 000 м² потолков. Вы принимаете готовый потолок, а не коробки с рейкой</p>
       <div class="minst__act"><button type="button" class="btn btn--ochre" data-enquiry-form="page-quote" data-enquiry-topic="Расчёт с монтажом · Реечные потолки из алюминия и стали" aria-haspopup="dialog">Посчитать с монтажом</button></div>
@@ -662,7 +666,7 @@
     </div>
     <div class="kd__info"><span class="kinds__tag kd__tag is-stock">В наличии</span>
       <h3 class="kd__t" id="kd-reechnye-wood-t">Под дерево</h3>
-      <p class="kd__s">Рейка коробом в 7 текстурах дерева, металл не горит и не ведёт</p>
+      <p class="kd__s">Кубообразная рейка с покрытием под дерево. На выбор 7 текстур, от белёного дуба до кедра.</p>
 <div class="kd__price" data-v="0"><b>Цена по проекту</b><span>посчитаем под ваш объект за рабочий день</span></div><div class="kd__price" data-v="1" hidden><b>Цена по проекту</b><span>посчитаем под ваш объект за рабочий день</span></div><div class="kd__price" data-v="o" hidden><b>Цена по расчёту</b><span>посчитаем под ваш размер за рабочий день</span></div><div class="kd__opt"><span class="k">Сечение</span><div class="kd__chips"><button type="button" data-v="0" aria-pressed="true">90 × 50</button><button type="button" data-v="1">100 × 40</button><button type="button" data-vo>Другое</button></div><input class="kd__oth" type="text" data-other="v" aria-label="Какое нужно: сечение" placeholder="Напишите, какое нужно" hidden></div><div class="kd__opt"><span class="k">Цвет: <b data-cl>Кедр</b></span><div class="kd__sw"><button type="button" data-c="w_kedr" data-cl-label="Кедр" style="background:linear-gradient(135deg,rgb(144, 84, 50),rgb(194, 113, 67) 55%,rgb(115, 67, 40))" aria-label="Кедр" title="Кедр" aria-pressed="true"></button><button type="button" data-c="w_moren" data-cl-label="Морёный дуб" style="background:linear-gradient(135deg,rgb(68, 46, 32),rgb(91, 62, 43) 55%,rgb(54, 36, 25))" aria-label="Морёный дуб" title="Морёный дуб"></button><button type="button" data-c="w_sosna" data-cl-label="Сосна" style="background:linear-gradient(135deg,rgb(128, 102, 68),rgb(172, 137, 91) 55%,rgb(102, 81, 54))" aria-label="Сосна" title="Сосна"></button><button type="button" data-c="w_graphite" data-cl-label="Графитовый дуб" style="background:linear-gradient(135deg,rgb(44, 44, 44),rgb(59, 59, 59) 55%,rgb(35, 35, 35))" aria-label="Графитовый дуб" title="Графитовый дуб"></button><button type="button" data-c="w_dub" data-cl-label="Дуб" style="background:linear-gradient(135deg,rgb(99, 70, 55),rgb(133, 94, 74) 55%,rgb(79, 56, 44))" aria-label="Дуб" title="Дуб"></button><button type="button" data-c="w_belen" data-cl-label="Белёный дуб" style="background:linear-gradient(135deg,rgb(104, 96, 83),rgb(140, 129, 112) 55%,rgb(83, 76, 66))" aria-label="Белёный дуб" title="Белёный дуб"></button><button type="button" data-c="w_gold" data-cl-label="Золотой дуб" style="background:linear-gradient(135deg,rgb(102, 72, 37),rgb(137, 97, 49) 55%,rgb(81, 57, 29))" aria-label="Золотой дуб" title="Золотой дуб"></button></div>
 </div>      <div class="kd__cta">
         <button type="button" aria-haspopup="dialog" class="btn btn--navy" data-kd-cta>Рассчитать мой проект </button>
@@ -711,7 +715,8 @@
 
 
 
-<script src="/js/railcalc.js?v=cdf9512b" defer></script>
+<script src="/js/ceiling-quantities.js?v=ff2c27fd4" defer></script>
+<script src="/js/railcalc.js?v=15ec9b93d" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Какой шаг между рейками?","acceptedAnswer":{"@type":"Answer","text":"Шаг зависит от типа стрингера. На плоском стрингере он задан конструкцией, на точечном — выбирается по проекту и выставляется при монтаже. Чтобы встроить межреечный светильник СЛ 3030, нужен зазор от 33 мм и рейка высотой от 40 мм."}},{"@type":"Question","name":"Из какого металла делают потолочную рейку?","acceptedAnswer":{"@type":"Answer","text":"Оцинкованная сталь 0,32–0,5 мм, нержавеющая сталь 0,5 мм (линейка STEEL) или алюминий. Металл берём у российских комбинатов. Покрытие полимерное 25 мкм или порошковое до 90 мкм, есть семь текстур под дерево."}},{"@type":"Question","name":"Можно ли снять одну рейку, чтобы добраться до коммуникаций?","acceptedAnswer":{"@type":"Answer","text":"Да. Рейка держится в зацепах стрингера и снимается снизу, всё поле разбирать не нужно."}},{"@type":"Question","name":"Какая максимальная длина рейки?","acceptedAnswer":{"@type":"Answer","text":"До 6 000 мм. В длинных помещениях рейки наращивают соединителем, стык незаметен."}},{"@type":"Question","name":"Почему металлическая рейка, а не дерево или пластик?","acceptedAnswer":{"@type":"Answer","text":"Металл не горит и при нагреве не выделяет токсичных веществ. У продукции сертификаты по классам НГ и КМ1, поэтому её ставят на объекты с требованиями пожарной безопасности. Покрытие защищает от коррозии, а семь текстур PREMIUM выглядят как дерево, оставаясь металлом. Срок службы систем — 30 лет."}},{"@type":"Question","name":"Как рейку крепят к стрингеру и от чего зависит шаг?","acceptedAnswer":{"@type":"Answer","text":"Рейку фиксируют на стрингере — несущей направляющей. У плоского стрингера места крепления заданы на заводе. На точечном расстояние между рейками выставляют при монтаже по чертежу. Обычно направляющие чёрные, чтобы они меньше выделялись в зазорах. Посмотреть схему монтажа"}},{"@type":"Question","name":"Как обслуживать реечный потолок?","acceptedAnswer":{"@type":"Answer","text":"Рейку снимают снизу и ставят обратно, ничего не повреждая, поэтому до коммуникаций над потолком можно добраться в любом месте. Поверхность моют без абразивов."}},{"@type":"Question","name":"Делаете реечный потолок под дерево?","acceptedAnswer":{"@type":"Answer","text":"Да. Линейка PREMIUM — семь текстур под дерево на оцинкованной стали толщиной 0,45 мм. Другие сочетания материала, профиля и покрытия проверим по проекту. Выкраску пришлём до запуска в производство."}},{"@type":"Question","name":"Можно ли заказать реечный потолок для одной ванной?","acceptedAnswer":{"@type":"Answer","text":"Мы работаем с объектами: холлы, залы, терминалы, места общего пользования. Для одной ванной ждать комплект под заказ слишком долго, мы делаем его 20 рабочих дней. Подскажем, где взять рейку из наличия."}},{"@type":"Question","name":"Сколько стоит реечный потолок за м²?","acceptedAnswer":{"@type":"Answer","text":"Зависит от сечения рейки, шага, металла и покрытия. Пришлите площадь и тип помещения — порядок цифр назовём за рабочий день, а цену за м² системы в сборе покажем отдельной строкой в КП."}}]}</script>
 
 
@@ -758,8 +763,8 @@
   <p>Файлы cookie статистики и учёта обращений включим, только если вы нажмёте «Принять». <a href="/ispolzovanie-cookie/">Подробнее</a></p>
   <div class="cookie__btns"><button type="button" class="btn btn--ochre btn--sm" data-cookie-ok>Принять</button><button type="button" class="btn btn--sm cookie__no" data-cookie-no>Отклонить</button></div>
 </div>
-<script src="/js/main.js?v=c7103fc7" defer></script>
-<script src="/js/calculator-lead-20261109.js?v=75a48905" defer></script>
+<script src="/js/main.js?v=9b346a4a4" defer></script>
+<script src="/js/calculator-lead-20261109.js?v=fa39df18b" defer></script>
 <script defer src="/js/site-attribution.js?v=e059f0f3"></script>
 <!-- Roistat Counter Start -->
 <script>

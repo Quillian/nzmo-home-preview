@@ -20,3 +20,36 @@
 .calc-lead .enquiry-selection{padding:12px 16px;border-radius:4px;background:#f3f5f7;gap:3px}
 .calc-lead .enquiry-selection textarea{field-sizing:content;min-height:3em;max-height:9em;resize:none;border:0;padding:0;background:transparent;font:400 15px/1.5 var(--font-text);color:#1b2d42}
 .kd .kd-share{display:inline-flex;align-items:center;min-height:36px;margin:0 0 12px;color:#05445e;font:500 14px/1.4 var(--font-text);text-decoration:underline;text-underline-offset:3px}
+
+/* Расшифровка комплекта внутри существующего блока результата. */
+.rc__out { min-width: 0; container-type: inline-size; }
+.rc__quantities { margin: 0; min-width: 0; }
+.rc__quantities table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.26; font-variant-numeric: tabular-nums; }
+.rc__quantities :is(th,td) { border-top: 1px solid rgb(255 255 255 / 12%); text-align: right; padding: 9px 0 9px 10px; font-weight: 400; }
+.rc__quantities th:first-child { text-align: left; padding-left: 0; }
+.rc__quantities thead th { font-size: 12px; vertical-align: bottom; }
+.rc__quantities tr > :last-child { color: white; font-weight: 600; }
+.rc__quantities td { white-space: nowrap; }
+.rc__quantities p { margin-top: 12px; font-size: 13px; line-height: 1.4; }
+.rc__out summary { cursor: pointer; }
+.rc__out .rc__invalid { display: none; }
+.rc:has(input:invalid) .rc__out > :not(.rc__invalid,.rc__cta) { display: none; }
+.rc:has(input:invalid) .rc__out .rc__invalid { display: block; }
+@container (max-width: 390px) {
+  .rc__quantities table { font-size: 12px; }
+  .rc__quantities :is(th,td) { padding: 8px 0 8px 5px; }
+  .rc__quantities th { overflow-wrap: anywhere; }
+  .rc__quantities thead th { font-size: 11px; }
+  .rc__hero { flex-wrap: wrap; }
+  .rc__hero b { font-size: 52px; }
+}
+
+.rc__quantities thead th:not(:first-child) { white-space: nowrap; }
+@container (max-width: 320px) {
+  .rc__quantities thead th:not(:first-child) { white-space: normal; }
+  .rc__quantities thead th:last-child { min-width: 60px; }
+  .rc__kpi dd { font-size: 17px; }
+}
+@media (max-width: 355px) {
+  #kalkulyator .t-2 { font-size: 26px; }
+}

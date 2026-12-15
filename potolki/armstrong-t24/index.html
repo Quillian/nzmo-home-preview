@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Подвесной потолок на системе Т24","description":"Потолок типа Армстронг на каркасе НЗМО Т24 Premium. Минеральные плиты и металлические кассеты. Модуль 600×600 мм, 600×1200 мм под заказ. Цены и расчёт комплекта.","brand":{"@type":"Brand","name":"НЗМО"},"manufacturer":{"@id":"https://nzmo-home.vercel.app/#org"},"category":"Потолочные решения","url":"https://nzmo-home.vercel.app/potolki/armstrong-t24/","offers":{"@type":"AggregateOffer","lowPrice":444.44,"priceCurrency":"RUB","availability":"https://schema.org/InStock","seller":{"@id":"https://nzmo-home.vercel.app/#org"}},"image":"https://nzmo-home.vercel.app/img/v01_hero-1600.webp"}</script>
 <link rel="stylesheet" href="/css/lead-journey-20261106.css?v=9d4c36cb">
 <script src="/js/lead-journey-20261106.js?v=d111f96c" defer></script>
-<link rel="stylesheet" href="/css/calculator-lead-20261109.css?v=808243f2">
+<link rel="stylesheet" href="/css/calculator-lead-20261109.css?v=c097e0a63">
 <script defer src="/js/project-enquiry.js?v=a1a34ef7"></script>
 <link rel="stylesheet" href="/css/linear-lights.css?v=8de76cc1">
 <link rel="stylesheet" href="/css/review-gallery.css?v=2">
@@ -451,8 +451,8 @@
     <div class="rc" data-t24calc>
       <div class="rc__in">
         <div class="rc__two">
-          <label class="rc__big"><span>Площадь потолка</span><span class="rc__num"><input type="number" name="s" min="1" step="0.1" value="100" inputmode="decimal"><i>м²</i></span></label>
-          <label class="rc__big"><span>Периметр помещения</span><span class="rc__num"><input type="number" name="p" min="0" step="0.1" value="40" inputmode="decimal"><i>м</i></span></label>
+          <label class="rc__big"><span>Площадь потолка</span><span class="rc__num"><input type="number" required name="s" min="1" step="0.1" value="100" inputmode="decimal"><i>м²</i></span></label>
+          <label class="rc__big"><span>Периметр помещения</span><span class="rc__num"><input type="number" required name="p" min="0" step="0.1" value="40" inputmode="decimal"><i>м</i></span></label>
         </div>
         <div class="rc__f"><span class="rc__k" id="t24-material">Материал плиты</span>
           <div class="rc__chips" role="group" aria-labelledby="t24-material">
@@ -475,17 +475,22 @@
         </div>
         <p class="rc__note" data-t24-order hidden>Комплект с плитой 600 × 1200 мм под заказ.</p>
         <div class="rc__f"><span class="rc__k">Запас на подрезку</span>
-          <div class="rc__step"><button type="button" data-t24-step="-1" aria-label="Уменьшить запас">−</button><input aria-label="Запас на подрезку, %" type="number" name="z" min="0" max="20" step="1" value="5" inputmode="numeric"><span>%</span><button type="button" data-t24-step="1" aria-label="Увеличить запас">+</button></div>
+          <div class="rc__step"><button type="button" data-t24-step="-1" aria-label="Уменьшить запас">−</button><input aria-label="Запас на подрезку, %" type="number" required name="z" min="0" max="20" step="1" value="5" inputmode="numeric"><span>%</span><button type="button" data-t24-step="1" aria-label="Увеличить запас">+</button></div>
         </div>
       </div>
       <div class="rc__out gc-out">
         <div class="rc__cap">Комплект на <b data-t24-area>100</b> м²</div>
         <div class="rc__hero"><b data-t24-count>292</b><span data-t24-label>плиты 600 × 600 мм</span></div>
-        <div class="t24-table" tabindex="0" role="region" aria-label="Комплектующие Т24">
-          <table class="t"><thead><tr><th scope="col">Позиция</th><th scope="col">Шт.</th><th scope="col">Кг</th><th scope="col">М³</th></tr></thead><tbody data-gc-rows></tbody></table>
+        <div class="rc__quantities" data-quantities>
+          <table aria-label="Расход комплектующих в штуках"><thead><tr><th scope="col">Позиция, шт.</th><th scope="col">На 1 м²</th><th scope="col">Без запаса</th><th scope="col">С запасом<br><span data-reserve></span></th></tr></thead><tbody></tbody></table>
+          <p data-quantity-note></p>
         </div>
+        <p class="rc__invalid">Проверьте значения в полях расчёта.</p>
+        <details><summary>Вес и объём комплекта</summary><div class="t24-table" tabindex="0" role="region" aria-label="Комплектующие Т24">
+          <table class="t"><thead><tr><th scope="col">Позиция</th><th scope="col">Шт.</th><th scope="col">Кг</th><th scope="col">М³</th></tr></thead><tbody data-gc-rows></tbody></table>
+        </div></details>
         <a class="btn btn--ochre rc__cta" data-gc-cta href="/produktsiya/#cta">Получить точный расчёт</a>
-        <p class="rc__note">Вес каркаса и крепежа указан без плит и кассет. Точный комплект уточним в спецификации.</p>
+        <p class="rc__note">В весе учтены профили и уголок, без подвесов и заполнения. Точный комплект уточним в спецификации.</p>
       </div>
     </div>
   </div>
@@ -899,8 +904,9 @@
   <p>Файлы cookie статистики и учёта обращений включим, только если вы нажмёте «Принять». <a href="/ispolzovanie-cookie/">Подробнее</a></p>
   <div class="cookie__btns"><button type="button" class="btn btn--ochre btn--sm" data-cookie-ok>Принять</button><button type="button" class="btn btn--sm cookie__no" data-cookie-no>Отклонить</button></div>
 </div>
-<script src="/js/main.js?v=c7103fc7" defer></script>
-<script src="/js/calculator-lead-20261109.js?v=75a48905" defer></script>
+<script src="/js/ceiling-quantities.js?v=ff2c27fd4" defer></script>
+<script src="/js/main.js?v=9b346a4a4" defer></script>
+<script src="/js/calculator-lead-20261109.js?v=fa39df18b" defer></script>
 <script defer src="/js/site-attribution.js?v=e059f0f3"></script>
 <!-- Roistat Counter Start -->
 <script>
