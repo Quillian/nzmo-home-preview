@@ -64,15 +64,40 @@ function showDrawing() {
   preview.style.setProperty('--drawing-columns', images.map(image =>
     'minmax(0,' + (Number(image.getAttribute('width')) / Number(image.getAttribute('height'))) + 'fr)'
   ).join(' '));
-  preview.replaceChildren(diagrams);
-  preview.setAttribute('aria-label', 'Открыть PDF. ' + title);
-  for (const a of scope.querySelectorAll('#pdf,#large')) a.href = template.dataset.pdf + (/^(gml-|clip-in-)/.test(key) ? '#page=2' : '');
+  preview.replaceChildren(...images.map((image, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-label', 'Увеличить чертёж. ' + image.alt);
+    const label = document.createElement('span');
+    label.append(scope.querySelector('.enlarge svg').cloneNode(true), image.alt);
+    button.append(image, label);
+    button.addEventListener('click', () => openPreview(images, i));
+    return button;
+  }));
+  scope.querySelector('#pdf').href = template.dataset.pdf + (/^(gml-|clip-in-)/.test(key) ? '#page=2' : '');
 }
 picker.addEventListener('change', showDrawing);
 showDrawing();
 
 const discipline = scope.querySelector('#discipline');
+const switches = scope.querySelector('.discipline-switch');
+for (const option of discipline.options) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = option.textContent.split(' · ').pop();
+  button.title = option.textContent;
+  button.setAttribute('aria-controls', option.value);
+  button.addEventListener('click', () => {
+    discipline.value = option.value;
+    showDiscipline();
+  });
+  switches.append(button);
+}
 function showDiscipline() {
+  for (const button of switches.children) {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === discipline.value));
+  }
   for (const panel of scope.querySelectorAll('.system-copy')) {
     const inactive = panel.id !== discipline.value;
     panel.inert = inactive;
@@ -82,6 +107,75 @@ function showDiscipline() {
 }
 discipline.addEventListener('change', showDiscipline);
 showDiscipline();
+
+const viewer = scope.querySelector('#engineering-preview');
+const enlarged = viewer.querySelector('#preview-image');
+const plan = scope.querySelector('.inspect-plan img');
+let slides = [];
+let current = 0;
+const zoom = viewer.querySelector('[data-zoom]');
+function setZoom(active) {
+  const frame = enlarged.parentElement;
+  frame.classList.toggle('is-zoomed', active);
+  zoom.setAttribute('aria-pressed', String(active));
+  zoom.textContent = active ? 'Уместить целиком' : 'Увеличить';
+  frame.scrollTo(0, 0);
+}
+zoom.addEventListener('click', () => setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
+function showSlide(index) {
+  current = (index + slides.length) % slides.length;
+  const image = slides[current];
+  viewer.querySelector('#preview-title').textContent = image === plan ? 'Пример разметки плана' : image.alt;
+  enlarged.src = image.src;
+  enlarged.alt = image.alt;
+  setZoom(false);
+  viewer.querySelector('#preview-count').textContent = (current + 1) + ' из ' + slides.length;
+}
+function openPreview(images, index) {
+  slides = images;
+  viewer.querySelector('.preview-pager').hidden = images.length === 1;
+  showSlide(index);
+  viewer.showModal();
+}
+viewer.querySelector('[data-prev]').addEventListener('click', () => showSlide(current - 1));
+viewer.querySelector('[data-next]').addEventListener('click', () => showSlide(current + 1));
+viewer.addEventListener('keydown', e => {
+  if (slides.length < 2 || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  showSlide(current + (e.key === 'ArrowLeft' ? -1 : 1));
+});
+for (const opener of scope.querySelectorAll('[data-preview-plan]')) {
+  opener.addEventListener('click', () => {
+    scope.querySelector('.enlarge').focus({preventScroll:true});
+    openPreview([plan], 0);
+  });
+}
+
+const header = document.querySelector('.header');
+const contents = scope.querySelector('.contents');
+const links = Array.from(contents.querySelectorAll('a'));
+const sections = links.map(link => document.querySelector(link.hash));
+let pending = false;
+function markSection() {
+  pending = false;
+  const threshold = Math.max(contents.getBoundingClientRect().bottom, header.offsetHeight) + 30;
+  let active = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= threshold) active = index;
+  });
+  links.forEach((link, index) => {
+    if (index === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function scheduleUpdate() {
+  if (!pending) requestAnimationFrame(markSection);
+  pending = true;
+}
+window.addEventListener('scroll', scheduleUpdate, {passive:true});
+window.addEventListener('resize', scheduleUpdate);
+markSection();
+
 for (const opener of scope.querySelectorAll('[data-open]')) {
   opener.addEventListener('click', () => {
     const dialog = document.getElementById(opener.dataset.open);

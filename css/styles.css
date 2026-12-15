@@ -1396,7 +1396,6 @@ h3.card__title { margin-block-start: 0; }
 .calc-hub{background:var(--surface-page);padding:24px 0 clamp(60px,7vw,120px)}
 .calc-hub .crumbs ol{padding:0 0 30px}
 .calc-hub h1{font-size:clamp(30px,3.35vw,62px);margin-bottom:18px;text-wrap:balance}
-.calc-hub .lead{max-width:64ch;text-wrap:pretty}
 .calc-types{display:flex;gap:12px;margin:32px 0 24px}
 .calc-types button{
   display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 24px;
