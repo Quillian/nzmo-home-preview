@@ -18,7 +18,8 @@
       if (!link || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      opener = link;
+      // The menu closes before the dialog opens, so return to its visible trigger.
+      opener = link.closest('.has-mega')?.querySelector('.nav__prod') || link;
       if (!dialog.isConnected) document.body.append(dialog);
       heading.textContent = link.hasAttribute('data-kd-cta') ? 'Рассчитать проект' :
         (link.classList.contains('header__cta') ? 'Посчитать проект' : link.dataset.enquiryHeading) || (link.dataset.enquiryForm ? link.textContent.trim() : title);

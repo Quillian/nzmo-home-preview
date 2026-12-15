@@ -877,7 +877,7 @@ test('a plate rail configuration can be shared and sent with the same visible pa
 test('installation and journal requests open on the same page with their own context', async ({page}) => {
   for (const [path, selector, topic] of [
     ['/potolki/grilyato/', '.minst__act button', 'Расчёт с монтажом'],
-    ['/stati/akustika-v-shkole/', '[data-enquiry-samples]', 'Образцы и выкраска'],
+    ['/stati/akustika-v-shkole/', 'main [data-enquiry-samples]', 'Образцы и выкраска'],
   ]) {
     const url = 'http://127.0.0.1:8765' + path;
     await page.goto(url);
@@ -938,5 +938,24 @@ test('retail starting prices match the ceiling cards and structured offers', asy
     if (offers.length || ['grilyato','reechnye/kuboobraznye','armstrong-t24','armstrong-t24/mineralnaya-plita','armstrong-t24/t24-profil'].includes(route)) {
       expect(offers, route).toContain(expected[0]);
     }
+  }
+});
+
+test('product menu requests samples for the selected category', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('http://127.0.0.1:8765/');
+  const trigger = page.locator('.nav__prod');
+  for (const [key, count, topic] of [['potolki',7,'Подвесные потолки'], ['fasady',5,'Фасадные системы']]) {
+    await trigger.click();
+    await page.locator('.mega2__nav [data-pane="'+key+'"]').hover();
+    const pane = page.locator('.mega2__pane[data-pane="'+key+'"]');
+    await expect(pane).toBeVisible();
+    await expect(pane.locator('.menu-card')).toHaveCount(count);
+    await pane.getByRole('button',{name:'Запросить образцы'}).click();
+    const dialog = page.locator('dialog[open]');
+    await expect(dialog.locator('form')).toHaveAttribute('data-lead','sample');
+    await expect(dialog.locator('[name=config]')).toHaveValue('Образцы и выкраска · '+topic);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
   }
 });
