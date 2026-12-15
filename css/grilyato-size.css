@@ -49,9 +49,17 @@
   #kd-gl15 .kd__sw[aria-label="Основные варианты"] { grid-template-columns:repeat(4, 32px); column-gap:14px }
   #kd-gl15 .kd__chips { display:grid; grid-template-columns:1fr 1fr }
 }
+/* Keep the model and its dimensions in the same space between gallery controls. */
+#kd-grilyato-wood .kd__fig[data-w="m"] :is(img, .kd__dims) {
+  width:calc(100% - 112px);
+  margin-inline:auto;
+}
+#kd-grilyato-wood .kd__nav--prev { left:8px }
+#kd-grilyato-wood .kd__nav--next { right:8px }
 @media (max-width:600px) {
   :is(#kd-gl15, #kd-grilyato-wood) .kd__nav--prev { left:6px }
   :is(#kd-gl15, #kd-grilyato-wood) .kd__nav--next { right:6px }
-  :is(#kd-gl15, #kd-grilyato-wood) .kd__fig[data-w="m"] :is(img, .kd__dims) { scale:.84 }
+  #kd-gl15 .kd__fig[data-w="m"] :is(img, .kd__dims) { scale:.84 }
+  #kd-grilyato-wood .kd__fig[data-w="m"] :is(img, .kd__dims) { width:calc(100% - 88px) }
   :is(#kd-gl15, #kd-grilyato-wood) .kd__dims text { font-size:42px }
 }
