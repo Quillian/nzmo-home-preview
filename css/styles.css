@@ -435,7 +435,7 @@ button.svc__btn{background:transparent;font-family:inherit;line-height:inherit;c
 /* мега-меню 15.10.2026 (2): панель заполняет высоту левого списка, сетка по числу подразделов */
 @media (min-width:1280px){
   /* Keep preview tile heights independent of the number of categories. */
-  .header .mega.mega2{height:min(520px,calc(100dvh - var(--header-h) - 12px))}
+  .header .mega.mega2{height:min(785px,calc(100dvh - var(--header-h) - 12px))}
   .mega2>.mega2__panes{display:flex;flex-direction:column}
   .mega2__pane.is-active{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
   .mega2__banner{flex:none;height:128px}
@@ -454,10 +454,6 @@ button.svc__btn{background:transparent;font-family:inherit;line-height:inherit;c
 .mega2__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:2px 2px 14px;border-bottom:1px solid var(--border-soft)}
 .header .mega2 a.mega2__title{display:block;padding:0;border:0;font-family:var(--font-display);font-size:21px;font-weight:500;letter-spacing:-.01em;line-height:1.2;color:var(--text-strong);white-space:normal}
 .header .mega2 a.mega2__title:hover{color:var(--ochre-800)}
-.header .mega2 a.mega2__allbtn{display:inline-flex;align-items:center;gap:10px;flex:none;height:40px;padding:0 16px;border:1px solid var(--border-strong);border-radius:var(--radius);font-size:14px;font-weight:600;color:var(--text-strong);white-space:nowrap;transition:background var(--transition),color var(--transition),border-color var(--transition)}
-.header .mega2 a.mega2__allbtn:hover{background:var(--navy-800);border-color:var(--navy-800);color:var(--white)}
-.mega2__cnt{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--surface-page);font-family:var(--font-tech);font-size:12px;color:var(--text-muted)}
-.mega2__allbtn:hover .mega2__cnt{background:rgba(255,255,255,.16);color:var(--white)}
 .mega2__solo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;flex:1;min-height:0}
 .mega2__tile--solo{min-height:300px}
 .mega2__solotxt{display:flex;flex-direction:column;justify-content:center;gap:22px}
@@ -1316,20 +1312,6 @@ h3.card__title { margin-block-start: 0; }
   .kd__dl>div {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;overflow-wrap:anywhere}
 }
 
-/* Clip-in: room, detail and installation share the same link. */
-.header .mega2 .mega2__tile>.clip-scenes{
-  position:absolute;inset:0;display:grid;isolation:isolate;
-  grid-template-columns:1.65fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;background:#fff
-}
-.header .mega2 .clip-scenes img{
-  position:static;min-width:0;min-height:0;width:100%;height:100%;object-fit:cover;transform:none
-}
-.header .mega2 .clip-scenes img:first-child{grid-row:span 2;object-position:50% 50%;filter:saturate(.62) contrast(1.04)}
-.header .mega2 .clip-scenes img:nth-child(2){object-position:50% 42%;filter:saturate(.48) brightness(1.06)}
-.header .mega2 .clip-scenes img:last-child{grid-area:2/2;object-position:50% 30%;filter:saturate(.74)}
-.header .mega2 .clip-scenes::after{content:"";grid-area:2/2;background:#f6fafc;mix-blend-mode:multiply;pointer-events:none}
-@media(max-height:730px){.header .mega2 .mega2__tile>.clip-scenes{grid-template-columns:1.7fr 1fr}}
-
 .footer__grid .calc-footer { margin-top: 24px; }
 
 /* Меню продукции */
@@ -1344,21 +1326,32 @@ h3.card__title { margin-block-start: 0; }
 .footer .calc-footer .k a:hover{text-decoration:underline}
 @media(min-width:1280px){
   .mega2>.mega2__nav{padding:18px 0}
-  .mega2__nav>li{flex:1 1 62px}
+  .mega2__nav>li{flex:1 1 62px;max-height:86px}
   .mega2>.mega2__panes{max-height:none;padding:18px 26px 24px}
   .mega2__pane.is-active{gap:18px}
-  .mega2__grid{gap:20px 16px;grid-auto-rows:minmax(132px,1fr)}
-  .mega2__grid--ceilings{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .menu-card--wide,.mega2__grid--5>:first-child{grid-column:span 2}
+  .mega2__grid{gap:16px;grid-auto-rows:minmax(128px,1fr)}
+  /* Две одинаковые ячейки на карточку, неполный ряд по центру. */
+  .mega2__grid--ceilings{grid-template-columns:repeat(8,minmax(0,1fr))}
+  .mega2__grid--5{grid-template-columns:repeat(6,minmax(0,1fr))}
+  :is(.mega2__grid--ceilings,.mega2__grid--5) .menu-card{grid-column:span 2}
+  .mega2__grid--5 .menu-card:nth-child(4),
+  .mega2__grid--ceilings .menu-card:nth-child(5){grid-column:2/span 2}
   .header .mega2 .mega2__grid a.menu-card{
-    display:grid;grid-template-rows:minmax(0,1fr) auto;gap:9px;padding:0;
-    font-size:15px;font-weight:500;line-height:1.25;color:var(--text-strong);
-    white-space:normal;min-width:0;border:0;background:none
+    position:relative;display:block;padding:0;min-width:0;min-height:0;
+    border:0;border-radius:10px;background:var(--navy-900);color:white;
+    font-size:clamp(16px,1.23vw,21px);font-weight:600;line-height:1.22;white-space:normal
   }
-  .menu-card .mega2__tile{min-height:0}
-  .menu-card .mega2__tile::after{content:none}
-  .menu-card:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:4px}
-  .menu-card:is(:hover,:focus-visible) .mega2__tile>img{transform:scale(1.035)}
+  .menu-card .mega2__tile{position:absolute;inset:0;min-height:0;border-radius:inherit}
+  .menu-card .mega2__tile::after{
+    background:linear-gradient(to top,rgba(7,17,30,.86),rgba(7,17,30,.71) 18%,rgba(7,17,30,.45) 39%,rgba(7,17,30,.15) 62%,rgba(7,17,30,0) 87%);
+    top:auto;height:min(100%,175px)
+  }
+  .menu-card>span{
+    position:absolute;inset:auto 0 0; padding:clamp(14px,1.15vw,24px);
+    text-wrap:balance;letter-spacing:-.01em;text-shadow:0 1px 4px #0a182946
+  }
+  .menu-card:is(:hover,:focus-visible) .mega2__tile img{transform:scale(1.035)}
+  .menu-card:focus-visible{outline:3px solid var(--navy-800);outline-offset:3px}
 }
 @media(max-width:1279px){
   .mobile-systems{display:grid;grid-template-columns:1fr 1fr;margin:0 0 8px 12px;border-left:1px solid var(--border-strong);padding-left:12px}
