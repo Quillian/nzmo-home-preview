@@ -15,7 +15,43 @@
 
 .gs-selection-note { margin:12px 0 }
 [data-custom-cell] .kd__stage .kd__fig, [data-custom-cell] .kd__tabs, [data-custom-cell] .kd__panes { visibility:hidden }
-#kd-gl15 .kd__fig { background:#35383d }
 #razmery-i-tseny, #compatible-lighting { scroll-margin-top:100px }
 #tipy .gs-catalog .k3__ph { background:#35383d }
 #tipy .gs-catalog .k3__ph img { scale:.92 }
+
+#kd-gl15 .kd__fig:not(.kd__fig--svg) { background:#35383d }
+#kd-gl15 .gl-special { display:none }
+#kd-gl15:has([data-cx][aria-pressed="true"]) .gl-special,
+#kd-gl15:has([data-vo][aria-pressed="true"]) .gl-special { display:block }
+#kd-gl15:has([data-vo][aria-pressed="true"]) :is(.kd__tabs, .kd__panes, .kd__dims, .kd__nav, .kd__cap) { display:none }
+#kd-grilyato-wood .kd__sw { gap:clamp(7px, 2vw, 12px) }
+#kd-gl15 .kd__fig--light .kd__dims text, #kd-grilyato-wood .kd__fig--light .kd__dims text { fill:#1b2d42; stroke:rgba(255,255,255,.85) }
+#kd-gl15 .kd__fig--light .kd__dims line, #kd-grilyato-wood .kd__fig--light .kd__dims line { stroke:#1b2d42 }
+#kd-gl15 .kd__fig--light .kd__dims circle, #kd-grilyato-wood .kd__fig--light .kd__dims circle { fill:#1b2d42 }
+#kd-gl15 .kd__stage:has(.kd__fig--svg:not([hidden])) .kd__badges { display:none }
+@media (max-width: 600px) {
+  #kd-gl15 .kd__chips { gap:5px }
+  #kd-gl15 .kd__chips button { font-size:12px; padding-inline:8px }
+  #kd-gl15 .kd__sw[aria-label="Основные варианты"] {
+    display:grid;
+    grid-template-columns:repeat(8, minmax(0, 1fr));
+    gap:10px 6px;
+    max-width:332px;
+  }
+  #kd-gl15 .kd__sw[aria-label="Основные варианты"] button {
+    width:100%; max-width:34px; height:auto; aspect-ratio:1;
+  }
+  #kd-gl15 .kd__fig--svg { padding:6px 0 28px }
+  #kd-gl15 .kd__fig--svg .kd-dim text { font-size:16px }
+  #kd-gl15 .kd__fig--svg .kd-note { font-size:14px }
+}
+@media (max-width:365px) {
+  #kd-gl15 .kd__sw[aria-label="Основные варианты"] { grid-template-columns:repeat(4, 32px); column-gap:14px }
+  #kd-gl15 .kd__chips { display:grid; grid-template-columns:1fr 1fr }
+}
+@media (max-width:600px) {
+  :is(#kd-gl15, #kd-grilyato-wood) .kd__nav--prev { left:6px }
+  :is(#kd-gl15, #kd-grilyato-wood) .kd__nav--next { right:6px }
+  :is(#kd-gl15, #kd-grilyato-wood) .kd__fig[data-w="m"] :is(img, .kd__dims) { scale:.84 }
+  :is(#kd-gl15, #kd-grilyato-wood) .kd__dims text { font-size:42px }
+}
