@@ -541,8 +541,12 @@
     }
     dlg._previewSelection = () => ({variant: st.v, shade: st.c});
     dlg._restoreDisplay = function (view, tab) { display(view, tab); sync(); };
+    const interiors = dlg.hasAttribute("data-interiors");
+    function showProduct() {
+      if (interiors && st.w.startsWith("r")) st.w = ws[0];
+    }
     function palette(code) {
-      var pick = function (c) { st.co = !c; if (c) st.c = c; sync(); };
+      var pick = function (c) { showProduct(); st.co = !c; if (c) st.c = c; sync(); };
       const request = ++paletteRequest;
       pendingRal = code;
       function open() {
@@ -590,9 +594,11 @@
     function go(d) { st.w = ws[(ws.indexOf(st.w) + d + ws.length) % ws.length]; sync(); }
     function on(el, key) { var x = el.dataset[key]; return x === undefined || x === "*" || x === st[key]; }
     function sync() {
+      var photoCaption;
       dlg.querySelectorAll(".kd__fig").forEach(function (f) {
         var show = on(f, "v") && on(f, "c") && f.dataset.w === st.w;
         f.hidden = !show;
+        if (show && interiors) photoCaption = f.dataset.caption;
         if (show) { var im = f.querySelector("img[data-src]"); if (im) { if (im.dataset.srcset) { im.sizes = im.getAttribute("sizes") || "60vw"; im.srcset = im.dataset.srcset; } im.src = im.dataset.src; im.removeAttribute("data-src"); } }
       });
       dlg.querySelectorAll(".kd__price").forEach(function (e) { e.hidden = e.dataset.v !== (st.vo ? "o" : st.v); });
@@ -611,7 +617,7 @@
         availability.textContent = ordered ? "Под заказ" : stockColor ? "На складе" : "Наличие уточним";
         availability.classList.toggle("is-stock", !ordered && stockColor);
       }
-      var wi = ws.indexOf(st.w), cap = dlg.querySelector("[data-kd-cap]"); if (cap) cap.textContent = wl[wi] || "";
+      var wi = ws.indexOf(st.w), cap = dlg.querySelector("[data-kd-cap]"); if (cap) cap.textContent = photoCaption || wl[wi] || "";
       dlg.querySelectorAll(".kd__dots i").forEach(function (d, k) { d.classList.toggle("is-on", k === wi); });
       calc();
       dlg.querySelectorAll(".kd__tabs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.t === st.t); });
@@ -633,6 +639,8 @@
       if (!b) return;
       if (b.hasAttribute("data-kd-close")) { dlg.close(); return; }
       if (b.hasAttribute("data-kd-more")) { info.scrollBy({ top: info.clientHeight * 0.7, behavior: "smooth" }); return; }
+      if (b.closest(".kd__sw") && !b.hasAttribute("data-co")) showProduct();
+      if (b.closest(".kd__chips") && (dlg.id !== "kd-grilyato-classic" || b.hasAttribute("data-vo"))) showProduct();
       if (b.closest(".kd__chips")) { st.vo = b.hasAttribute("data-vo"); if (!st.vo) st.v = b.dataset.v; }
       else if (b.hasAttribute("data-co")) {   // палитра RAL (ral.js): файл грузим при первом нажатии
         palette();

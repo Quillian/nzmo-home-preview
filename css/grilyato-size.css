@@ -63,3 +63,9 @@
   #kd-grilyato-wood .kd__fig[data-w="m"] :is(img, .kd__dims) { width:calc(100% - 88px) }
   :is(#kd-gl15, #kd-grilyato-wood) .kd__dims text { font-size:42px }
 }
+
+.kd[data-interiors] .kd__fig--ph:not([hidden]) ~ .kd__cap {
+  padding-top: 40px;
+  background: linear-gradient(transparent, rgba(10, 19, 30, .62) 58%, rgba(10, 19, 30, .78));
+}
+.kd[data-interiors] .kd__dots {flex-shrink: 0}
