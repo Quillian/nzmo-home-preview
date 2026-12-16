@@ -32,8 +32,7 @@
       const ask = card.querySelector('[data-menu-question]');
       ask.dataset.enquiryTopic = section ? 'Консультация · ' + section : 'Помощь с выбором продукции';
     }
-    setChat(window.NzmoChat);
-    window.addEventListener('nzmo:chat-ready', event => setChat(event.detail || window.NzmoChat));
+    window.addEventListener('nzmo:chat-ready', event => setChat(event.detail));
     window.addEventListener('nzmo:chat-unavailable', () => setChat(null));
     menu.addEventListener('click', event => {
       const ask = event.target.closest('[data-menu-question]');
@@ -42,7 +41,9 @@
         const opened = chat.open();
         if (opened === false) { setChat(null); return; }
         event.preventDefault();
-        if (opened?.then) Promise.resolve(opened).catch(() => {
+        if (opened?.then) Promise.resolve(opened).then(result => {
+          if (result === false) throw Error('Chat unavailable');
+        }).catch(() => {
           setChat(null);
           if (!document.querySelector('dialog[open]')) ask.click();
         });

@@ -13,10 +13,31 @@
   status.setAttribute('role', 'status');
   document.body.append(button, status);
 
-  let loader, timeout, requested = false;
+  let loader, timeout, requested = false, widget, menuRequest;
+  // Both entry points share a single loader, including when chat starts on demand.
+  const chat = {
+    open() {
+      if (widget) return widget.open();
+      if (!menuRequest) {
+        const promise = new Promise((resolve, reject) => { menuRequest = {resolve, reject}; });
+        menuRequest.promise = promise;
+        button.click();
+        return promise;
+      }
+      return menuRequest.promise;
+    }
+  };
+  function announce() {
+    window.dispatchEvent(new CustomEvent('nzmo:chat-ready', {detail: chat}));
+  }
   function unavailable() {
     button.disabled = false;
-    if (requested) status.textContent = 'Чат не загрузился. Попробуйте ещё раз или позвоните нам.';
+    window.dispatchEvent(new Event('nzmo:chat-unavailable'));
+    if (menuRequest) {
+      status.textContent = '';
+      menuRequest.reject(new Error('Chat unavailable'));
+      menuRequest = null;
+    } else if (requested) status.textContent = 'Чат не загрузился. Попробуйте ещё раз или позвоните нам.';
     requested = false;
   }
 
@@ -35,11 +56,16 @@
   }
 
   window.addEventListener('onBitrixLiveChat', function (event) {
-    const widget = event.detail.widget;
+    widget = event.detail.widget;
+    announce();
     clearTimeout(timeout);
     button.remove();
     status.remove();
-    if (requested && !document.querySelector('dialog[open]')) widget.open();
+    if (requested && !document.querySelector('dialog[open]')) {
+      if (menuRequest) menuRequest.resolve(Promise.resolve().then(() => widget.open()));
+      else widget.open();
+    } else menuRequest?.resolve();
+    menuRequest = null;
   }, {once: true});
 
   button.addEventListener('click', function () {
@@ -50,6 +76,7 @@
     load();
   });
 
+  announce();
   if (window.nzmoConsent) load();
   else document.addEventListener('nzmo:consent', load, {once: true});
 })();

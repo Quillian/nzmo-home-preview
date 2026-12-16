@@ -952,6 +952,10 @@ test('product menu opens a question with the selected category', async ({page}) 
     await expect(pane).toBeVisible();
     await expect(pane.locator('.menu-card')).toHaveCount(count);
     await expect(pane.getByRole('link',{name:'Позвонить'})).toHaveAttribute('href','tel:+73832349152');
+    if (key === 'potolki') {
+      await expect(pane.getByRole('button',{name:'Написать в чат'})).toBeVisible();
+      await page.evaluate(() => window.dispatchEvent(new Event('nzmo:chat-unavailable')));
+    }
     await pane.getByRole('button',{name:'Задать вопрос'}).click();
     const dialog = page.locator('dialog[open]');
     await expect(dialog.locator('form')).toHaveAttribute('data-lead','question');
@@ -971,20 +975,22 @@ test('mobile consultation uses live chat only when available and falls back to t
     await page.locator('.nav__prod').click();
   }
   await openMenu();
-  await expect(page.getByRole('button',{name:'Задать вопрос',exact:true})).toHaveCount(1);
-  await page.evaluate(() => {
-    window.dispatchEvent(new CustomEvent('nzmo:chat-ready',{detail:{
+  const chatButton = page.getByRole('button',{name:'Написать в чат'});
+  await expect(chatButton).toHaveCount(1);
+  await page.route('https://crm.nzmo.ru/**', route => route.fulfill({
+    contentType:'application/javascript',
+    body:`window.dispatchEvent(new CustomEvent('onBitrixLiveChat', {detail:{widget:{
       open() {
         if (document.body.dataset.chatOpened) throw Error('offline');
         document.body.dataset.chatOpened = 'yes';
       }
-    }}));
-  });
-  await page.getByRole('button',{name:'Написать в чат'}).click();
+    }}}));`
+  }));
+  await chatButton.click();
   await expect(page.locator('body')).toHaveAttribute('data-chat-opened','yes');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
   await openMenu();
-  await page.getByRole('button',{name:'Написать в чат'}).click();
+  await chatButton.click();
   await expect(page.getByRole('dialog',{name:'Задать вопрос'})).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.burger')).toBeFocused();
