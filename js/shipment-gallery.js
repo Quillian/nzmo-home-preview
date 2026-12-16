@@ -52,7 +52,7 @@
       cancelAnimationFrame(frame);
       lastTime = undefined;
       toggle.dataset.play = playing ? 'on' : 'off';
-      toggle.title = playing ? 'Приостановить показ' : 'Включить автопоказ';
+      toggle.title = playing ? 'Приостановить показ' : (reviews ? 'Продолжить показ отзывов' : 'Включить автопоказ');
       toggle.setAttribute('aria-label', toggle.title);
       const reading = reviews && (strip.matches(':focus-visible') || !!strip.querySelector(':focus-visible'));
       if (playing && inView && !dragging && !reading && !document.hidden) frame = requestAnimationFrame(tick);

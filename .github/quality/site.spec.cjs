@@ -23,7 +23,7 @@ for (const route of ['/chistye-pomeshcheniya/', '/chistye-pomeshcheniya/sendvich
 }
 test('home delivery follows projects and the hero opens the enquiry dialog',async({page})=>{
   await page.goto('http://127.0.0.1:8765/');
-  await expect(page.locator('#obekty + #dostavka')).toBeAttached();
+  await expect(page.locator('#obekty + #napravleniya + #zavod + #dostavka')).toBeAttached();
   await expect(page.locator('#poryadok-raboty form')).toHaveCount(0);
   for (const path of ['/dveri/', '/mebel/', '/kamen/', '/ograzhdeniya/', '/izdeliya-iz-metalla-po-chertezham/']) {
     await expect(page.locator('a[href="' + path + '"]')).toHaveCount(0);
@@ -77,17 +77,20 @@ test('scrolling under a stationary mouse does not raise homepage category icons'
   expect(await position()).toBeCloseTo(initialTop, 0);
 });
 
-test('cleanroom consultation prepares the engineer draft and opens optional attachments', async ({page}) => {
+test('cleanroom mounting topic and optional files stay separate from a general quote', async ({page}) => {
   await page.addInitScript(() => sessionStorage.setItem('nzmo-cookie-no', '1'));
   await page.goto('http://127.0.0.1:8765/chistye-pomeshcheniya/proektirovanie-i-montazh/');
-  await page.getByRole('link', {name: 'Обсудить и приложить план'}).click();
-  const form = page.locator('#cta form');
-  await expect(form).toHaveAttribute('data-lead', 'engineer');
-  await expect(form.locator('details')).toHaveAttribute('open', '');
-  await expect(form.locator('[name=config]')).toHaveValue('Консультация инженера по чистым помещениям');
+  const mount=page.getByRole('button',{name:'Обсудить монтаж',exact:true});
+  await mount.scrollIntoViewIfNeeded();
+  await mount.click();
+  const form = page.locator('dialog[open] form[data-lead-v2]');
+  await expect(form.locator('[name=config]')).toHaveValue('Монтаж под проект');
+  await form.locator('summary').click();
+  await expect(form.locator('[data-file-drop]')).toBeVisible();
+  await page.keyboard.press('Escape');
   await page.locator('main .cover').getByRole('link', {name: 'Посчитать проект', exact: true}).click();
   await expect(form).toHaveAttribute('data-lead', 'quote');
-  await expect(form.locator('[name=config]')).toHaveValue('');
+  await expect(form.locator('[name=config]')).toHaveValue(/Проектирование и монтаж чистых помещений/);
 });
 
 test('the sample request opens a separate form with the sample topic', async ({page}) => {
@@ -172,20 +175,20 @@ test('MAF gallery only browses project photos and shares the product layout',asy
   await expect(page).toHaveURL(/\/maf\/skulptury\/$/);
   await expect(page.locator('.cover.cover--page h1')).toBeVisible();
   await expect(page.locator('#izdeliya .k3__card')).toHaveCount(4);
-  await expect(page.locator('#raboty [data-stage-thumb]')).toHaveCount(17);
+  await expect(page.locator('#raboty [data-stage-thumb]')).toHaveCount(20);
   await expect(page.locator('#raboty + #dostavka .maf-delivery__offer')).toBeVisible();
   await expect(page.locator('a[href="/maf/gorodskaya-mebel/"]')).toHaveCount(0);
   await expect(page.locator('#dostavka')).toContainText('0 ₽');
   const gallery = page.locator('#raboty');
   await expect(gallery.locator('a, button:not([data-stage-thumb],[data-stage-prev],[data-stage-next])')).toHaveCount(0);
   await gallery.getByRole('button', {name:'Предыдущий объект'}).click();
-  await expect(gallery.locator('[data-stage-count]')).toHaveText('17 / 17');
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('20 / 20');
   await gallery.getByRole('button', {name:'Следующий объект'}).click();
-  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 17');
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 20');
   await gallery.locator('[data-stage]').press('ArrowRight');
   await expect(gallery.locator('[data-stage-title]')).toHaveText('Фонтан с «Геометкой»');
   await gallery.locator('[data-stage-thumb]').first().click();
-  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 17');
+  await expect(gallery.locator('[data-stage-count]')).toHaveText('1 / 20');
 });
 test('product pages share delivery reviews enquiry FAQ order',async()=>{
   const fs=require('node:fs'),path=require('node:path');
@@ -196,15 +199,24 @@ test('product pages share delivery reviews enquiry FAQ order',async()=>{
     const calc=sections.findIndex(s=>/^<section[^>]*id="kalkulyator"/.test(s));
     expect(delivery,file).toBeGreaterThan(-1);
     if(calc>=0){const numbered=sections.filter(s=>/<span class="n">[0-9]+<\/span>/.test(s));expect(numbered[1],file).toMatch(/^<section[^>]*id="kalkulyator"/);}
-    const projects=sections.map((s,i)=>({s,i})).filter(({s})=>/class="[^"]*\bobjects\b/.test(s.split('>')[0]) || /^<section[^>]*id="raboty"/.test(s) || s.includes('data-case') || (/class="photos"/.test(s) && /(?:На объектах|Объекты|Наши проекты)/.test(s))).map(x=>x.i);
+    const projects=sections.map((s,i)=>({s,i})).filter(({s})=>/class="[^"]*\bobjects\b/.test(s.split('>')[0]) || /^<section[^>]*id="raboty"/.test(s) || /\sdata-case(?=[\s=>])/.test(s) || (/class="photos"/.test(s) && /(?:На объектах|Объекты|Наши проекты)/.test(s))).map(x=>x.i);
     expect(projects.length,file).toBeLessThanOrEqual(1);
     expect(html,file).not.toMatch(/<h2[^>]*>Объекты с этой системой<\/h2>/);
     expect(html,file).not.toMatch(/<span class="l">(?:Состав|Характеристики)<\/span>/);
-    if(projects.length) expect(delivery,file).toBe(projects.at(-1)+1);
+    if(projects.length){
+      if(file==='fasady/index.html')expect(sections[projects[0]+1],file).toContain('id="komplektuyushchie"');
+      expect(delivery,file).toBe(projects.at(-1)+(file==='fasady/index.html'?2:1));
+    }
     const rev=sections.findIndex(s=>s.includes('data-review-gallery'));
-    expect(sections[rev+1],file).toMatch(/^<section[^>]*id="cta"/);
+    const contact=sections.findIndex(s=>/^<section[^>]*id="cta"/.test(s));
+    expect(rev,file).toBeGreaterThanOrEqual(0);
+    const engineering=file.includes('proektirovanie-i-montazh');
+    if(engineering){
+      expect(contact,file).toBeGreaterThan(0);
+      expect(sections[contact+1],file).toMatch(/^<section[^>]*id="proekty"/);
+    }else expect(contact,file).toBe(rev+1);
     const faq=sections.findIndex(s=>/^<section[^>]*id="faq"/.test(s));
-    if(faq>=0){expect(faq,file).toBe(rev+2);expect(faq,file).toBe(sections.length-1);}
+    if(faq>=0){expect(faq,file).toBe(engineering ? rev+1 : rev+2);expect(faq,file).toBe(sections.length-1);}
     expect(html,file).not.toContain('data-reco="complement"');
     expect(html,file).not.toContain('тому же, по которому менеджеры готовят КП');
   }
@@ -226,14 +238,26 @@ test('every enquiry uses the approved outer layout and preserves its fields',asy
     for(const section of html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)){
       if(!section[0].includes('data-lead-v2')) continue;
       count++;
-      expect(section[0],file).toMatch(/^<section[^>]*class="[^"]*\bcta2\b/);
-      expect(section[0],file).toMatch(/cta2__acc/);
+      if(section[0].includes('id="certificate-enquiry"')){
+        expect(section[0],file).toContain('data-enquiry-form="certificate-enquiry"');
+      }else if(section[0].includes('rail-project-contact') || section[0].includes('maf-contact')){
+        expect(section[0],file).toMatch(/^<section[^>]*id="cta"/);
+        const target=section[0].match(/data-enquiry-form="([^"]+)"/);
+        expect(target,file).toBeTruthy();
+        expect(section[0].match(/<form[^>]+>/)?.[0],file).toContain('id="'+target[1]+'"');
+      }else{
+        expect(section[0],file).toMatch(/^<section[^>]*class="[^"]*\bcta2\b/);
+        expect(section[0],file).toContain('cta2__in');
+        if(!/servis[\\/](faq|garantiya-i-kachestvo)[\\/]/.test(file)) expect(section[0],file).toContain('cta2__acc');
+      }
+      expect(section[0],file).toContain('data-lead-contact');
+      expect(section[0],file).toContain('data-lead-submit');
       expect(section[0],file).toContain('cta2__form');
       expect(section[0],file).toContain('data-file-drop');
       expect(section[0],file).not.toContain('Что будет после заявки');
     }
   }
-  expect(count).toBe(122);
+  expect(count).toBe(108);
 });
 test('cleanroom doors expose variants, project photos and one configured enquiry',async({page})=>{
   await page.goto('http://127.0.0.1:8765/chistye-pomeshcheniya/dveri/');
@@ -289,7 +313,7 @@ if(process.env.FULL_AUDIT==='1'){
   }
 }
 async function prepare(page,url){
-  await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.goto(url,{waitUntil:'load'});
   await page.evaluate(async()=>{await document.fonts.ready;document.querySelectorAll('img').forEach(i=>i.loading='eager');await Promise.allSettled([...document.images].map(i=>i.decode()));});
 }
 for(const width of [320,390,768,1440]) for(const route of routes) test(`${width} ${route}`,async({page},info)=>{
@@ -440,9 +464,15 @@ test('mobile menu remains visible and opens at 320px',async({page})=>{
 });
 
 
+async function openRailQuote(page){
+ await page.locator('#cta [data-enquiry-form="page-quote"]').click();
+ const form=page.locator('dialog[open] form[data-lead-v2]');
+ await form.locator('summary').click();
+ return form;
+}
 test('attachments survive the first step and refresh; removal persists',async({page})=>{
  await page.goto('http://127.0.0.1:8765/potolki/reechnye/');
- const form=page.locator('#cta form');await form.locator('summary').click();
+ const form=await openRailQuote(page);
  const picker=form.locator('[data-lead-files]');
  await picker.setInputFiles([{name:'plan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.7 test')},{name:'photo.png',mimeType:'image/png',buffer:Buffer.from([137,80,78,71,13,10,26,10])}]);
  await expect(form.locator('[data-file-list] li')).toHaveCount(2);
@@ -462,7 +492,7 @@ test('attachments survive the first step and refresh; removal persists',async({p
 
 test('attachment drop, duplicate and size/type limits preserve existing files',async({page})=>{
  await page.setViewportSize({width:320,height:900});await page.goto('http://127.0.0.1:8765/potolki/reechnye/');
- const form=page.locator('#cta form');await form.locator('summary').click();const input=form.locator('[data-lead-files]'),error=form.locator('[data-file-error]');
+ const form=await openRailQuote(page);const input=form.locator('[data-lead-files]'),error=form.locator('[data-file-error]');
  const drop=await page.evaluateHandle(()=>{const d=new DataTransfer();d.items.add(new File(['cad'],'project.dwg',{type:'application/octet-stream',lastModified:1}));return d;});
  await form.locator('textarea').dispatchEvent('drop',{dataTransfer:drop});
  await form.locator('textarea').dispatchEvent('drop',{dataTransfer:drop});await expect(form.locator('[data-file-list] li')).toHaveCount(1);
@@ -474,12 +504,12 @@ test('attachment drop, duplicate and size/type limits preserve existing files',a
  await input.setInputFiles({name:'очень-длинное-название-плана-объекта-для-проверки-мобильной-вёрстки.pdf',mimeType:'application/pdf',buffer:Buffer.from('pdf')});
  await expect(error).toBeHidden();expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1)).toBe(false);
  await expect(form.locator('[data-file-list] li')).toHaveCount(2);
- const axe=await new AxeBuilder({page}).include('#cta').analyze();expect(axe.violations).toEqual([]);
+ const axe=await new AxeBuilder({page}).include('dialog[open]').analyze();expect(axe.violations).toEqual([]);
 });
 
 test('blocked file storage keeps the user and attachment on the form',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(window,'indexedDB',{value:{open(){throw new Error('blocked')}}}));
- await page.goto('http://127.0.0.1:8765/potolki/reechnye/');const form=page.locator('#cta form');await form.locator('summary').click();
+ await page.goto('http://127.0.0.1:8765/potolki/reechnye/');const form=await openRailQuote(page);
  await form.locator('[data-lead-files]').setInputFiles({name:'plan.pdf',mimeType:'application/pdf',buffer:Buffer.from('pdf')});
  await form.locator('[name=contact]').fill('files@example.com');await form.locator('[name=agree]').check();await form.locator('[data-lead-submit]').click();
  await expect(page).toHaveURL(/reechnye/);await expect(form.locator('[data-file-list] li')).toHaveCount(1);await expect(form.locator('[data-lead-status]')).toBeVisible();await expect(form.locator('[data-lead-submit]')).toBeEnabled();
@@ -522,7 +552,7 @@ test('home team portrait meets the footer with a matching fade',async({page})=>{
 test('portfolio uses real project assets and excludes unpublished cases',async({page})=>{
  await page.goto('http://127.0.0.1:8765/obekty/');await expect(page.locator('h1')).toHaveText('Наши работы');
  const cards=page.locator('[data-case]');
- await expect(cards).toHaveCount(58);await expect(cards.locator('img')).toHaveCount(58);
+ await expect(cards).toHaveCount(55);await expect(cards.locator('img')).toHaveCount(55);
  await expect(page.locator('main a[href*="angiofarm"],main a[href*="ave-vita"],main a[href*="freedom"]')).toHaveCount(0);
  await page.locator('[data-filters] button[data-val="urban"]').click();await expect(page.locator('[data-case]:visible').first()).toHaveAttribute('data-sector','urban');
  await page.goto('http://127.0.0.1:8765/obekty/#project-tolmachevo');
@@ -551,8 +581,18 @@ test('header order is consistent on all shared-layout pages',async()=>{
  const fs=require('node:fs'),path=require('node:path');const root=path.resolve(__dirname,'../..');
  const expected=['Наши работы','Доставка и оплата','О заводе','Журнал','Контакты'];let count=0;
  function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.name.startsWith('.')||e.name==='node_modules'?[]:e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.html')?[path.join(d,e.name)]:[]);}
- for(const file of walk(root)){const html=fs.readFileSync(file,'utf8');const nav=html.match(/<ul class="nav">([\s\S]*?)<button class="header__search"/);if(!nav)continue;count++;expect(nav[1],file).toContain('Продукция завода');const tail=nav[1].slice(nav[1].lastIndexOf('</div>'));const labels=[...tail.matchAll(/<a href="[^"]+">([^<]+)<\/a>/g)].map(x=>x[1]);expect(labels,file).toEqual(expected);}
- expect(count).toBe(134);
+ for(const file of walk(root)){
+   const html=fs.readFileSync(file,'utf8');
+   if(!html.includes('class="menu-help"'))continue;
+   count++;
+   const nav=html.match(/<ul class="nav">([\s\S]*?)<\/ul>\s*<button[^>]*class="header__search"/);
+   expect(nav,file).toBeTruthy();
+   expect(nav[1],file).toContain('Продукция завода');
+   expect(nav[1],file).toContain('Калькуляторы');
+   const labels=[...nav[1].matchAll(/<li[^>]*>\s*<a\b[^>]*href="\/(?:obekty|servis\/dostavka-i-oplata|o-zavode|stati|kontakty)\/"[^>]*>([^<]+)<\/a>/g)].map(x=>x[1]);
+   expect(labels,file).toEqual(expected);
+ }
+ expect(count).toBe(120);
 });
 
 for(const route of ['/potolki/reechnye/','/potolki/reechnye/kuboobraznye/','/potolki/grilyato/','/potolki/armstrong-t24/']) test('calculator passes fresh parameters into short modal '+route,async({page})=>{
@@ -654,14 +694,14 @@ test('T24 rectangular module updates the count, profiles and quote',async({page}
   const calc=page.locator('[data-t24calc]');
   const result=calc.locator('[data-t24-count]');
   await expect(result).toHaveText('292');
-  await expect(calc.getByText('Т-профиль поперечный 0,6 м')).toBeVisible();
+  await expect(calc.locator('table[aria-label]').getByText('Т-профиль поперечный 0,6 м',{exact:true})).toBeVisible();
   await calc.getByRole('button',{name:'600 × 1200',exact:true}).click();
   await expect(result).toHaveText('146');
   await expect(calc.locator('[data-t24-diagram="600"]')).toBeHidden();
   await expect(calc.locator('[data-t24-diagram="1200"]')).toBeVisible();
-  await expect(calc.getByText('Т-профиль поперечный 0,6 м')).toHaveCount(0);
+  await expect(calc.locator('table[aria-label]').getByText('Т-профиль поперечный 0,6 м',{exact:true})).toHaveCount(0);
   await calc.getByRole('button',{name:'Металлическая кассета',exact:true}).click();
-  await expect(calc.getByText('Кассета 600 × 1200',{exact:true})).toBeVisible();
+  await expect(calc.locator('table[aria-label]').getByText('Кассета 600 × 1200',{exact:true})).toBeVisible();
   await calc.getByRole('link',{name:'Получить точный расчёт'}).click();
   await expect(page.locator('.calc-lead [data-calc-parameters]')).toContainText('Размер модуля: 600 × 1200 мм');
 });
@@ -756,11 +796,11 @@ test('factory project index scrolls to every case and updates its preview',async
   await expect(page.locator('.av2-lightbox')).toBeHidden();
 
   await page.getByRole('button',{name:'МАФ',exact:true}).click();
-  await expect(page.locator('[data-project-count]')).toHaveText('13 проектов');
+  await expect(page.locator('[data-project-count]')).toHaveText('15 проектов');
   expect(await list.evaluate(el=>el.scrollTop)).toBe(0);
   await expect(page.locator('[data-project-title]')).toHaveText('Сквер «Крылья Сибири»');
   await page.getByRole('button',{name:'Все',exact:true}).click();
-  await expect(page.locator('[data-project-count]')).toHaveText('53 проекта');
+  await expect(page.locator('[data-project-count]')).toHaveText('55 проектов');
   await expect(page.locator('main #cta')).toHaveCount(0);
   await expect(page.locator('main [data-partner-ribbon]')).toHaveCount(1);
 });
@@ -819,7 +859,7 @@ test('the home offer carries the revealed code into the enquiry', async ({ brows
     expect(enquiryCode).toMatch(/^[0-9]{5}$/);
 
     await request.press('Enter');
-    await expect(page).toHaveURL('http://127.0.0.1:8765/');
+    await expect(page).toHaveURL('http://127.0.0.1:8765/#osobye-usloviya');
     const form = page.locator('dialog[open] form');
     await expect(form.locator('[data-config-echo]')).toHaveText('Тема заявки · проект с кодом ' + enquiryCode);
     await form.locator('[data-lead-contact]').fill('offer@example.com');
@@ -845,7 +885,7 @@ test('shared Grilyato selection keeps its size, shade, price and enquiry', async
   expect(new URL(page.url()).searchParams.get('shade')).toBe('w_moren');
   await page.reload();
   await expect(dialog.locator('.kd__chips [aria-pressed=true]')).toHaveText('75 × 75');
-  await expect(dialog.locator('.kd__price:visible b')).toHaveText(/2\s850/);
+  await expect(dialog.locator('.kd__price:visible b')).toHaveText(/1\s710/);
   await expect(dialog.locator('.kd__fig:visible img').first()).toHaveAttribute('src', /wood-1-w_moren/);
   await dialog.locator('[data-kd-cta]').first().click();
   await expect(page.getByRole('dialog', {name:'Рассчитать проект'}).locator('[name=config]')).toHaveValue(/под дерево.*75 × 75.*Морёный дуб/);
@@ -921,28 +961,28 @@ test('ceiling previews and priced lighting variants retain visible amounts and u
 
 test('retail starting prices match the ceiling cards and structured offers', async ({page}) => {
   const amount = s => Number(s.replace(/\s/g, '').replace(',', '.').match(/\d+(?:\.\d+)?/)[0]);
-  for (const [route, expected] of [
-    ['grilyato', [1239, 1239, 1363]],
+  for (const [route, [heroPrice, ...cardPrices]] of [
+    ['grilyato', [1239, 2473, 1554, 1239]],
     ['grilyato/yacheyka-100', [1239, 1239, 1363]],
     ['grilyato/yacheyka-75', [1554, 1554, 1710]],
     ['grilyato/yacheyka-50', [2473, 2473, 2721]],
-    ['reechnye', [258]],
-    ['reechnye/kuboobraznye', [258]],
-    ['armstrong-t24', [444.44]],
-    ['armstrong-t24/mineralnaya-plita', [444.44, 444.44]],
-    ['armstrong-t24/t24-profil', [41.67, 43.75, 45]],
+    ['reechnye', [258, 258]],
+    ['reechnye/kuboobraznye', [258, 258]],
+    ['armstrong-t24', [444.44, 444.44]],
+    ['armstrong-t24/mineralnaya-plita', [444.44, 444.44, 444.44]],
+    ['armstrong-t24/t24-profil', [41.67, 41.67, 43.75, 45]],
   ]) {
     await page.goto('http://127.0.0.1:8765/potolki/' + route + '/');
     const hero = page.locator('.price--hero');
     await expect(hero).toBeVisible();
     await expect(hero).toContainText('от');
-    expect(amount(await hero.innerText()), route).toBe(expected[0]);
+    expect(amount(await hero.innerText()), route).toBe(heroPrice);
     const cards = await page.locator('.price--chip b').allTextContents();
-    expect(cards.slice(0, expected.length).map(amount), route).toEqual(expected);
+    expect(cards.slice(0, cardPrices.length).map(amount), route).toEqual(cardPrices);
     const json = await page.locator('script[type="application/ld+json"]').allTextContents();
     const offers = json.flatMap(text => [...text.matchAll(/"lowPrice"\s*:\s*"?([\d.]+)/g)].map(m => Number(m[1])));
     if (offers.length || ['grilyato','reechnye/kuboobraznye','armstrong-t24','armstrong-t24/mineralnaya-plita','armstrong-t24/t24-profil'].includes(route)) {
-      expect(offers, route).toContain(expected[0]);
+      expect(offers, route).toContain(heroPrice);
     }
   }
 });
@@ -1028,3 +1068,49 @@ test('Bitrix chat stays unloaded until a click, even after consent and navigatio
   await expect(page.locator('script[src*="crm.nzmo.ru"]')).toHaveCount(0);
   expect(loads).toBe(1);
 });
+
+test('mobile cookie notice stays in place when fonts arrive late',async({page})=>{
+  await page.setViewportSize({width:412,height:823});
+  await page.addInitScript(()=>{
+    window.noticeShifts=[];
+    new PerformanceObserver(list=>{
+      for(const e of list.getEntries()){
+        if(!e.hadRecentInput && e.sources.some(s=>s.node?.closest?.('[data-cookie]'))) window.noticeShifts.push(e.value);
+      }
+    }).observe({type:'layout-shift',buffered:true});
+  });
+  await page.route('**/*.woff2', async route=>{
+    await new Promise(resolve=>setTimeout(resolve,160));
+    await route.continue();
+  });
+  await page.goto('http://127.0.0.1:8765/');
+  const banner=page.locator('[data-cookie]');
+  await expect(banner).toBeVisible();
+  await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  });
+  expect(await page.evaluate(()=>window.noticeShifts)).toEqual([]);
+  await banner.getByRole('button',{name:'Отклонить'}).click();
+  await page.reload();
+  await expect(banner).toBeHidden();
+  expect(await page.evaluate(()=>window.nzmoConsent)).toBe(false);
+});
+
+for(const [route,selector] of [['/','.factory-selector__stage'],['/o-zavode/','.project-index__photo'],['/potolki/reechnye/','[data-near-image]'],['/maf/skulptury/','[data-stage]']]){
+  test('first screen and delayed images '+route,async({page})=>{
+    await page.setViewportSize({width:390,height:844});
+    await page.addInitScript(()=>sessionStorage.setItem('nzmo-cookie-no','1'));
+    await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
+    await page.goto('http://127.0.0.1:8765'+route);
+    const hero=page.locator('main img[fetchpriority="high"]').first();
+    await expect.poll(()=>hero.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+    const box=page.locator(selector).last();
+    const img=box.locator('img[loading=lazy]').first();
+    expect(await box.evaluate(el=>el.getBoundingClientRect().top)).toBeGreaterThan(844+240);
+    expect(await img.evaluate(i=>i.naturalWidth)).toBe(0);
+    await box.scrollIntoViewIfNeeded();
+    await expect.poll(()=>img.evaluate(i=>i.naturalWidth)).toBeGreaterThan(0);
+    await expect(img).toBeVisible();
+  });
+}

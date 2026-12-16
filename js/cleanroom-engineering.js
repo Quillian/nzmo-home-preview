@@ -102,6 +102,7 @@ function showDrawing() {
     button.setAttribute('aria-label', 'Увеличить чертёж. ' + image.alt);
     const label = document.createElement('span');
     label.append(scope.querySelector('.enlarge svg').cloneNode(true), image.alt);
+    image.setAttribute('aria-hidden', 'true'); // Button and caption already name the drawing.
     button.append(image, label);
     button.addEventListener('click', () => openPreview(images, i));
     return button;

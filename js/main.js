@@ -12,7 +12,7 @@
         near.unobserve(entry.target);
       }
     }, {rootMargin: '240px 0px'});
-    document.querySelectorAll('[data-stage], [data-stage-strip], .dg4__ph, .maf-photo').forEach(box => near.observe(box));
+    document.querySelectorAll('[data-stage], [data-stage-strip], .dg4__ph, .maf-photo, [data-near-image]').forEach(box => near.observe(box));
     window.nzmoGalleryReady = true;
   }
 
@@ -441,7 +441,15 @@
   try { window.nzmoConsent = Date.now() - (+localStorage.getItem("nzmo-cookie") || 0) < YEAR; } catch (e) {}
   if (ck) {
     var declined = false; try { declined = !!sessionStorage.getItem("nzmo-cookie-no"); } catch (e) {}
-    if (!window.nzmoConsent && !declined) ck.hidden = false;
+    if (!window.nzmoConsent && !declined) {
+      // Place the fixed notice after the first layout with the text font.
+      // A stalled font must never prevent the consent choice.
+      const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+      const limit = new Promise(resolve => setTimeout(resolve, 250));
+      Promise.race([ready, limit]).then(() => requestAnimationFrame(() => {
+        ck.hidden = false;
+      }));
+    }
     ck.querySelector("[data-cookie-ok]").addEventListener("click", function () {
       try { localStorage.setItem("nzmo-cookie", String(Date.now())); } catch (e) {}
       ck.hidden = true; window.nzmoConsent = true;
