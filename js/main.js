@@ -102,7 +102,7 @@
         const section = request.closest("[data-mega]").querySelector(".mega2__nav a.is-active span");
         request.dataset.enquiryTopic = section.textContent.trim();
       }
-      if (e.target.closest(".calc-menu__links a, .mega2 a, .mega2 .menu-samples")) {
+      if (e.target.closest(".calc-menu__links a, .mega2 a, .mega2 [data-menu-question]")) {
         closeOthers(null);
         header.classList.remove("is-open");
         burger?.setAttribute("aria-expanded", "false");

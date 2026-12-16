@@ -2,6 +2,54 @@
   if (!window.HTMLDialogElement) return;
   const source = '/produktsiya/';
 
+  // One consultation card for the two product grids and the compact menu.
+  const menu = document.querySelector('[data-mega]');
+  if (menu) {
+    const phone = document.querySelector('.header__phone');
+    const compact = document.createElement('div');
+    compact.className = 'menu-help menu-help--compact';
+    menu.append(compact);
+    // The chat integration signals availability only when the widget can open.
+    let chat;
+    function setChat(widget) {
+      chat = typeof widget?.open === 'function' ? widget : null;
+      for (const label of menu.querySelectorAll('[data-menu-question] span')) {
+        label.textContent = chat ? 'Написать в чат' : 'Задать вопрос';
+      }
+    }
+    for (const card of menu.querySelectorAll('.menu-help')) {
+      const section = card.closest('[data-pane]')?.querySelector('.mega2__title')?.textContent.trim();
+      card.innerHTML = `<span class="menu-help__mark" aria-hidden="true"><i></i></span>
+        <strong>Поможем с выбором</strong>
+        <span class="menu-help__hint">Подскажем, что подойдёт для вашего проекта</span>
+        <div class="menu-help__actions">
+          <a data-menu-call><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.6 3H5a2 2 0 0 0-2 2c.6 8.3 7.7 15.4 16 16a2 2 0 0 0 2-2v-2.6a1.5 1.5 0 0 0-1.2-1.5l-3.4-.8a1.7 1.7 0 0 0-1.5.4l-1.5 1.4a15.4 15.4 0 0 1-5.3-5.3l1.4-1.5a1.7 1.7 0 0 0 .4-1.5l-.8-3.4A1.5 1.5 0 0 0 7.6 3Z"/></svg>Позвонить</a>
+          <button type="button" data-menu-question aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-6l-5 3v-3a4 4 0 0 1-3-4V8a4 4 0 0 1 4-4Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Задать вопрос</span></button>
+        </div>`;
+      const call = card.querySelector('[data-menu-call]');
+      call.href = phone.href;
+      call.title = phone.textContent.trim();
+      const ask = card.querySelector('[data-menu-question]');
+      ask.dataset.enquiryTopic = section ? 'Консультация · ' + section : 'Помощь с выбором продукции';
+    }
+    setChat(window.NzmoChat);
+    window.addEventListener('nzmo:chat-ready', event => setChat(event.detail || window.NzmoChat));
+    window.addEventListener('nzmo:chat-unavailable', () => setChat(null));
+    menu.addEventListener('click', event => {
+      const ask = event.target.closest('[data-menu-question]');
+      if (!chat || !ask || event.defaultPrevented) return;
+      try {
+        const opened = chat.open();
+        if (opened === false) { setChat(null); return; }
+        event.preventDefault();
+        if (opened?.then) Promise.resolve(opened).catch(() => {
+          setChat(null);
+          if (!document.querySelector('dialog[open]')) ask.click();
+        });
+      } catch { setChat(null); } // The regular question form handles this click.
+    });
+  }
+
   function registerDialog({selector, titleId, title, beforeOpen, onOpen, afterClose}) {
     const dialog = document.createElement('dialog');
     dialog.className = 'calc-lead project-enquiry';
@@ -20,6 +68,7 @@
       event.preventDefault();
       // The menu closes before the dialog opens, so return to its visible trigger.
       opener = link.closest('.has-mega')?.querySelector('.nav__prod') || link;
+      if (opener !== link && !opener.getClientRects().length) opener = document.querySelector('.burger') || opener;
       if (!dialog.isConnected) document.body.append(dialog);
       heading.textContent = link.hasAttribute('data-kd-cta') ? 'Рассчитать проект' :
         (link.classList.contains('header__cta') ? 'Посчитать проект' : link.dataset.enquiryHeading) || (link.dataset.enquiryForm ? link.textContent.trim() : title);
@@ -104,6 +153,15 @@
       form.dataset.lead = kind;
       const submit = form.querySelector('[data-lead-submit]');
       if (kind === 'sample') submit.dataset.leadAction = submit.textContent = 'Запросить образцы';
+      if (kind === 'question') {
+        submit.dataset.leadAction = submit.textContent = 'Отправить вопрос';
+        const message = form.elements.message;
+        const label = message.closest('label');
+        label.querySelector('span').textContent = 'Ваш вопрос';
+        message.required = true;
+        message.placeholder = 'Что хотите уточнить?';
+        form.querySelector('.lead-preferences').before(label);
+      }
       body.replaceChildren(form);
       form.dispatchEvent(new CustomEvent('nzmo:lead-init', {bubbles: true}));
       if (!form.dataset.leadReady) throw new Error('Form unavailable');
@@ -134,6 +192,7 @@
     });
   }
   registerSharedForm('[data-project-enquiry]', 'Посчитать проект', 'quote');
+  registerSharedForm('[data-menu-question]', 'Задать вопрос', 'question');
   registerSharedForm('[data-enquiry-samples]', 'Запросить образцы и выкраску', 'sample');
 
   const registered = new Set();

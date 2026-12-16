@@ -55,7 +55,9 @@
         if (!match) return;
         for (const link of links) {
           link.href = 'tel:+7' + match.slice(1).join('');
-          link.textContent = '+7 (' + match[1] + ') ' + match[2] + '-' + match[3] + '-' + match[4];
+          const number = '+7 (' + match[1] + ') ' + match[2] + '-' + match[3] + '-' + match[4];
+          if (link.hasAttribute('data-menu-call')) link.title = number;
+          else link.textContent = number;
         }
       };
       window.roistat.registerOnCalltrackingPhoneReceivedCallback(syncPhone);

@@ -941,7 +941,7 @@ test('retail starting prices match the ceiling cards and structured offers', asy
   }
 });
 
-test('product menu requests samples for the selected category', async ({page}) => {
+test('product menu opens a question with the selected category', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('http://127.0.0.1:8765/');
   const trigger = page.locator('.nav__prod');
@@ -951,11 +951,41 @@ test('product menu requests samples for the selected category', async ({page}) =
     const pane = page.locator('.mega2__pane[data-pane="'+key+'"]');
     await expect(pane).toBeVisible();
     await expect(pane.locator('.menu-card')).toHaveCount(count);
-    await pane.getByRole('button',{name:'Запросить образцы'}).click();
+    await expect(pane.getByRole('link',{name:'Позвонить'})).toHaveAttribute('href','tel:+73832349152');
+    await pane.getByRole('button',{name:'Задать вопрос'}).click();
     const dialog = page.locator('dialog[open]');
-    await expect(dialog.locator('form')).toHaveAttribute('data-lead','sample');
-    await expect(dialog.locator('[name=config]')).toHaveValue('Образцы и выкраска · '+topic);
+    await expect(dialog.locator('form')).toHaveAttribute('data-lead','question');
+    await expect(dialog.getByRole('textbox',{name:'Ваш вопрос'})).toBeVisible();
+    await expect(dialog.locator('[name=config]')).toHaveValue('Консультация · '+topic);
     await page.keyboard.press('Escape');
     await expect(trigger).toBeFocused();
   }
+});
+
+test('mobile consultation uses live chat only when available and falls back to the form', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.addInitScript(() => sessionStorage.setItem('nzmo-cookie-no','1'));
+  await page.goto('http://127.0.0.1:8765/');
+  async function openMenu() {
+    await page.locator('.burger').click();
+    await page.locator('.nav__prod').click();
+  }
+  await openMenu();
+  await expect(page.getByRole('button',{name:'Задать вопрос',exact:true})).toHaveCount(1);
+  await page.evaluate(() => {
+    window.dispatchEvent(new CustomEvent('nzmo:chat-ready',{detail:{
+      open() {
+        if (document.body.dataset.chatOpened) throw Error('offline');
+        document.body.dataset.chatOpened = 'yes';
+      }
+    }}));
+  });
+  await page.getByRole('button',{name:'Написать в чат'}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-chat-opened','yes');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await openMenu();
+  await page.getByRole('button',{name:'Написать в чат'}).click();
+  await expect(page.getByRole('dialog',{name:'Задать вопрос'})).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.burger')).toBeFocused();
 });
