@@ -1,22 +1,22 @@
 .cassette-options {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 1.65vw, 32px);
+  grid-template-rows: clamp(168px, 16vw, 288px) auto auto;
+  column-gap: clamp(16px, 1.65vw, 32px);
 }
 .cassette-option {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(340px, 29vw, 460px);
-  padding: clamp(20px, 2vw, 36px);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  padding: 0 clamp(18px, 1.75vw, 32px) clamp(20px, 1.8vw, 32px);
   color: white;
   background: var(--navy-800);
   border-radius: 16px;
 }
-.cassette-option img, .cassette-option::before {
+.cassette-option img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -24,54 +24,58 @@
   object-fit: cover;
   z-index: -2;
 }
+.cassette-option--graphite img {
+  filter: brightness(1.38);
+}
 .cassette-option::before {
   content: "";
+  position: absolute;
+  grid-row-start: 2;
+  inset: -88px 0 0;
   z-index: -1;
-  background: linear-gradient(0deg,rgba(10,24,40,.97),rgba(10,24,40,.8) 29%,rgba(10,24,40,.63) 51%,rgba(10,24,40,.08) 80%,transparent 88%);
+  background: linear-gradient(to top, rgb(8 20 33 / 91%), rgb(8 20 33 / 68%) 39%, rgb(8 20 33 / 19%) 76%, transparent);
 }
 .cassette-option .kinds__tag { top: 18px; left: 18px; }
-.cassette-option h3 {
-  margin: 0;
+.cassette-option h3, .cassette-option p {
   color: inherit;
-  font: 500 clamp(21px,1.78vw,32px)/1.16 var(--font-display);
-  letter-spacing: -.035em;
+  margin: 0;
+  text-shadow: 0 1px 5px rgb(5 15 28 / 50%);
   text-wrap: balance;
 }
-.cassette-option p {
-  margin: 12px 0 22px;
-  font-size: clamp(16px,1.15vw,19px);
-  line-height: 1.38;
-  color: inherit;
-  text-wrap: pretty;
+.cassette-option h3 {
+  grid-row: 2;
+  align-self: end;
+  font: 500 clamp(19px, 1.78vw, 32px)/1.16 var(--font-display);
+  letter-spacing: -.035em;
 }
-.cassette-option__link {
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-color: #ffffff80;
+.cassette-option p {
+  grid-row: 3;
+  margin-top: 8px;
+  font-size: clamp(15px, 1.15vw, 19px);
+  letter-spacing: -.012em;
+  line-height: 1.35;
 }
 .cassette-option:is(:hover,:focus-visible) { color: white; text-decoration: none; }
 .cassette-option:focus-visible { outline: 3px solid var(--petrol-700, #05445e); outline-offset: 4px; }
-.cassette-option:is(:hover,:focus-visible) .cassette-option__link { text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .cassette-option img { transition: transform .45s ease; }
   .cassette-option:hover img { transform: scale(1.035); }
 }
-@media (min-width: 961px) {
-  .cassette-options { grid-template-rows: clamp(130px, 13vw, 230px) auto auto auto; row-gap: 0; }
-  .cassette-option { grid-row: span 4; display: grid; grid-template-rows: subgrid; }
-  .cassette-option h3 { text-shadow: 0 1px 6px #0b192977; grid-row: 2; align-self: end; }
-  .cassette-option p { grid-row: 3; }
-  .cassette-option__link { grid-row: 4; }
+@media (min-width: 961px) and (max-width: 1259px), (max-width: 374px) {
+  .cassette-option p { max-width: 16em; }
 }
 @media (max-width: 960px) {
-  .cassette-options { grid-template-columns: 1fr; gap: 12px; }
-  .cassette-option { min-height: 170px; padding: 18px; border-radius: 12px; }
-  .cassette-option::before { background: linear-gradient(90deg,rgba(11,25,41,.97),rgba(11,25,41,.8) 52%,rgba(11,25,41,.52) 76%,rgba(11,25,41,.08)); }
-  .cassette-option img { object-position: 50% 30%; }
+  .cassette-options { grid-template-columns: 1fr; grid-template-rows: none; gap: 12px; }
+  .cassette-option {
+    grid-row: auto;
+    grid-template-rows: 1fr auto auto;
+    min-height: clamp(178px, 46vw, 230px);
+    padding: 0 16px 16px;
+    border-radius: 12px;
+  }
+  .cassette-option::before { top: -55px; }
+  .cassette-option img { object-position: 50% 25%; }
   .cassette-option h3 { font-size: clamp(18px, 4.7vw, 23px); }
-  .cassette-option p { font-size: 14px; margin: 7px 0 12px; width: min(83%, 330px); }
-  .cassette-option__link { font-size: 14px; }
-  .cassette-option .kinds__tag { inset: auto 14px 14px auto; font-size: 11px; height: 22px; }
+  .cassette-option p { font-size: 14px; margin-top: 5px; letter-spacing: -.02em; }
+  .cassette-option .kinds__tag { top: 12px; left: 14px; font-size: 11px; height: 22px; }
 }
