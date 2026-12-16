@@ -19,12 +19,10 @@
     }
     for (const card of menu.querySelectorAll('.menu-help')) {
       const section = card.closest('[data-pane]')?.querySelector('.mega2__title')?.textContent.trim();
-      card.innerHTML = `<span class="menu-help__mark" aria-hidden="true"><i></i></span>
-        <strong>Поможем с выбором</strong>
-        <span class="menu-help__hint">Подскажем, что подойдёт для вашего проекта</span>
+      card.innerHTML = `<strong>Нужна помощь с\u00a0выбором?</strong>
         <div class="menu-help__actions">
           <a data-menu-call><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.6 3H5a2 2 0 0 0-2 2c.6 8.3 7.7 15.4 16 16a2 2 0 0 0 2-2v-2.6a1.5 1.5 0 0 0-1.2-1.5l-3.4-.8a1.7 1.7 0 0 0-1.5.4l-1.5 1.4a15.4 15.4 0 0 1-5.3-5.3l1.4-1.5a1.7 1.7 0 0 0 .4-1.5l-.8-3.4A1.5 1.5 0 0 0 7.6 3Z"/></svg>Позвонить</a>
-          <button type="button" data-menu-question aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-6l-5 3v-3a4 4 0 0 1-3-4V8a4 4 0 0 1 4-4Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Задать вопрос</span></button>
+          <button type="button" data-menu-question aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4.2-.95L3 21l1.45-4.65A9 9 0 1 1 21 11.5Z"/><path d="M8 11.5h.1m3.85 0h.1m3.85 0h.1"/></svg><span>Задать вопрос</span></button>
         </div>`;
       const call = card.querySelector('[data-menu-call]');
       call.href = phone.href;
