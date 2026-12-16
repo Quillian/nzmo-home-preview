@@ -27,7 +27,12 @@
       return url.href;
     }
 
+    let observer;
     function render() {
+      if (frame.hidden && !backup) checkProvider();
+      observer?.disconnect();
+      frame.hidden = false;
+      frame.loading = "eager";
       const src = backup ? yandexMap(current) : frame.dataset[current];
       const label = {overview:'офис и производство НЗМО', production:'производство НЗМО', office:'офис НЗМО'};
       frame.title = (backup ? 'Яндекс Карты' : '2ГИС') + ' — ' + label[current];
@@ -56,16 +61,30 @@
       render();
     });
 
-    // A cross-origin iframe fires load even on network errors. Check the widget
-    // endpoint independently, without downloading a second copy of the map.
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6500);
-    fetch(frame.dataset.overview, {
-      method:'HEAD', mode:'no-cors', credentials:'omit', signal:controller.signal
-    }).catch(() => {
-      if (manual) return;
-      backup = true;
+    // Start automatically near the map. An explicit location choice wins
+    // even if the observer has a pending callback.
+    function start() {
+      if (!frame.hidden) return;
       render();
-    }).finally(() => clearTimeout(timer));
+    }
+    function checkProvider() {
+      // A cross-origin iframe fires load even on network errors. Check the widget
+      // endpoint independently, without downloading a second copy of the map.
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6500);
+      fetch(frame.dataset.overview, {
+        method:'HEAD', mode:'no-cors', credentials:'omit', signal:controller.signal
+      }).catch(() => {
+        if (manual) return;
+        backup = true;
+        render();
+      }).finally(() => clearTimeout(timer));
+    }
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) start();
+      }, {rootMargin: '320px 0px'});
+      observer.observe(frame.parentElement);
+    } else start();
   });
 })();

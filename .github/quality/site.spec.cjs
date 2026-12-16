@@ -593,6 +593,11 @@ test('contacts are compact and company details remain downloadable',async({page,
 for(const route of ['/kontakty/','/o-zavode/']) test('map loads automatically and switches locations '+route,async({page})=>{
  let requests=0;await page.route('https://widgets.2gis.com/**',async r=>{if(r.request().method()==='GET')requests++;await r.fulfill({status:200,contentType:'text/html',body:'<html lang="ru"><title>Карта для проверки</title><body>2ГИС mock</body></html>'});});
  await page.goto('http://127.0.0.1:8765'+route);const frame=page.locator('#nzmo-map');
+ if(route==='/o-zavode/'){
+  await expect(frame).not.toHaveAttribute('src',/.+/);
+  expect(requests).toBe(0);
+ }
+ await page.locator('.location-stage').scrollIntoViewIfNeeded();
  await expect(frame).toHaveAttribute('loading','eager');
  await expect.poll(()=>requests).toBe(1);
  await expect(frame).toHaveAttribute('src',/widgets\.2gis\.com/);
@@ -613,6 +618,7 @@ for(const route of ['/kontakty/','/o-zavode/']) test('map keeps both addresses w
  await page.route('https://yandex.ru/map-widget/**',r=>r.fulfill({body:'Map'}));
  await page.goto('http://127.0.0.1:8765'+route);
  const frame=page.locator('#nzmo-map');
+ await page.locator('.location-stage').scrollIntoViewIfNeeded();
  await expect(frame).toHaveAttribute('src',/^https:\/\/yandex\.ru\/map-widget\//);
  const markers=new URL(await frame.getAttribute('src')).searchParams.get('pt');
  expect(markers.split('~').map(point=>point.split(',').slice(0,2).join(','))).toEqual(['82.838785,55.005844','82.907333,55.03897']);
@@ -631,7 +637,7 @@ for(const route of ['/kontakty/','/o-zavode/']) test('map keeps both addresses w
 test('slow map never hides the frame or blocks address links',async({page})=>{
  await page.route('https://widgets.2gis.com/**',()=>new Promise(()=>{}));
  await page.goto('http://127.0.0.1:8765/kontakty/',{waitUntil:'domcontentloaded'});
- const frame=page.locator('#nzmo-map');await frame.scrollIntoViewIfNeeded();await expect(frame).toBeVisible();
+ const frame=page.locator('#nzmo-map');await page.locator('.location-stage').scrollIntoViewIfNeeded();await expect(frame).toBeVisible();
  expect(await frame.evaluate(el=>getComputedStyle(el).opacity)).toBe('1');
  await expect(frame).not.toHaveAttribute('aria-hidden','true');await expect(page.locator('.location-intro')).toHaveCount(0);
  await expect(page.locator('.location-card a').first()).toBeVisible();
@@ -639,7 +645,7 @@ test('slow map never hides the frame or blocks address links',async({page})=>{
 test('map works without site JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();let requested=false;
  await page.route('https://widgets.2gis.com/**',async r=>{requested=true;await r.fulfill({body:'Map'});});
- await page.goto('http://127.0.0.1:8765/kontakty/');expect(requested).toBe(true);await expect(page.locator('#nzmo-map')).toBeVisible();
+ await page.goto('http://127.0.0.1:8765/kontakty/');expect(requested).toBe(true);await expect(page.locator('.location-stage iframe[src]')).toBeVisible();
  await expect(page.locator('.location-card a[href*="directions"]')).toHaveCount(2);await context.close();
 });
 

@@ -2,6 +2,31 @@
 (function () {
   "use strict";
 
+  // These frames reserve their size in CSS. Keep the original URLs and native
+  // lazy loading for crawlers and for browsers without IntersectionObserver.
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const box = entry.target;
+        near.unobserve(box);
+        box.querySelectorAll('img[data-nearby]').forEach(img => {
+          img.style.removeProperty('display');
+          img.removeAttribute('data-nearby');
+        });
+      }
+    }, {rootMargin: '320px 0px'});
+    const frames = document.querySelectorAll('[data-stage], [data-stage-strip], .dg4__ph, .maf-photo');
+    const below = Array.from(frames).filter(box => box.getBoundingClientRect().top > innerHeight + 320);
+    below.forEach(box => {
+      box.querySelectorAll('img[loading="lazy"]:not([style])').forEach(img => {
+        img.dataset.nearby = '';
+        img.style.display = 'none';
+      });
+      near.observe(box);
+    });
+  }
+
   // Бургер и мега-меню
   var header = document.querySelector(".header");
   var burger = document.querySelector(".burger");
