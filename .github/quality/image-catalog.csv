@@ -249,7 +249,7 @@ img/ci-evromed-wide-20261112-800.webp,5ca65ae52bf7933aadf080a9657e4aab0889bd98db
 img/ci-klinika-evromed-operacionnaya-1600.webp,139eb54ba53ec2d977b00b05e6c5030c1c10a3970eeb9a00a9fb6e344e4a30e0,90804,0,,,0,0
 img/ci-klinika-evromed-operacionnaya-1920.webp,c1fc5a4a0837d8c6790052aafbb59552fb18d45c74d92d89e259ca7aae5dfe4a,110454,0,,,0,0
 img/ci-klinika-evromed-operacionnaya-2560.webp,c1fc5a4a0837d8c6790052aafbb59552fb18d45c74d92d89e259ca7aae5dfe4a,110454,0,,,0,0
-img/ci-klinika-evromed-operacionnaya-800.webp,d75abe1e7f46ce1d3fff83cbfc68730290a61513ab6c2c2c4f7f175039eb42f3,37788,1,potolki/kassetnye/index.html,"Потолок Clip-in — г. Новосибирск · клиника «Евромед» · Clip-in 600×600, операционная",0,0
+img/ci-klinika-evromed-operacionnaya-800.webp,d75abe1e7f46ce1d3fff83cbfc68730290a61513ab6c2c2c4f7f175039eb42f3,37788,0,,,0,0
 img/ci-klinika-evromed-palata-1400.webp,9b7c6fdf61ecdb7d0ba2266f86b1b244d359dea8cb89641d37ebee761c64d949,47030,0,,,0,0
 img/ci-klinika-evromed-palata-1920.webp,5b15b82f6a05a28220431752b42621401217c8e0243e75493998dcbd9f2bf40c,66242,0,,,0,0
 img/ci-klinika-evromed-palata-2560.webp,5b15b82f6a05a28220431752b42621401217c8e0243e75493998dcbd9f2bf40c,66242,0,,,0,0
@@ -574,16 +574,16 @@ img/gr-normandiya-lift-2560.webp,e2a910d03c8ae55fa0f5b80f022d9e4ba32a6dd881dabe1
 img/gr-normandiya-lift-800.webp,6518ddbe2a9f4b0df4b03115e84b6441058c50b6a9b2d6e4a209bcb6f46378ca,59664,4,potolki/grilyato/index.html | potolki/grilyato/yacheyka-100/index.html | potolki/grilyato/yacheyka-50/index.html | potolki/grilyato/yacheyka-75/index.html,,0,4
 img/grilyato/interiors/grilyato-100x100-holl.webp,2ebb87dafd56ffbc7577f5013174f0b37314ec66ec427fed927818b5bbe0e99f,579772,1,k3d/grilyato-classic.html,Белый потолок Грильято 100×100 мм над стойкой ресепшен,0,0
 img/grilyato/interiors/grilyato-100x100-kafe.webp,d1e7c7289a06da01e9613e389134bbabb8bb9a7ef710b816a9e05d490af6214f,474556,1,k3d/grilyato-classic.html,Чёрный Грильято 100×100 мм в кафе с панорамными окнами,0,0
-img/grilyato/interiors/grilyato-50x50-holl.webp,7612871b5f2bf7aa315faa02c1649f1a02250160c5d05df70d5447570484b1f7,674166,1,k3d/grilyato-classic.html,Белый потолок Грильято 50×50 мм над стойкой ресепшен,0,0
-img/grilyato/interiors/grilyato-50x50-vestibyul.webp,e6c5fa65dc46c0bd3703399a8c4a083d9b52acd8a794f763bf19e180b95b2035,613288,1,k3d/grilyato-classic.html,Белый Грильято 50×50 мм в вестибюле жилого дома с оранжевой нишей,0,0
-img/grilyato/interiors/grilyato-75x75-holl.webp,0b29b0fea3b88c98a853d535682338c7e9866cb5b7a5b5fb23aeb078a60d4fc1,617012,1,k3d/grilyato-classic.html,Белый потолок Грильято 75×75 мм над стойкой ресепшен,0,0
-img/grilyato/interiors/grilyato-75x75-podezd.webp,bf3a67bd8ac9e544c8cd990e14d743abbd9af2bb10e99ab7266dac89a2419c25,347886,1,k3d/grilyato-classic.html,Чёрный Грильято 75×75 мм в подъезде над почтовыми ящиками,0,0
+img/grilyato/interiors/grilyato-50x50-holl.webp,0e5ad430b672f3308e6971b5db2a811b55bee94c48e855eaafa49e55898e981e,847652,1,k3d/grilyato-classic.html,Белый потолок Грильято 50×50 мм над стойкой ресепшен,0,0
+img/grilyato/interiors/grilyato-50x50-vestibyul.webp,835a42613604aee780792191ad6d85dce753cef1980de85c62de8155d5317839,767250,1,k3d/grilyato-classic.html,Белый Грильято 50×50 мм в вестибюле жилого дома с оранжевой нишей,0,0
+img/grilyato/interiors/grilyato-75x75-holl.webp,dd4a33bda0467797a1dbc467d1ddf7214e3aacb6437d47a008a7be9265ff6f62,778546,1,k3d/grilyato-classic.html,Белый потолок Грильято 75×75 мм над стойкой ресепшен,0,0
+img/grilyato/interiors/grilyato-75x75-podezd.webp,93a0bad316c022858aeedc36cd7f787ec905cdaa4e3e33589856d82db3308093,492012,1,k3d/grilyato-classic.html,Чёрный Грильято 75×75 мм в подъезде над почтовыми ящиками,0,0
 img/grilyato/interiors/grilyato-dub-chaynaya.webp,0712ed03e74dad61e3d73e7b09b9b33811a2020ded046226028a1c5251e8213b,570856,1,k3d/grilyato-wood.html,Грильято под дерево с рисунком дуба в японской чайной,0,0
 img/grilyato/interiors/grilyato-dub-kofeynya.webp,91f244b814dfe15e611744c354ebc7211265f35083afbbd836ac2629cea88b69,538862,1,k3d/grilyato-wood.html,Грильято под дуб над стойкой кофейни с зелёной плиткой,0,0
 img/grilyato/interiors/grilyato-gl15-ofis.webp,9dc1ff6e2599f22d82d94a49e06ab959e74d16205e2993bedecd19bdabfafb00,495990,1,k3d/grilyato-gl15.html,Белый Грильято GL15 над рабочими столами в проектном офисе,0,0
 img/grilyato/interiors/grilyato-gl15-peregovornaya.webp,5a59d575a7ab639ff505fb5fc97317bcf9808dea739aeb918981d7d2cc0d590b,446230,1,k3d/grilyato-gl15.html,Белый потолок Грильято GL15 на каркасе Т15 в переговорной,0,0
-img/grilyato/interiors/grilyato-piramidalnyy-galereya.webp,9855a97703422c96d84f0624cee43a3eb095c85b8cb766249f95b1205b2ca1da,376990,1,k3d/grilyato-pyramid.html,Белый пирамидальный Грильято 150×150 мм в картинной галерее,0,0
-img/grilyato/interiors/grilyato-piramidalnyy-salon.webp,1b13195d486936967e02d8355b09f6bae2c6e9592a12c7c4c4968d3d41bed123,575068,1,k3d/grilyato-pyramid.html,Пирамидальный Грильято 150×150 мм в цветочном салоне,0,0
+img/grilyato/interiors/grilyato-piramidalnyy-galereya.webp,84e1f6dc6852bd78362b75ca61122f7bd46ce86a71572f516ff7bc7f6bf3c49b,590838,1,k3d/grilyato-pyramid.html,Белый пирамидальный Грильято 150×150 мм в картинной галерее,0,0
+img/grilyato/interiors/grilyato-piramidalnyy-salon.webp,60d5cbc73ae0da5869cb1d0e4116281643169e0a6dc54c6e0f38c3cbe9e08f51,737076,1,k3d/grilyato-pyramid.html,Пирамидальный Грильято 150×150 мм в цветочном салоне,0,0
 img/grilyato/interiors/grilyato-raznourovnevyy-fitnes.webp,bd811391026aafbf2fc887cb2e036e268563c62a5bfe78551c01409099e9a0c5,497938,1,k3d/grilyato-multilevel.html,Графитовый разноуровневый Грильято над беговыми дорожками,0,0
 img/grilyato/interiors/grilyato-raznourovnevyy-holl.webp,d999416796df959d9f4fba162ee62a222daf1d28690ff929a35e36dfcdb16f9c,446504,1,k3d/grilyato-multilevel.html,Серебристый разноуровневый Грильято в лифтовом холле,0,0
 img/grilyato/interiors/grilyato-zhalyuzi-aeroport.webp,89af948902bf5248c24e5bc35ec38c2f6817ddaf34874c2875d022e65ea8a106,565706,1,k3d/grilyato-louver.html,Серебристый Грильято «Жалюзи» в зале ожидания аэропорта,0,0
@@ -592,7 +592,7 @@ img/gruppa-vis-320.png,afa0ade48e8aad6c793a6fd2479eeaab1fc3687e983491c96db5a97e0
 img/hk-bc-dominant-open-space-1600.webp,fb479ffa88bbbab9ff2939eb470eea37fb8dd82cb56eb384b30add8e2c3f3deb,178692,0,,,0,0
 img/hk-bc-dominant-open-space-1920.webp,f1d717a3c4a3973ce0f101f16c649bba3516e5910b54580323ec2296d2e58ece,228122,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"БЦ «Доминант», Кемерово",0,0
 img/hk-bc-dominant-open-space-2560.webp,8ea8da69488e64451940ca0cf0b08252e3d5a70b0bf404751fd3eda8b68b5341,265266,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"БЦ «Доминант», Кемерово",0,0
-img/hk-bc-dominant-open-space-800.webp,7ba32051906bce672dac3ea3df2de9dc304b013db7d20470e949e0ed16aefbfe,64982,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,"Потолок Hook-on — г. Кемерово · БЦ «Доминант» · Hook-on, чёрная перфорированная кассета",0,3
+img/hk-bc-dominant-open-space-800.webp,7ba32051906bce672dac3ea3df2de9dc304b013db7d20470e949e0ed16aefbfe,64982,3,potolki/index.html | potolki/kassetnye/hook-on/index.html | potolki/kassetnye/index.html,,0,3
 img/hk-bc-dominant-peregovornaya-1920.webp,34c309de57ae44b1a7ddf54d205b273bcb2c88eeb27bb94a576b1c06ddf207f4,186278,1,potolki/kassetnye/hook-on/index.html,"БЦ «Доминант», Кемерово",0,0
 img/hk-bc-dominant-peregovornaya-2560.webp,0e279256eb41ef7a30ae43a1ada875bb4bf261b9d412106e9455d759045837e2,248866,1,potolki/kassetnye/hook-on/index.html,"БЦ «Доминант», Кемерово",0,0
 img/hk-bc-dominant-peregovornaya-800.webp,849e42a204bba9b5501d7f3ca0160f95b4509ff7264e80ffdff09e49d7098a3b,50812,1,potolki/kassetnye/hook-on/index.html,,0,1
@@ -670,7 +670,7 @@ img/ind-aeroport-baykal-zal-vydachi-bagazha-800.webp,ef1b8e3559652e423d695f9f64a
 img/ind-bc-admiral-lobbi-1600.webp,a3217bcc2ee40384a2dc6f625615f1278efd67ee86180a20679e3c76b0f85355,368976,1,potolki/kassetnye/nerzhaveyushchie/index.html,,0,0
 img/ind-bc-admiral-lobbi-1920.webp,f54c61f874c4fed9b1084ab8d68c9a894e96b2df4197b14e7633a74d90fdebab,447800,3,potolki/index.html | potolki/kassetnye/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,"БЦ «Адмирал», Красноярск | Потолок из нержавеющей стали — г. Красноярск · БЦ «Адмирал» · декоративная нержавеющая сталь",0,0
 img/ind-bc-admiral-lobbi-2560.webp,f54c61f874c4fed9b1084ab8d68c9a894e96b2df4197b14e7633a74d90fdebab,447800,3,potolki/index.html | potolki/kassetnye/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,"БЦ «Адмирал», Красноярск",0,0
-img/ind-bc-admiral-lobbi-800.webp,a906d0350d64b37c43b3535caa4dbea37be5b31e916203791f16d3faee4c5357,115984,3,potolki/index.html | potolki/kassetnye/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,Потолок из нержавеющей стали — г. Красноярск · БЦ «Адмирал» · декоративная нержавеющая сталь,0,3
+img/ind-bc-admiral-lobbi-800.webp,a906d0350d64b37c43b3535caa4dbea37be5b31e916203791f16d3faee4c5357,115984,3,potolki/index.html | potolki/kassetnye/index.html | potolki/kassetnye/nerzhaveyushchie/index.html,,0,3
 img/ind-individual-nyy-potolok-holl-s-kruglym-sv-1920.webp,5ad55f6c83ba852beba4c5efbc92f7516275a18bc4fe04b76e0bd712cf20ce25,132370,1,potolki/dizaynerskie/index.html,"Индивидуальный потолок,",0,0
 img/ind-individual-nyy-potolok-holl-s-kruglym-sv-2560.webp,5ad55f6c83ba852beba4c5efbc92f7516275a18bc4fe04b76e0bd712cf20ce25,132370,1,potolki/dizaynerskie/index.html,"Индивидуальный потолок,",0,0
 img/ind-individual-nyy-potolok-holl-s-kruglym-sv-800.webp,cfef472ddd40e33568ba7e633ea2620d1a6e87ce5b0b3246a6d4a7ac2212edb3,45438,1,potolki/dizaynerskie/index.html,,0,1
@@ -5325,6 +5325,9 @@ img/karkasnaya-sendvich-panel-razrez-card-800.webp,38ed862155c5a4142ebb118eb502f
 img/karkasnaya-sendvich-panel-razrez-hero-1440.webp,da6f9eca240eb0238cf768f6a059021c348755efbd3c7353f5262f9d4bbcfc4e,15758,0,,,0,0
 img/karkasnaya-sendvich-panel-razrez-hero-1920.webp,effcbdd4fe6475614b44d95898473312bd713276768b3a8f2f2280c48a383f53,23610,0,,,0,0
 img/karkasnaya-sendvich-panel-razrez-hero-800.webp,d8406894ee3ee3fb407074c51ba6a84ebbec949545467820c1cf251b8b9bed86,6790,0,,,0,0
+img/kassetnye/clip-in-belyy.webp,216dace65424f66d32c852e5f7bd9997d7c2cf84495eede137f5173cf43a4b76,76744,1,potolki/kassetnye/index.html,Белый кассетный потолок Clip-in в чистом помещении,0,0
+img/kassetnye/hook-on-grafit.webp,59601e9fc7beaa8d7d8618b52ad3dcb54b09d4afd5495672e32388c26d87472a,92422,1,potolki/kassetnye/index.html,Графитовый потолок Hook-on из прямоугольных кассет,0,0
+img/kassetnye/nerzhaveyushchaya-stal-volna.webp,acda9e4ae79be5e1d0e3496fe019d0e8c1471cc481414883c121052c4100eb26,289072,1,potolki/kassetnye/index.html,Потолок из нержавеющей стали с рельефом «Живая вода»,0,0
 img/kategorii-glavnaya/armstrong-l.webp,45ac675882ba4470fcff02a2371b15c2ce5c2c2ae25567187968a895544407a1,46632,1,index.html,,0,1
 img/kategorii-glavnaya/armstrong-s.webp,c353929e0ae6cb9ea431c20077f5215075d2199294c74533e70628f306a45036,14020,1,index.html,,0,1
 img/kategorii-glavnaya/chistoe-pomeshchenie-v-razreze-l.webp,f95f444f61b247614fc07d76da8620732e6c94c7ca97f7c4dcd7fcac9bf93b5e,32134,1,index.html,,0,1

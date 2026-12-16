@@ -55,8 +55,24 @@
     document.head.appendChild(loader);
   }
 
+  // Bitrix renders the header asynchronously after widgetOpen.
+  function updateChatTitle() {
+    const observer = new MutationObserver(connect);
+    function connect() {
+      const title = document.querySelector('.bx-livechat-wrapper .bx-livechat-title');
+      if (!title) return;
+      observer.disconnect();
+      if (title.textContent.trim() === 'Онлайн чат новый сайт') title.textContent = 'Задать вопрос';
+      observer.observe(title.parentNode, {childList: true, subtree: true, characterData: true});
+    }
+    observer.observe(document.body, {childList: true, subtree: true});
+    connect();
+    setTimeout(() => observer.disconnect(), 10000);
+  }
+
   window.addEventListener('onBitrixLiveChat', function (event) {
     widget = event.detail.widget;
+    widget.subscribe?.({type: 'widgetOpen', callback: updateChatTitle});
     announce();
     clearTimeout(timeout);
     button.remove();
