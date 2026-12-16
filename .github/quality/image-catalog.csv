@@ -4389,12 +4389,12 @@ img/k3d/st3-ngu26-v2-boxes-aktivnyy-0-ral9003-c2-1200.webp,036d3245971e54f0f7b3a
 img/k3d/st3-ngu26-v2-boxes-aktivnyy-0-ral9003-c2-640.webp,ed65a95eb83bc69cbafc799b26033bdeb681fd3c8890c00a19892dab84a0d71b,25264,0,,,0,0
 img/k3d/st3-ph-boxes-lyuk-v-potolke-boxes_hatch_viz-m-1200.webp,fae76096f093a4a44098e38ce49b3bf318c3d5dcd84be91d3bb5b4a869481d20,20476,1,k3d/boxes-lyuk-v-potolke.html,"Ревизионный люк в потолке Clip-in, RAL 9003 белый — визуализация · изделие",0,0
 img/k3d/st3-ph-boxes-lyuk-v-potolke-boxes_hatch_viz-m-640.webp,928da7323c022d2b0690d1dcee4bdea137b576f420fa257df16f30be0c5e5e0b,7116,0,,,0,0
-img/k3d/st3-ph-dizayn-ds-multilevel-ds_multi_viz-m-1200.webp,b89a21ebc946738ffd4e4139786e33b9aaba72cd34b8eff887f75d978805d169,52748,2,k3d/dizayn-ds-multilevel.html | potolki/dizaynerskie/index.html,"Многоуровневые поля, RAL 9003 белый | Многоуровневые поля, RAL 9003 белый — визуализация · фрагмент потолка",0,0
-img/k3d/st3-ph-dizayn-ds-multilevel-ds_multi_viz-m-640.webp,2e6a43c1e72cd0a52c8a6d7526cd59c35937f0c895191948402baeb0de59c95c,17916,1,potolki/dizaynerskie/index.html,"Многоуровневые поля, RAL 9003 белый",0,0
-img/k3d/st3-ph-dizayn-ds-radius-ds_radius_viz-m-1200.webp,2cdac2c031cf92ebff8fbb558593ccb957ba27fb5fd0139aa9086f56e2279764,239276,2,k3d/dizayn-ds-radius.html | potolki/dizaynerskie/index.html,"Радиусные поля, RAL 9003 белый | Радиусные поля, RAL 9003 белый — визуализация · фрагмент потолка",0,0
-img/k3d/st3-ph-dizayn-ds-radius-ds_radius_viz-m-640.webp,f3be57d1680f46fb9c7ea768514ca931272972a59fe7236296cbc8b29f4e67ad,47880,1,potolki/dizaynerskie/index.html,"Радиусные поля, RAL 9003 белый",0,0
-img/k3d/st3-ph-dizayn-ds-wave-ds_wave_viz-m-1200.webp,4f0d2cbbbfffc362da2223f8976ff99e20d56a076eac181c2616458b9d0f2dff,119322,2,k3d/dizayn-ds-wave.html | potolki/dizaynerskie/index.html,"Волнистые поля, RAL 9003 белый | Волнистые поля, RAL 9003 белый — визуализация · фрагмент потолка",0,0
-img/k3d/st3-ph-dizayn-ds-wave-ds_wave_viz-m-640.webp,609cf26c816af8040ac6689c77150294a78f492b5b2976afcef1ffe5562e605d,41578,1,potolki/dizaynerskie/index.html,"Волнистые поля, RAL 9003 белый",0,0
+img/k3d/st3-ph-dizayn-ds-multilevel-ds_multi_viz-m-1200.webp,b89a21ebc946738ffd4e4139786e33b9aaba72cd34b8eff887f75d978805d169,52748,0,,,0,0
+img/k3d/st3-ph-dizayn-ds-multilevel-ds_multi_viz-m-640.webp,2e6a43c1e72cd0a52c8a6d7526cd59c35937f0c895191948402baeb0de59c95c,17916,0,,,0,0
+img/k3d/st3-ph-dizayn-ds-radius-ds_radius_viz-m-1200.webp,2cdac2c031cf92ebff8fbb558593ccb957ba27fb5fd0139aa9086f56e2279764,239276,0,,,0,0
+img/k3d/st3-ph-dizayn-ds-radius-ds_radius_viz-m-640.webp,f3be57d1680f46fb9c7ea768514ca931272972a59fe7236296cbc8b29f4e67ad,47880,0,,,0,0
+img/k3d/st3-ph-dizayn-ds-wave-ds_wave_viz-m-1200.webp,4f0d2cbbbfffc362da2223f8976ff99e20d56a076eac181c2616458b9d0f2dff,119322,0,,,0,0
+img/k3d/st3-ph-dizayn-ds-wave-ds_wave_viz-m-640.webp,609cf26c816af8040ac6689c77150294a78f492b5b2976afcef1ffe5562e605d,41578,0,,,0,0
 img/k3d/st3-ph-dob-otkos-dob_otkos_viz-m-1200.webp,08889ad61a3cf47a7e54d6e2d0373fd24ed65be7b0dd6e3bf37f31e87ef8634d,78970,1,k3d/dob-otkos.html,"Откос, Алюминий без покрытия — визуализация · изделие",0,0
 img/k3d/st3-ph-dob-otkos-dob_otkos_viz-m-640.webp,c7d9c03a2a4268709024ba571f4ba78749e86d36218d2469871676b8e54ef3a2,25408,0,,,0,0
 img/k3d/st3-ph-dob-otliv-dob_otliv_viz-m-1200.webp,ca84363452c25901c14890c40a974e70187fce6aa488ff12bd7991af0d94d831,73594,1,k3d/dob-otliv.html,"Отлив, Алюминий без покрытия — визуализация · изделие",0,0
@@ -6272,6 +6272,8 @@ img/mn-zabory-zhalyuzi-1400.webp,12842000452aef7310679fc45f839bce349f1a3606ece27
 img/mn-zabory-zhalyuzi-720.webp,a745ab69050eed5eff9f7713399b0e86fcc13f65955d2b549afe9e21a4dff4cc,104184,0,,,0,0
 img/mn-zony-ozhidaniya-1400.webp,4b0f34c2b6952a8120e9e13fedf5105370adeaa80e7c4f3390e6fd8c4bbbfca9,294918,0,,,0,0
 img/mn-zony-ozhidaniya-720.webp,804a3b7e49df4e769b44bce2015385c36bab79896829b0e1094a3db4e6b97f89,89374,0,,,0,0
+img/mnogourovnevyy-potolok-dns-tomsk-1620.webp,f3484e59959e773286513c588ac1d1671d59f3952596c3a3289a92f0e44a30de,330256,2,k3d/dizayn-ds-multilevel.html | potolki/dizaynerskie/index.html,Нижний ярус реечного потолка над стойкой в магазине DNS в Томске,0,0
+img/mnogourovnevyy-potolok-dns-tomsk-660.webp,be8f0dc7862a7de902034c02cb53b38a1e48c6aacc27a71beb7a1467cd469add,84520,1,potolki/dizaynerskie/index.html,Нижний ярус реечного потолка над стойкой в магазине DNS в Томске,0,0
 img/monotek-stroy-320.png,517d33f40c8cef7db49c05911655b56b3a61949170e5a68b8c478f3ca422a4f2,20305,2,index.html | o-zavode/index.html,Монотек-Строй,0,2
 img/montazh-armstrong-t24-mineralnaya-plita-1600.webp,0c694642089fa2491eecfa36eea0902c1e5d18a4d3e56fcebb7258981260c9b5,439176,2,potolki/armstrong-t24/index.html | potolki/armstrong-t24/t24-profil/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
 img/montazh-armstrong-t24-mineralnaya-plita-800.webp,8a59485e8e468cd43c243eea1125adbce9f278747b558e7eab168627ac9a2ea5,117790,2,potolki/armstrong-t24/index.html | potolki/armstrong-t24/t24-profil/index.html,Монтажник устанавливает минеральную плиту в каркас Т24,0,0
@@ -7057,6 +7059,7 @@ img/portfolio-tomsk-seating-800.webp,4af0c11f874f7b8e49cb754db7aa9c9418283b8ef69
 img/potolochnye-vozdukhoraspredeliteli-ngu-oblozhka-1440.webp,07638bd57ea836552be3fa14831a5afb572eed84e66f2a73cfd78a9188b76da3,61970,1,chistye-pomeshcheniya/vozdukhoraspredeliteli/index.html,Потолочные воздухораспределители и встроенный светильник в чистом помещении НГУ,0,0
 img/potolochnye-vozdukhoraspredeliteli-ngu-oblozhka-2560.webp,376b3222694899b7b92bf21b2258ba092be9be33e6ea5bd389f7cd05873b108b,372350,1,chistye-pomeshcheniya/vozdukhoraspredeliteli/index.html,Потолочные воздухораспределители и встроенный светильник в чистом помещении НГУ,0,0
 img/potolochnye-vozdukhoraspredeliteli-ngu-oblozhka-800.webp,f43987cabf01bc6af77a2bb03733cec9f3caa69eec588645fbfd0014f92864e6,24278,1,chistye-pomeshcheniya/vozdukhoraspredeliteli/index.html,Потолочные воздухораспределители и встроенный светильник в чистом помещении НГУ,0,0
+img/potolochnyy-ostrov-nad-kassoy-dns-tomsk-1620.webp,15fd83efbd89f967e50ab3de2bc48249ee1e5a4243c1fb3e81d893caa6aba49b,284832,1,k3d/dizayn-ds-multilevel.html,Подвесная секция над кассой ниже основного потолка торгового зала DNS,0,0
 img/potolok-hook-on-ofis-dominant-kemerovo-1440.webp,0673a14863213dffa06348fa563e6c9f69deb1e22ad6c9020e4a3f2823777a52,182920,1,potolki/kassetnye/hook-on/index.html,"Перфорированный потолок Hook-on в переговорной офиса «Доминант», Кемерово",0,0
 img/potolok-hook-on-ofis-dominant-kemerovo-1920.webp,506b82cb43d7d3e983af94b72ae749f4e0b3a0239f053456910aab7ca092cb8d,293882,1,potolki/kassetnye/hook-on/index.html,"Перфорированный потолок Hook-on в переговорной офиса «Доминант», Кемерово",0,0
 img/potolok-hook-on-ofis-dominant-kemerovo-800.webp,d3919dbd7582a0358880152704ab82b060e815fc355be43d8b7708d26afc012c,67386,1,potolki/kassetnye/hook-on/index.html,"Перфорированный потолок Hook-on в переговорной офиса «Доминант», Кемерово",0,0
@@ -7336,6 +7339,9 @@ img/pt-designer-640.webp,44df2f32771f4ba7c805bde65f3ae0cbecc4f75e825c7428d017b55
 img/pt-engineer-640.webp,65f9bb063187c3bce4d51e1d280f7d4b92b61d67586dd76d94acca36d12ec645,28182,0,,,0,0
 img/pt-hand-1680.webp,5acd1a3021d80f3296fb714c04f29ddcf6406a7d361edd1ae6cea0ee4a4923fe,11540,0,,,0,0
 img/pt-installer-640.webp,eae5eb4e347b126ca6f1022d0cabbc7b76d301c71cf492b7f62513c71f5141fb,30976,0,,,0,0
+img/radiusnyy-kontur-nad-eskalatorom-moy-port-1620.webp,3144f5f3bf1e66a229a21f7da041acdeac145fddee97d4f938ff53ad405b8661,393124,1,k3d/dizayn-ds-radius.html,Изогнутые границы реечного потолка над эскалатором в ТЦ «Мой Порт»,0,0
+img/radiusnyy-reechnyy-potolok-moy-port-1620.webp,75e8ee7ad52fb548fe7f388b627d1c85d546b24977079ca657f9acac35cbc854,230474,2,k3d/dizayn-ds-radius.html | potolki/dizaynerskie/index.html,Радиусный контур реечного потолка вокруг колонны в ТЦ «Мой Порт» в Ижевске,0,0
+img/radiusnyy-reechnyy-potolok-moy-port-660.webp,523f1289ecc7c3918dd33be68a33bcc138eb0d774ce1fb0fb0e96a977090dde3,50982,1,potolki/dizaynerskie/index.html,Радиусный контур реечного потолка вокруг колонны в ТЦ «Мой Порт» в Ижевске,0,0
 img/rail_cube-1000-clean.png,2788f6f8c7588ae1ed5ecb88616c65d7479d1c183dc6b4dbaa0976f4bfebb032,299181,0,,,0,0
 img/renaissance-320.png,8332e15dee0a1c25a2bf1c170e377019d41779959830d940f46f550e780583f4,10377,0,,,0,0
 img/rr-atrium-atrium-1920.webp,f8128ad75560a3b64f6eedb73ea74b597283af1f097f799d465c6feb323a0bb4,579850,2,potolki/reechnye/index.html | potolki/reechnye/kuboobraznye/index.html,"ТЦ «Атриум», Новосибирск",0,0
@@ -7669,6 +7675,9 @@ img/v12_t3-1200.webp,fef0f2e38afd000d980a28483fd2ac1aab6327e0b141cd6d953c08f5635
 img/viz_clean-1600.webp,83aa5d2836f5c11e709f2aa5754b51f44a8694459468157cc281a33ebc82ebc0,97762,0,,,0,0
 img/viz_clean-1920.webp,6253a33e85860c7bcd24ebdbe9010eb0c78a23341fb86223bcf08c81ef0c6e4f,134638,0,,,0,0
 img/viz_clean-800.webp,29f301f4e550359976f418810c828e96a859f60849a954c579a6a2ee88eb8ce3,22140,0,,,0,0
+img/volnistyy-potolok-u-kupola-moy-port-1620.webp,e790314d1f4359adee9fc0241bc54e2128db74fc827c968a56f49cc54fa8c229,141408,1,k3d/dizayn-ds-wave.html,Волнообразные рейки вокруг стеклянного купола ТЦ «Мой Порт»,0,0
+img/volnistyy-reechnyy-potolok-moy-port-1620.webp,2a7e6c6a99680f3bb3112711db28d4121287d7c9a8741e6be253f1d302f5d4ae,67886,2,k3d/dizayn-ds-wave.html | potolki/dizaynerskie/index.html,Волнистый реечный потолок у атриума ТЦ «Мой Порт» в Ижевске,0,0
+img/volnistyy-reechnyy-potolok-moy-port-660.webp,8d916b26076872443b9b5ab79b0d0a15056cd8b3ed4ba0d77702d45599d7c88d,19468,1,potolki/dizaynerskie/index.html,Волнистый реечный потолок у атриума ТЦ «Мой Порт» в Ижевске,0,0
 img/vozduhoraspredelitel-pritochnyy-catalog-1200.webp,24ae0334a829a809ca72ebbc1e9399d892d2437436f64344cb6f156420ade434,32456,1,chistye-pomeshcheniya/vozdukhoraspredeliteli/index.html,Приточный воздухораспределитель с ячеистой решёткой из альбома НЗМО,0,0
 img/vozduhoraspredelitel-pritochnyy-catalog-640.webp,54e560ad2afb9c422303287ef581452d5b681e67c52c936860ca60d1b8e58496,16140,1,chistye-pomeshcheniya/vozdukhoraspredeliteli/index.html,Приточный воздухораспределитель с ячеистой решёткой из альбома НЗМО,0,0
 img/vozduhoraspredeliteli-ngu-1440.webp,1af8c73d980c53c92c6de3c0e7ab8e9c18df598498aa3ea55d8991e8bd5abcf8,79844,0,,,0,0
