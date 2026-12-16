@@ -518,6 +518,186 @@ img/factory_a-1200.webp,f1332f52ac6423bfb6ed93d30acd633d2208bf12ee9de54be1b29c7c
 img/factory_a-1600.webp,ef309be10518d273a9c377c4b0dbbe33e6f7c1fc8cc6959cf80d7e0b9962f6fb,143376,0,,,0,0
 img/factory_a-800.webp,93ab27a66a0159d71bed8cb3b3f45bab583d581aeae51c495be75e17cbfb2941,63202,0,,,0,0
 img/factory_b-800.webp,54c1be61c1ad78545be92011b437491fd69fb1ef595128d44ed928428a5800c5,58060,0,,,0,0
+img/fasadnye-kassety/corner-alu.webp,7d2859e9ac6a495fd75e3cceff2cde8a9c5f52ad0ecf290c5b576822371e2d1a,11186,1,k3d/fkass-corner.html,"Угловая фасадная кассета, Алюминий без покрытия",0,0
+img/fasadnye-kassety/corner-r0.webp,8a1787c632fa5e8a7fbebadd43791568b9e92792ce5fa32f722b7f3da9a39737,54756,1,k3d/fkass-corner.html,Облицовка наружного угла,0,0
+img/fasadnye-kassety/corner-r1.webp,c6ca65dc15a0d510223262570bb09d06e533f00546aa9dce10653f11b8b5da8d,33292,1,k3d/fkass-corner.html,Сгиб кассеты на ребре здания,0,0
+img/fasadnye-kassety/corner-ral1011.webp,9c96e3079e0ff660e5245358873d28cf774ebc8b172c325f970270be0476fe64,12254,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/corner-ral3009.webp,96015b637c0e93b04487395db64f869e96fd8e83c8c3f61a1c33bf00c55135c3,11474,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/corner-ral5005.webp,f30184de2c246c463c2ec38891cc26b50c6fcf123133f15d3dd9aac867a5f8c4,11882,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 5005 синий",0,0
+img/fasadnye-kassety/corner-ral6019.webp,2580e2ed9174dae4875faf6a2970815f14a75ac5dcdf3ea615d92718efca8976,11412,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/corner-ral7004.webp,a0639f744f113eccbf5197b28d4aab0ab77233f6797766355cbfbcefb58b34e9,11014,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 7004 серый",0,0
+img/fasadnye-kassety/corner-ral7021.webp,6b7b8c7c32f432f545f87c729e5d83fc5b6c050da2067545e25f779c85c843c5,9922,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/corner-ral7024.webp,86713e74bb0eb335a300128ecc4cad3906bd5161802e53721ba7d91d2c88f127,10050,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 7024 графит",0,0
+img/fasadnye-kassety/corner-ral7035.webp,08920cfd7cd2c63fe36924c22d45496175065837f2b898c148d7318a4fa91ab3,11310,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/corner-ral8002.webp,cd44e8dfa84dd13f6ff06ddfd4d3c9fb1582643b1b48d5c3e414e2bebe5805f8,11798,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/corner-ral8004-660.webp,462ddbafd415743fa81a62dcbf91aa923e49d5772d9fc786706a13b539df367a,6042,1,fasady/kassety/index.html,"Угловая фасадная кассета, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/corner-ral8004.webp,4685113e9602178c5dd18ddc7d1fafdbcba2dd2b96ed609109e0a2710080254d,12308,2,fasady/kassety/index.html | k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/corner-ral8017.webp,893abee2eca103a4b2782b1dad308e918f908c1443791c72d9478a58e58b7078,10358,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/corner-ral9002.webp,311f2c8047e8401834d2582423ba5fc15458b737e518a2fc3955bfbe15760841,11426,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/corner-ral9003.webp,5d5119bda0d1bd6a3e1deea65d3c97cb8128c8a73f79d8dab21512f8b317029d,11162,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 9003 белый",0,0
+img/fasadnye-kassety/corner-ral9005.webp,518dea79a247fa36a53c56c2e33bbd4d385edfdaedf4834217e4966f5d531753,9786,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/corner-ral9006.webp,1e63708245d91a9f20d6b6fa66cd2c266a63c858dfcb9df575a25bc86453234d,10904,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 9006 металлик",0,0
+img/fasadnye-kassety/corner-ral9010.webp,629c6c762318af6ecd4ff893214794e7cb5b624c799528bf96e2f6662348ecc7,11414,1,k3d/fkass-corner.html,"Угловая фасадная кассета, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/open-alu-660.webp,303295b43325845fc1b41955bcebf9cb757a0e874563146d080440f1a0416d7c,5324,1,fasady/kassety/index.html,"Прямая кассета с открытым креплением, Алюминий без покрытия",0,0
+img/fasadnye-kassety/open-alu.webp,71dc8c6556811539f9e7056fbc5eb835e99a6581b68c7e8d9bf7f48b6a33896a,11540,2,fasady/kassety/index.html | k3d/fkass-open.html,"Прямая кассета с открытым креплением, Алюминий без покрытия",0,0
+img/fasadnye-kassety/open-r0.webp,01d2b6d69e9d1d6cc51af69f4b9c8932b9ac79bd8d7da7ce98a3b78bc97a95e4,83090,1,k3d/fkass-open.html,Прямоугольные кассеты с открытым креплением,0,0
+img/fasadnye-kassety/open-r1.webp,e6458d851019d5f3d3974eca33539cb945fa2208e471d306ac97123a08a833b9,18278,1,k3d/fkass-open.html,Саморезы в вертикальном шве,0,0
+img/fasadnye-kassety/open-ral1011.webp,c7d78049e4b745ea12fbfe7355d42729d5199ebbd033cbc08dfecda6a489a8ae,12378,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/open-ral3009.webp,b54f9591e839be7cc8b3bde1b0234ce8ac14ff05e747bff458eae80332a4f151,11600,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/open-ral5005.webp,86398befe7795ab0e1cd74afb879e70fd8ceab7a4a10fea85bc91df5a5628c57,11962,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 5005 синий",0,0
+img/fasadnye-kassety/open-ral6019.webp,077bca5a3023774285de850aa04c70d8deb15ea57b052113b3eaeaf31feffd56,11440,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/open-ral7004.webp,9f174d28ad5ae28b75181e33279b6eea3b8f342e707b4ae7f47dee8f9b71edec,10998,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 7004 серый",0,0
+img/fasadnye-kassety/open-ral7021.webp,1e0051bfc00bdb92d7e32c95949d9d3fe6302b84fe828d152fcde1ea637dbf3a,9312,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/open-ral7024.webp,ea58820532cf281737f5ba58e4ca3e573ec45ddc8185d4debe322ea8f99a8cd1,9782,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 7024 графит",0,0
+img/fasadnye-kassety/open-ral7035.webp,8abce119271cc9193b781a9797322a34467b06a3a385065249424ead39fd7e2f,10910,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/open-ral8002.webp,c7873a7d887503fba0a76c9dff567fef6157fcddfce22ff4e7bcd11e9ece84c2,12010,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/open-ral8004.webp,b9b86ac5a021df1b6edaf3f0307199ced4e2521ee7edaa67d2e664afb4e7d9e2,12680,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/open-ral8017.webp,bbd54a676acaa94e9c0d8bfb2adf478ab97af02f8f5ce6efdf36e73d72883f1c,9956,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/open-ral9002.webp,125a7233b71bbb6c40da7e68b0f9737ec0319bc4162e99f4010fff33d20201c9,10796,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/open-ral9003.webp,8dd7cc316afc080b74278ec75075bb5e032d5cfe14128f18aae07ef01c0a6264,10526,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 9003 белый",0,0
+img/fasadnye-kassety/open-ral9005.webp,7ac94e8ae62491da8ddbc357b5e78984d59103f812ebae33998192ef4c0ada08,8400,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/open-ral9006.webp,194a3ae589aab858dc7e337c2af9f26e8162ed4cb3bd6d83d9d59f09e7aeac5a,11858,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 9006 металлик",0,0
+img/fasadnye-kassety/open-ral9010.webp,073f6a21cf3b552ba9f7933ac96ce0ba56ab3940909fad99a2b2240c9a79cdd9,10558,1,k3d/fkass-open.html,"Прямая кассета с открытым креплением, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/perforated-alu.webp,710566099f70831777cfb80e65f5c40ef1dd692e9c61c803082391a7219a93a5,67064,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, Алюминий без покрытия",0,0
+img/fasadnye-kassety/perforated-r0.webp,3bdde4b417155ea6aac29cf436374857b209a80ff343dbf16b7e4bc8e137a6cf,418520,1,k3d/fkass-perforated.html,Кассеты с регулярной перфорацией,0,0
+img/fasadnye-kassety/perforated-r1.webp,4971d76cdab887fa57f8aac64ad03f254f0d88921cae9cedad0e110999a5af48,219518,1,k3d/fkass-perforated.html,Круглая перфорация у шва,0,0
+img/fasadnye-kassety/perforated-ral1011.webp,11db6095fd45edb32d326d3a59bd9f5cc6059e92449dc00ab7cae38be2bfd2ee,74358,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/perforated-ral3009.webp,424906212bf8fa1585463470c38853dc661fb0c101c292b86c6dab2c0412e9fc,55304,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/perforated-ral5005.webp,2ddc5abbd1225ac40cd375d1eabebf3bbaa78f94a221a907507fe822ffe094ed,62130,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 5005 синий",0,0
+img/fasadnye-kassety/perforated-ral6019.webp,15ff86c1a6135fe1fbd8c6de9c0add331e567987f5a5205e9f03c6401788e774,73038,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/perforated-ral7004.webp,8746486f5ac2803bb4f8ae98a50c0c85b247e216505bb02c5fba05d110b432ba,64280,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 7004 серый",0,0
+img/fasadnye-kassety/perforated-ral7021.webp,33dd9e23824ee60fc325d63ad03e63a5b53491b2cc53feee6e167929b8d1ca98,32914,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/perforated-ral7024.webp,a2711ada435a6c6da809b6e21ba216244c192fb25f075b58f2b3ea7065e31968,36628,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 7024 графит",0,0
+img/fasadnye-kassety/perforated-ral7035.webp,e37eb08c0192fb3b645ada984f59aa76a968770d479ac979c4473d1f76bd5ffe,71126,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/perforated-ral8002.webp,a765d05584c26354cf9ccec70c8070d65842f24cc9146695f1ea949928968a3d,65530,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/perforated-ral8004.webp,808d454deb493202b46d59d7a5fce30680d7358223fbad4945355ef73368b53f,72054,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/perforated-ral8017.webp,273781a5b8e71e71dc202cd83f7f294fdd9c4ad82e9bcffb59be73acf5884d8b,41364,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/perforated-ral9002.webp,435ff8f457c2425315fa0364807e70992664b008a6a0c53f811fcfb6eac45c69,75396,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/perforated-ral9003-660.webp,d8f3942a9c481d3d0fd70b7269af38f0e5edae3ced099156dd78b788cb326980,41932,1,fasady/kassety/index.html,"Фасадная кассета с круглой перфорацией, RAL 9003 белый",0,0
+img/fasadnye-kassety/perforated-ral9003.webp,7492f69c2435cb3bb542f01ec3613f03778b82172693b08294bf62c3955a58bb,74782,2,fasady/kassety/index.html | k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 9003 белый",0,0
+img/fasadnye-kassety/perforated-ral9005.webp,922af6770c8c9f209763172ae44cd66f7c918f91770ef2d9c06073a93e7cdbb3,38130,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/perforated-ral9006.webp,51a7b80aa96a96482a7d0c0af96b8452dbcdfe3fe0a4b7f08d9f2f5e3d77076b,65458,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 9006 металлик",0,0
+img/fasadnye-kassety/perforated-ral9010.webp,2f04479382d34f528d48f39e6018eb1742bb37af9b9384da583097c5134e24a4,76704,1,k3d/fkass-perforated.html,"Фасадная кассета с круглой перфорацией, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/polygon-alu.webp,e0d5a0cab3f37a366144a97c1ae0b2f5e9a1160286b2db8f436b6cc3fdc1e05d,11090,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, Алюминий без покрытия",0,0
+img/fasadnye-kassety/polygon-r0.webp,4282f320f4fb3e087c27e0021e5d9ed86654d2a9b248e6c0b0dc32bc1afe34c4,67840,1,k3d/fkass-polygon.html,Шестиугольные кассеты на фасаде,0,0
+img/fasadnye-kassety/polygon-r1.webp,9a26f5b319e979e97b51442e58160d4683d1ae1f51901e5e42ce8be7cda90b8f,33514,1,k3d/fkass-polygon.html,Стык трёх шестиугольных кассет,0,0
+img/fasadnye-kassety/polygon-ral1011.webp,da85fbb13d04d73c84e74454294f48d1c102e49a1c5328e62c97dd6c638c276f,13040,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/polygon-ral3009.webp,3aea769a9108ab22aca6e83444622caf4a849bb01db17a5dfc52bf8438c88d4b,12394,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/polygon-ral5005.webp,20b574ee67b3671e8eed0243caf955e67fe8d2da5cd1f5566400d7333cef6f8f,13214,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 5005 синий",0,0
+img/fasadnye-kassety/polygon-ral6019.webp,cb4f428570dff58b42f5f9df5fbd66e3b44446d89f21328509c6c5c42968b08f,11544,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/polygon-ral7004.webp,72015176e4f9945ca0be3824346bc6437ce9b01bab275cf590eb44e6f7f472fb,10746,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 7004 серый",0,0
+img/fasadnye-kassety/polygon-ral7021.webp,ba516557afdd19b13481760f61f9d01f4dce9ea3d445c6c361b243f2b2b555b1,9860,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/polygon-ral7024.webp,cf75454e4f948c9be2b7470e4dbb6a0903acddc4f0961feb4dbfc5e7b17cf0ec,9682,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 7024 графит",0,0
+img/fasadnye-kassety/polygon-ral7035.webp,00e85a76756f9b76a3d9c7d1c4e74a8378d0aaffae860e79517b6ab24511986f,11092,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/polygon-ral8002.webp,3165f0176e45e8d62afc711702699adbd1769283a820da75f99f926bdea31caa,12552,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/polygon-ral8004.webp,2de7135d633a0ca26cecefd5209b3f76cdbeec0d34c1177f96a536e15bab5855,13436,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/polygon-ral8017.webp,a5bf9e24c7bb33425b114b413fb3c1ed745a652593c5b05eaaa0b1e8beeba570,10644,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/polygon-ral9002.webp,58a3990effbb5f583a0120ba8237131ccd5ed87f728c33b880b3bcad7d9706b2,11038,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/polygon-ral9003-660.webp,f3131f857cca419aba805dbb6a941aa5dd9d60964063b6f97e41ec264bf82524,5440,1,fasady/kassety/index.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 9003 белый",0,0
+img/fasadnye-kassety/polygon-ral9003.webp,9d16e6b6dac98c5aa3e7c6d59036351601c728f34dd26a1c151c1bb1f2cbf7dd,10782,2,fasady/kassety/index.html | k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 9003 белый",0,0
+img/fasadnye-kassety/polygon-ral9005.webp,63f0071e718ec2da05256d8e498c04ff962ef832500bd0886ab1a6de21a0d065,9318,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/polygon-ral9006.webp,9560d9aca79afd702e6fddc6c593d3be3e32cbd41732e4e1b8097e9a11c13301,11306,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 9006 металлик",0,0
+img/fasadnye-kassety/polygon-ral9010.webp,6137b240d343f7a811e940f5bde08f8709f4a5508548dbb5a333c58ddfff8026,10876,1,k3d/fkass-polygon.html,"Полигональная фасадная кассета в форме шестиугольника, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/radius-alu.webp,a365cc1ae0b1af68afe05df5b7b87ac2e45c0dd8cc0ca1a9fd7fd26f2babe962,11754,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, Алюминий без покрытия",0,0
+img/fasadnye-kassety/radius-r0.webp,638cb9ce8370dac49e21c130ca5a389574c2a1ef9d0c96b1f73e8e7c008572dd,47858,1,k3d/fkass-radius.html,Скруглённый угол фасада,0,0
+img/fasadnye-kassety/radius-r1.webp,9b91c6351563df6bbbe38ca93966877fbea35cd4b4fb07c85a5fb2f05d8ec67a,36974,1,k3d/fkass-radius.html,Горизонтальный шов на изгибе,0,0
+img/fasadnye-kassety/radius-ral1011.webp,b89d2f08ba6a500d1732c0446c91c6ef6b3ec927d16c90baaf88d7ecc367c813,13436,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/radius-ral3009.webp,051c697b2af2768bbc865dfb4c64836dff8a819ee1c0955e846dc0006d13c877,12858,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/radius-ral5005.webp,462f36e302b09ab84f880b90261a89c87aac9ef9673ae3dfe58a131a9460e176,14062,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 5005 синий",0,0
+img/fasadnye-kassety/radius-ral6019.webp,ca1463bbbe4a8da164bfed8bcc856ddb48ee0a871123c1a5c37820114e3d476e,11920,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/radius-ral7004.webp,c8b1620baf75a20fcf3f6a14ee0f8fd52764aac916d90e47a997c85b82854549,11524,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 7004 серый",0,0
+img/fasadnye-kassety/radius-ral7021.webp,3c8fc8a59dce447f3125c2c28abc75e06540912416a178db392fe4632985c467,9932,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/radius-ral7024.webp,102f1fa79adab94d1d51dcc2aff5659d088f20a49f49c3c1cf1f40780727a4d1,10686,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 7024 графит",0,0
+img/fasadnye-kassety/radius-ral7035.webp,bffeeab5c5b8ee2300c1ded1a3176de31075192e6383701ab2f47ac6b836d3fa,11698,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/radius-ral8002.webp,08242083c93b08297a2eea397564c1b8398bd7deab5416d4e39ef0af93e86549,13074,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/radius-ral8004.webp,12fcc36857057378e5ed492e296f11ac96fd4394b285f7b6b45369721438a82f,13986,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/radius-ral8017.webp,f20394552fca916c357a8dfebe3a42c2b7c36877ea348d3bc0864e00a84a6107,10970,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/radius-ral9002.webp,950470317e40290eb13a3cd05fce07bae501833df7423c483314aaa1d46a2c96,11710,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/radius-ral9003.webp,817e8b394ec6e3cb5680848724550c661c258a6120e6e95f2deeaaedddaa7474,11674,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 9003 белый",0,0
+img/fasadnye-kassety/radius-ral9005.webp,8dee8303f412ce10e4f0e78675b84999d28768d12c71980d06b97105d0167eec,9214,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/radius-ral9006-660.webp,923274db8c815f837c930d0063e4978ac1ff0273d29427b1d7e7501c63fe3204,5414,1,fasady/kassety/index.html,"Радиусная фасадная кассета, RAL 9006 металлик",0,0
+img/fasadnye-kassety/radius-ral9006.webp,128e0bfeb8ef644970cfc17d05afe92ce376e59053b755c0328faf889664c78c,11802,2,fasady/kassety/index.html | k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 9006 металлик",0,0
+img/fasadnye-kassety/radius-ral9010.webp,cc52a9655dd2cff81d2f50271616bff8f8e0d938364d2cdeac3e974d812fecf4,11902,1,k3d/fkass-radius.html,"Радиусная фасадная кассета, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/smooth-alu.webp,78de009b8cf68544fc22b49850dff19dd42b6638a28c5305eabfd6aa85a122b2,11572,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, Алюминий без покрытия",0,0
+img/fasadnye-kassety/smooth-r0.webp,c773b993c230395095ce34d0fbdf7f33c62c2e7160cc1a3793dd3c8256c7147a,54238,1,k3d/fkass-smooth.html,Скрытое крепление между окнами,0,0
+img/fasadnye-kassety/smooth-r1.webp,caed0cf0e1659eaedcb72b90f5eaaff135909cd7c1585097b85a186f87fc8213,30390,1,k3d/fkass-smooth.html,Стык четырёх кассет без видимого крепежа,0,0
+img/fasadnye-kassety/smooth-ral1011.webp,0142e412bc4e78688492bdca92fed3d5058d654a212d6df2b1258efc417a6936,13244,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/smooth-ral3009.webp,123533ad8709743fc4cbc7bf91b93f9e38378a4d5da0683d765d2a61c83eeba0,12176,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/smooth-ral5005.webp,da5a35fa7db41e3f22aa559b85cdf14453aad90f275341a6a625758edc92e84b,13000,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 5005 синий",0,0
+img/fasadnye-kassety/smooth-ral6019.webp,96038e6a31764b84265d0406ab98d6da0569bfd659ff9c60a8699d3857a3703e,11470,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/smooth-ral7004.webp,69e157ddb8b1f324fa2d0dfcb89ce277fa19b8a8289e559d312f25e06c2ca543,11160,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 7004 серый",0,0
+img/fasadnye-kassety/smooth-ral7021.webp,c32657826d3aee047937ec4a9cf77f3a3b84c6dbcc5dbf1404e4387a06edda18,9072,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/smooth-ral7024.webp,9e2add02a9ed9ef0571f747f9b63264a8756bfaa922b7ce94ccbe2e0322b6336,9794,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 7024 графит",0,0
+img/fasadnye-kassety/smooth-ral7035.webp,b1ff492c82089259cf74d4b84028a9b13acf55426ed7b3878027aba3e46243bc,10812,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/smooth-ral8002.webp,bb2d21d62acc80e177eeed400f842218b8f9e6cc823bca1adeea5ab7737057c7,12666,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/smooth-ral8004.webp,eb27892b9144daee3a96714f6f810f5d3aa33750efe5dabd2a73608df49b7eaf,13570,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/smooth-ral8017.webp,32a816cdaf1f99ddd2df3763cd176a4996cd4ee3f28a226f2adf026e369da19b,10152,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/smooth-ral9002.webp,0fc27126d3084fdfbdfb7fefefe1b93615b49c0a797148503367bb2a40bd0bdd,10936,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/smooth-ral9003-660.webp,b0909d1fe08f43ac5ba4dbfdc222042246a69a795e8f2d64d2eecf933a550d26,5186,1,fasady/kassety/index.html,"Прямая кассета со скрытым креплением, RAL 9003 белый",0,0
+img/fasadnye-kassety/smooth-ral9003.webp,c1f937565dfdfa188bb5fae286e20ceb1e5a7b8b37ef0809fa22fe519678a8d7,10680,2,fasady/kassety/index.html | k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 9003 белый",0,0
+img/fasadnye-kassety/smooth-ral9005.webp,33707e31c1a613464bd2a73aef0fbd11e10a1666f448043eb4af0d2a6fab5839,8068,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/smooth-ral9006.webp,6d95faf62263774b63448d7b0258f1baf7aca6021b2eeab3ff23eed8f236aff0,11970,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 9006 металлик",0,0
+img/fasadnye-kassety/smooth-ral9010.webp,95708f4258ceb73057a20fdb30b01ede2c784812493de37edf92b78a4a23be57,10744,1,k3d/fkass-smooth.html,"Прямая кассета со скрытым креплением, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/trapezoid-alu.webp,4a90562d6653330313c109a9dec0eae088f708fa4a13a09b394646f00d38a647,12624,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, Алюминий без покрытия",0,0
+img/fasadnye-kassety/trapezoid-r0.webp,7055afa08f03203d87d70fa10eeb02841ee28e5545d1d2efd54a1194464d57f6,79890,1,k3d/fkass-trapezoid.html,Чередование трапеций на фасаде,0,0
+img/fasadnye-kassety/trapezoid-r1.webp,7102d46e8a42489fd00ed4e6808df7738e93b6baa07e685c6efd724b697d194e,39708,1,k3d/fkass-trapezoid.html,Наклонный стык соседних кассет,0,0
+img/fasadnye-kassety/trapezoid-ral1011-660.webp,13061afd00cee0459e0fac2be46f7a687390a73985ab8df8b781ea9bbfdb5f82,6830,1,fasady/kassety/index.html,"Трапециевидная фасадная кассета, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/trapezoid-ral1011.webp,259bd478414408ad2ac4bf14d8d4f148b4d4e00a01568f25d16f4f8027fe64a7,14030,2,fasady/kassety/index.html | k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/trapezoid-ral3009.webp,2bfbd7d9429436d45aede7cafd6c4df846920cbf3fcc9cfdd8fc8060497e0521,12616,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/trapezoid-ral5005.webp,0b41a4c60285d9e85522e867665ee1a5f850d753f7e153fb027d84e3c55b94e6,13798,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 5005 синий",0,0
+img/fasadnye-kassety/trapezoid-ral6019.webp,90344a3e5f44890c702b8c08db63e7e20aee17002d84e8b46fb9e075c5dbe1e0,12636,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/trapezoid-ral7004.webp,8f86f17c6025e9a0509b5bece04b3eec2d12536ebc4b34934af88e32c15894c7,11754,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 7004 серый",0,0
+img/fasadnye-kassety/trapezoid-ral7021.webp,fe62c4e5eaa987f1eb76f54e80d20fd00e629d8efb3545f0c135cedc6745bac8,9360,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/trapezoid-ral7024.webp,d6e78eced690e422d11d8b3ccec1257d2af60939b528cd5aa1a8f044eb976336,9840,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 7024 графит",0,0
+img/fasadnye-kassety/trapezoid-ral7035.webp,1a10005033bde8b9901e1101252e36a0905b489bb437417a1f2236eb690dd947,12094,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/trapezoid-ral8002.webp,b05fe706d102efa8ad8b6ec1568f867f8ae22a47736b2c83dae5abc27ea8ee75,13098,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/trapezoid-ral8004.webp,e94ad2c69278ccf42d0d51480c75ab3aa59135308c9ac13df48dbd0205a4504f,14042,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/trapezoid-ral8017.webp,b985fbded22fc6a28c2bce9aa8b3711ca26192640a2ed037c1dbb0278f58de1d,10598,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/trapezoid-ral9002.webp,831d0377300c0fb57c03518fcf650045862809796295425bfdca2f5750b8aa15,12328,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/trapezoid-ral9003.webp,72e1c91487db28017f144c2bd42a8c55dcee69b87bcb5c948126bb7a06d126c5,11930,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 9003 белый",0,0
+img/fasadnye-kassety/trapezoid-ral9005.webp,39d101225fe76a18b3b469283d37bfa29e28a48439e03f86034fe819d9229a30,8964,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/trapezoid-ral9006.webp,22b69ede48a140e769255c4dab2bb5e8fc0304055af2205bcb6a21a2720e9bb6,12620,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 9006 металлик",0,0
+img/fasadnye-kassety/trapezoid-ral9010.webp,205a3d218d7b2f32613726f97d0089f7911f38bad3578c63239457e94d6883c9,12156,1,k3d/fkass-trapezoid.html,"Трапециевидная фасадная кассета, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/triangle-alu.webp,1447d0e1923825ec7895d0c78ca25509ff4da62e75fe20578afcf3a7885ef498,11032,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, Алюминий без покрытия",0,0
+img/fasadnye-kassety/triangle-r0.webp,b71723d88ebe3058644b87ba6d613abfe208b50d8a14df62ae1c06110a9db8cd,94438,1,k3d/fkass-triangle.html,Треугольные кассеты между витражами,0,0
+img/fasadnye-kassety/triangle-r1.webp,0c75379ee56aee19aa11451777195cb4939f549aa193eec421ecef68ca1a6e1e,67582,1,k3d/fkass-triangle.html,Стыки в вершинах треугольников,0,0
+img/fasadnye-kassety/triangle-ral1011.webp,162be65da87af3fb74d34aa9119215c6edcca2eec34bffad47a5af461d4bd0c3,12678,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/triangle-ral3009.webp,2212b35f7c6fe34626e042cc78a258b59f1fe94c3a39998ccdccb9af5dfccb16,11658,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/triangle-ral5005.webp,d7dad6e14724b632de72b6498ef1e2e7a8ea620049ac982c1207f9c805a69067,12612,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 5005 синий",0,0
+img/fasadnye-kassety/triangle-ral6019.webp,c27e920a8e327814b888fde49ed9715d4e37fafc812c4103fdb46e646111d4a5,11376,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/triangle-ral7004.webp,544977586d73b452659d6565a1fd2bad8c131a71d7559bffe58aa3867937ffea,10502,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 7004 серый",0,0
+img/fasadnye-kassety/triangle-ral7021.webp,31b6d78c860cd8a8959cb2225e29c8c47bc8457ca109595598916ce2d9df1270,9018,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/triangle-ral7024.webp,c66a9d60c1f6040e454e9c664fb0ff9c7e8fa7ac85dda2a8d4b8795b3b09a2b9,9286,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 7024 графит",0,0
+img/fasadnye-kassety/triangle-ral7035-660.webp,4e861d182c8bd16517548aa1d1a3b63c0f23e7c958ef509a669039cda37e238d,5268,1,fasady/kassety/index.html,"Треугольная фасадная кассета, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/triangle-ral7035.webp,c5ce8b3315778de5ef9153ec8340b49726abcc39b3535dfa06dc4201194d6123,10896,2,fasady/kassety/index.html | k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/triangle-ral8002.webp,cceec421595af4103263ba66f55ac30e199bd0783108e697ffa984add635d3f6,12186,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/triangle-ral8004.webp,6eddbc50edcc7fa0faf6934a1a8a1bc23aeb508554d6872ce53d99156e2fb1d9,12924,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/triangle-ral8017.webp,c28759f6e200783b4d4ed2ecb865398494dc992fcf3555778c67488b06f3398f,9954,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/triangle-ral9002.webp,81bde407fbd937e3acf8ae705a318a9b9e65f52660754b94a2926eee1926d836,10962,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/triangle-ral9003.webp,399c3f8335ef4860a150a6e792b8b2edef97896cb242387e211ad4be5fd3711f,10878,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 9003 белый",0,0
+img/fasadnye-kassety/triangle-ral9005.webp,10674b306378490620212a3f9f1d903f0452b2e9c1650bfa0eaa59c0b992d33a,8624,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/triangle-ral9006.webp,daacdb018bb40162306b73be21bdc792c6a682da327276b00581db9c7cdded95,11142,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 9006 металлик",0,0
+img/fasadnye-kassety/triangle-ral9010.webp,690ee1227755218135818b572d18ddedd6f0e7046d5f5c7f6d92a3a3738a8310,10894,1,k3d/fkass-triangle.html,"Треугольная фасадная кассета, RAL 9010 чисто-белый",0,0
+img/fasadnye-kassety/volume-alu.webp,982e01c337acc5901035e8ed8a30dc835abd2be3957ba52105ae902015534fcb,11898,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, Алюминий без покрытия",0,0
+img/fasadnye-kassety/volume-r0.webp,dc437e70e2f464b81e59a6673345992209b02df2020aaa202b0579d3462f9c65,73332,1,k3d/fkass-volume.html,Рельефная облицовка между окнами,0,0
+img/fasadnye-kassety/volume-r1.webp,918077795d7370fbd29f2c451b6e0ea24c4d2322be209ca2f351ad7892566292,43480,1,k3d/fkass-volume.html,Линии сгиба объёмных кассет,0,0
+img/fasadnye-kassety/volume-ral1011.webp,f404bdadb688b6e2ed946d8e0b5f585635f7da5de9227b9e155372c637a3db51,12736,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 1011 коричнево-бежевый",0,0
+img/fasadnye-kassety/volume-ral3009.webp,1a70ac3bf60299794b10e9f4688816c4f4d14a1f702702e458c781c2c3b989a2,11992,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 3009 оксидно-красный",0,0
+img/fasadnye-kassety/volume-ral5005.webp,209efe060764dd290837c31a5552f54b85984bb0ef091a44a0ffe62985539abb,13430,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 5005 синий",0,0
+img/fasadnye-kassety/volume-ral6019.webp,d07f1fb1f3f2b0b7b043664a21fac7df68ab5807af50674f8b936bcc20520f1b,11928,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 6019 пастельно-зелёный",0,0
+img/fasadnye-kassety/volume-ral7004.webp,26d57cc45a83e5a721174ce3b75ce5808b54a1ecc9cd2435b75c210f361e1e05,11196,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 7004 серый",0,0
+img/fasadnye-kassety/volume-ral7021.webp,c859ea74a8dfef72a702439b181c04b600c2e0aa37b4e733f8fc7d84b0ca74ca,9902,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 7021 чёрно-серый",0,0
+img/fasadnye-kassety/volume-ral7024-660.webp,d99810502c3972ea97c6f71a67b10d3b07902bba6656bc1215ff534634add9ef,4826,1,fasady/kassety/index.html,"Объёмная фасадная кассета с наклонными гранями, RAL 7024 графит",0,0
+img/fasadnye-kassety/volume-ral7024.webp,12a893080559d709feb4d663fc5307ab45d13fd6791a094e948590566a199415,10128,2,fasady/kassety/index.html | k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 7024 графит",0,0
+img/fasadnye-kassety/volume-ral7035.webp,6c08e7256f1744b70faf360fdfbce30cd4537a3e0e5a99e3eab2863fd0cfcced,11198,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 7035 светло-серый",0,0
+img/fasadnye-kassety/volume-ral8002.webp,8f81c3d1c694105d602fe8ca41948f9165f654b14b8d5a6d7c2d0bd00e3a2775,12152,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 8002 коричневый",0,0
+img/fasadnye-kassety/volume-ral8004.webp,3cac34734358406739f30263fa9a087827675e2169b019dc98061fd483ede312,13228,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 8004 медно-коричневый",0,0
+img/fasadnye-kassety/volume-ral8017.webp,c119922f21af4a725770f4f9216a7b1ad5d11c3c06be66c172a8708c40829d07,10654,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 8017 шоколад",0,0
+img/fasadnye-kassety/volume-ral9002.webp,94bd359eed15ceb734e98b5ab291c5392c258263f90efafe8653c7ad0306d9f0,11316,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 9002 серо-белый",0,0
+img/fasadnye-kassety/volume-ral9003.webp,1629dbfdbea105db9a285466039a0b36236c96b3c1e03f2e0e0a82481ef2e531,10880,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 9003 белый",0,0
+img/fasadnye-kassety/volume-ral9005.webp,03f0d443fef5ea437f8318d79652b8c97b5c637389aa2b1c899f0de434b90549,9048,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 9005 чёрный",0,0
+img/fasadnye-kassety/volume-ral9006.webp,2315ff2eeb4ec5306bd5997f62e00f88b5da3545c3c6b35e849b783aa2091dc7,11694,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 9006 металлик",0,0
+img/fasadnye-kassety/volume-ral9010.webp,9be8a27c02e995caabd064635ef897cfb685bd3eca246a23d5773548abf5d85a,11600,1,k3d/fkass-volume.html,"Объёмная фасадная кассета с наклонными гранями, RAL 9010 чисто-белый",0,0
 img/fence-1000-clean.png,27e1c6696920449c6fc1d0b22b58bf87f2ef1f76fe0e5950108542382ca9bff2,523925,0,,,0,0
 img/fence-800-clean.png,ab27ead872f49da82f020d96421127b47e3c09110c58b0f60c859ba6fec7f23b,341214,0,,,0,0
 img/furniture-1000-clean.png,db426238311698ed476de683deab03d01ca39b0ff24289121dbe2c111cdc98ae,511794,0,,,0,0
@@ -2764,53 +2944,53 @@ img/k3d/st3-dtech-lm-1-ral8017-m-640.webp,d2b237b548f23f12a0ac7b1eee70002e9fd975
 img/k3d/st3-dtech-lm-1-ral9016-m-1200.webp,7aef8e9231ecfda61210d5367598c246d19b265c1f36705576866e639273e4ff,20422,0,,,0,0
 img/k3d/st3-dtech-lm-1-ral9016-m-2400.webp,cadf431f8f15d5dd4077364bd0e5969d5c57232c00ddab184cab18d7b5f5505e,45118,0,,,0,0
 img/k3d/st3-dtech-lm-1-ral9016-m-640.webp,3930c78cc30b407894b818625d83c0c033d4b51316965fce4adf2af47ebfc73e,8510,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral1011-m-1200.webp,8ef25265ea1f61f3a001a9bfb14e197975d0e75be50d3b9068ce5c753a9da478,8386,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 1011 коричнево-бежевый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral1011-m-2400.webp,62d9c7b2b96f2e9feb75aadbbcebe22bbff6984429914d690aa3d58cba297d9b,19866,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 1011 коричнево-бежевый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral1011-m-1200.webp,8ef25265ea1f61f3a001a9bfb14e197975d0e75be50d3b9068ce5c753a9da478,8386,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral1011-m-2400.webp,62d9c7b2b96f2e9feb75aadbbcebe22bbff6984429914d690aa3d58cba297d9b,19866,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral1011-m-640.webp,e7a244f9db99d57383e84c031cfc41d9434a724bb6e0d59328912f033ac797bf,3190,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral3009-m-1200.webp,c719a4b9ba884583e9bb0b27dd061712b048ad3362b6428a967946ad6b16167f,11290,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 3009 оксидно-красный — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral3009-m-2400.webp,8f2d141c97a43b61079df4ec70028a16075acdadd80f943b96f4f79ffdb9c4a0,26596,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 3009 оксидно-красный — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral3009-m-1200.webp,c719a4b9ba884583e9bb0b27dd061712b048ad3362b6428a967946ad6b16167f,11290,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral3009-m-2400.webp,8f2d141c97a43b61079df4ec70028a16075acdadd80f943b96f4f79ffdb9c4a0,26596,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral3009-m-640.webp,edd59b8ab792a1d2d24740fcc3e53e3504b1c34955bb35cfe906ec55288dca36,4040,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral5005-m-1200.webp,3c0e7434e141aa8688b979f2d6e0922a1bbd853d3a18dd555d9ecd0015f478f9,11848,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 5005 синий — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral5005-m-2400.webp,d1d9f9aff8b9fd460e739d4396dd850573adcc234a4efba45609cdaacdc8c0d9,28104,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 5005 синий — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral5005-m-1200.webp,3c0e7434e141aa8688b979f2d6e0922a1bbd853d3a18dd555d9ecd0015f478f9,11848,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral5005-m-2400.webp,d1d9f9aff8b9fd460e739d4396dd850573adcc234a4efba45609cdaacdc8c0d9,28104,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral5005-m-640.webp,e8bd1173118f9dcc6bd5d92fb53548fa851c386a185c4ffb15e54b11fc841b5c,4322,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral6019-m-1200.webp,0c29221a7e1f9f2ed57e2ca3838f3461516c41fc8cce5eaea52439b35227b074,9124,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 6019 пастельно-зелёный — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral6019-m-2400.webp,f29c72e92abbbd20834d31f662bd50dd05336e76503e9c1d5e53a239fb801629,22196,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 6019 пастельно-зелёный — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral6019-m-1200.webp,0c29221a7e1f9f2ed57e2ca3838f3461516c41fc8cce5eaea52439b35227b074,9124,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral6019-m-2400.webp,f29c72e92abbbd20834d31f662bd50dd05336e76503e9c1d5e53a239fb801629,22196,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral6019-m-640.webp,429a22847241e1e2f37968121da0f0d79105faff491bec906753e20876461c7f,3416,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral7004-m-1200.webp,39bd925f20cb585af4ce67958f6732b4f54d3d0ad45a620579ca48eaa24dcfd3,8588,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7004 серый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral7004-m-2400.webp,98cfac7b3d79372998020a7fb1e409c09dd09bf189447eee77a9adefe7d8c32e,20938,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7004 серый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral7004-m-1200.webp,39bd925f20cb585af4ce67958f6732b4f54d3d0ad45a620579ca48eaa24dcfd3,8588,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral7004-m-2400.webp,98cfac7b3d79372998020a7fb1e409c09dd09bf189447eee77a9adefe7d8c32e,20938,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral7004-m-640.webp,1ee6260de018e76dad82f5a08fed3c24be0c92814a71dac97a570aa793a65d86,3086,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral7021-m-1200.webp,86a21a0b668e9651f7c43aad94f7be45318221359f2cd0469080d7882ede66ce,10784,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7021 чёрно-серый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral7021-m-2400.webp,32c9416c8b79ee4614f93e39ea1caee3e858ee37627db836f3fecb2ea6ebf834,27826,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7021 чёрно-серый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral7021-m-1200.webp,86a21a0b668e9651f7c43aad94f7be45318221359f2cd0469080d7882ede66ce,10784,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral7021-m-2400.webp,32c9416c8b79ee4614f93e39ea1caee3e858ee37627db836f3fecb2ea6ebf834,27826,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral7021-m-640.webp,dd0e450d16704b41501e318b642e63b84cd61e35e34f53bda71a9e93c0fdb249,3876,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral7024-m-1200.webp,7f33d0d7fbabafd91b8b756f3e6d3fcf01cc0829743023400820d8f05e334b8f,10676,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7024 графит — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral7024-m-2400.webp,193507480d07ce95587c02c6c2627e409bfdc67fbc92de3d04ac90a15f6af869,27428,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7024 графит — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral7024-m-1200.webp,7f33d0d7fbabafd91b8b756f3e6d3fcf01cc0829743023400820d8f05e334b8f,10676,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral7024-m-2400.webp,193507480d07ce95587c02c6c2627e409bfdc67fbc92de3d04ac90a15f6af869,27428,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral7024-m-640.webp,db8df3ddb492d7f7fee6c801f42d7965b26a6966a65452605b9cf713c93700a5,3796,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral7035-m-1200.webp,2830e0868617361c0c92546144cc53cd0a6df793d2bb5e6412bfac43dd263ca3,8472,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7035 светло-серый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral7035-m-2400.webp,ca4ce2656f1c2562b06c9a09a203261990df62bfc9fe03e16063c9c1235d4c0d,21216,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 7035 светло-серый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral7035-m-1200.webp,2830e0868617361c0c92546144cc53cd0a6df793d2bb5e6412bfac43dd263ca3,8472,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral7035-m-2400.webp,ca4ce2656f1c2562b06c9a09a203261990df62bfc9fe03e16063c9c1235d4c0d,21216,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral7035-m-640.webp,f819a912c85a07030cf4b15749f3c361cb4e2e0399b5db544f6f5306f0816ed0,3218,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral8002-m-1200.webp,a5412d44fd814617e9f10f2c2bca5439d10d90c9dbd43a47abf8b05e2d34c061,11204,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 8002 коричневый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral8002-m-2400.webp,2164f16f570d3e07b60e95d31891428149bb7a805b514983edc2b0dc3c3aaced,27924,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 8002 коричневый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral8002-m-1200.webp,a5412d44fd814617e9f10f2c2bca5439d10d90c9dbd43a47abf8b05e2d34c061,11204,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral8002-m-2400.webp,2164f16f570d3e07b60e95d31891428149bb7a805b514983edc2b0dc3c3aaced,27924,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral8002-m-640.webp,71f4607cebb8b862da87ac72f33c2c3c919e69be009933a018d56e12b1376f84,3938,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral8004-m-1200.webp,9d4a2cf23cd4f570d17737d894c75b42b7a472e7007567f034cb1dd3cfef43ab,11518,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 8004 медно-коричневый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral8004-m-2400.webp,2a7898124942580c7d4fdcbbd266dc4d08474e99e8c7ae4ca4018237f62b7b85,26820,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 8004 медно-коричневый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral8004-m-1200.webp,9d4a2cf23cd4f570d17737d894c75b42b7a472e7007567f034cb1dd3cfef43ab,11518,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral8004-m-2400.webp,2a7898124942580c7d4fdcbbd266dc4d08474e99e8c7ae4ca4018237f62b7b85,26820,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral8004-m-640.webp,c0f64abc3e1eab4fd130c15b67186241afbe32c3d4702589b2a6ea00439857da,4198,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral8017-m-1200.webp,7e7001719220bbe09f661ddd976e40ffd4b206acbf1ee816146002914be35182,10642,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 8017 шоколад — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral8017-m-2400.webp,8c7e2a2a4bad62b3eeb3a065e4a21c720eb2ba1f7a4ed594dfc603287196f71f,26780,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 8017 шоколад — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral8017-m-1200.webp,7e7001719220bbe09f661ddd976e40ffd4b206acbf1ee816146002914be35182,10642,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral8017-m-2400.webp,8c7e2a2a4bad62b3eeb3a065e4a21c720eb2ba1f7a4ed594dfc603287196f71f,26780,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral8017-m-640.webp,84dfb209ff70322e740a85b37e4aedb63d42f8f197ec7ff7d7dc0aa43de8362d,3890,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral9002-m-1200.webp,98adca645584be0a800b9bd2aef366602c966e4fde64fb6f77a7c565d83618ef,8972,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9002 серо-белый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral9002-m-2400.webp,7d9c7c3a9994ee1e1473ec7bc625e92d6d7e6f89533f9d420b451049be7338c0,22124,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9002 серо-белый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral9002-m-1200.webp,98adca645584be0a800b9bd2aef366602c966e4fde64fb6f77a7c565d83618ef,8972,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral9002-m-2400.webp,7d9c7c3a9994ee1e1473ec7bc625e92d6d7e6f89533f9d420b451049be7338c0,22124,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral9002-m-640.webp,0fb02639e2922a6c98df95b65dd18a74cad01efb26ce7f88b4d75618caff2c5a,3348,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral9003-m-1200.webp,a73f69f49c53a1cdab4a8e892aad120a1154dca4d715abd80b929b3d3577090e,8926,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9003 белый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral9003-m-2400.webp,5f0f1bdcebe5bd5a5685c8b4da99e9eabbb08402146157c20b486b1e3fb07e65,22336,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9003 белый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral9003-m-1200.webp,a73f69f49c53a1cdab4a8e892aad120a1154dca4d715abd80b929b3d3577090e,8926,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral9003-m-2400.webp,5f0f1bdcebe5bd5a5685c8b4da99e9eabbb08402146157c20b486b1e3fb07e65,22336,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral9003-m-640.webp,e8b75cdf871553cbc55d86ba5a247e5436e39d4c93da9e5a32ecc2a825dcf41c,3312,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral9005-m-1200.webp,4979cc82892a8e449a7b011d3ffb41a2531e7c6bf4993eb3e1a947278c8ad005,10436,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9005 чёрный — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral9005-m-2400.webp,fc91daf2cb17386ccea161da41e014c00eef6c049633e00a2d2ccf0221647812,26484,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9005 чёрный — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral9005-m-1200.webp,4979cc82892a8e449a7b011d3ffb41a2531e7c6bf4993eb3e1a947278c8ad005,10436,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral9005-m-2400.webp,fc91daf2cb17386ccea161da41e014c00eef6c049633e00a2d2ccf0221647812,26484,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral9005-m-640.webp,57049d88413c350ca62ad353abbec1df2fbd189bc39ea2fb51162d03802feb2f,3734,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral9006-m-1200.webp,07fef16f4451804d3a8a45de171e59d8a2bc124ce1bc4bb000837358a9db4fd0,7912,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9006 металлик — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral9006-m-2400.webp,46dccb6229b9575191f0908d8d5bb723d6935372297cc00e17c78213cd78fb8d,19824,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9006 металлик — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral9006-m-1200.webp,07fef16f4451804d3a8a45de171e59d8a2bc124ce1bc4bb000837358a9db4fd0,7912,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral9006-m-2400.webp,46dccb6229b9575191f0908d8d5bb723d6935372297cc00e17c78213cd78fb8d,19824,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral9006-m-640.webp,6a69af28f36263013fb9290edd3f121c537ed823409ab610bf450a8d21cf4551,2944,0,,,0,0
-img/k3d/st3-fkass-smooth-0-ral9010-m-1200.webp,30b4303e9d10323df2d21e7e9440b6ea4e52b12b11b9c3860fc90e9cabefcc64,9344,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9010 чисто-белый — изделие",0,0
-img/k3d/st3-fkass-smooth-0-ral9010-m-2400.webp,e5933a0cee80443fbe98f8202e3db0e020325088c82df412e93992c6cf081d56,22786,1,k3d/fkass-smooth.html,"Скрытое крепление, RAL 9010 чисто-белый — изделие",0,0
+img/k3d/st3-fkass-smooth-0-ral9010-m-1200.webp,30b4303e9d10323df2d21e7e9440b6ea4e52b12b11b9c3860fc90e9cabefcc64,9344,0,,,0,0
+img/k3d/st3-fkass-smooth-0-ral9010-m-2400.webp,e5933a0cee80443fbe98f8202e3db0e020325088c82df412e93992c6cf081d56,22786,0,,,0,0
 img/k3d/st3-fkass-smooth-0-ral9010-m-640.webp,86208425826ce5b64d2e74549b0228fd7ba213723c4737dc22e36ad69e135e86,3458,0,,,0,0
 img/k3d/st3-flin-horizontal-0-ral1011-m-1200.webp,dc32edd8bd34bf1c5753278ec4ee6e3df389b9142d5198ee357ec3067ddae3d2,21896,1,k3d/flin-horizontal.html,"Горизонтальная рейка, жалюзи, RAL 1011 коричнево-бежевый — фрагмент фасада",0,0
 img/k3d/st3-flin-horizontal-0-ral1011-m-2400.webp,f657112c2b9c19a3598ffd62e9723ca58d9b3487819c6e7fb5b597dc3ca14ac8,47914,1,k3d/flin-horizontal.html,"Горизонтальная рейка, жалюзи, RAL 1011 коричнево-бежевый — фрагмент фасада",0,0
@@ -4401,8 +4581,8 @@ img/k3d/st3-ph-dob-otliv-dob_otliv_viz-m-1200.webp,ca84363452c25901c14890c40a974
 img/k3d/st3-ph-dob-otliv-dob_otliv_viz-m-640.webp,2f3d855596c47c5605763698838cf35158afb1fdca55a33d6bbe8e3bef6a8e50,24644,0,,,0,0
 img/k3d/st3-ph-dob-parapet-dob_parapet_viz-m-1200.webp,c118ff8fbb9a4847e54ea77865a4d397679643976cb22422225f3382b7095095,26864,1,k3d/dob-parapet.html,"Парапетная крышка, Алюминий без покрытия — визуализация · изделие",0,0
 img/k3d/st3-ph-dob-parapet-dob_parapet_viz-m-640.webp,29a86c09b8cd9123e115b57c486dfd8f0a4a48f88dd7b1632b887ae09cafbfe2,11650,0,,,0,0
-img/k3d/st3-ph-fkass-open-fkass_open_viz-m-1200.webp,fc0f0509415c651a43fd1e28de393ff76015c7f2905fd011c5c29c2fc2e7a5ee,68986,2,fasady/kassety/index.html | k3d/fkass-open.html,"Открытое крепление, Алюминий без покрытия | Открытое крепление, Алюминий без покрытия — визуализация · изделие",0,0
-img/k3d/st3-ph-fkass-open-fkass_open_viz-m-640.webp,7de7bba35baa526a2da8ed91f09205d46768916ba6c463c80ff23c0586dd5bb4,17062,1,fasady/kassety/index.html,"Открытое крепление, Алюминий без покрытия",0,0
+img/k3d/st3-ph-fkass-open-fkass_open_viz-m-1200.webp,fc0f0509415c651a43fd1e28de393ff76015c7f2905fd011c5c29c2fc2e7a5ee,68986,0,,,0,0
+img/k3d/st3-ph-fkass-open-fkass_open_viz-m-640.webp,7de7bba35baa526a2da8ed91f09205d46768916ba6c463c80ff23c0586dd5bb4,17062,0,,,0,0
 img/k3d/st3-ph-lin-ln-5055-ln_5055_viz-m-1200.webp,965d9004d084421602cefea3c939ca32a78e7643cfc2fec37ccb623a7bb4d055,20034,0,,,0,0
 img/k3d/st3-ph-lin-ln-5055-ln_5055_viz-m-640.webp,53100cbb960ec0bc8ad40699999a7128df02544f6a05791b4497af659be56861,6328,0,,,0,0
 img/k3d/st3-ph-minplita-mp-wool-t24_wool-m-1200.webp,fa4c096a97f9d4db740cb1cc218620a009e675e2a65f39e44d1d339f7f6ac92f,80544,0,,,0,0
@@ -6432,6 +6612,12 @@ img/perf_pk6-600.png,4c4098609f94f817ed874d7254a806a3390ad88f45d601a3efcc6f0ce81
 img/perf_pk7-600.png,bb2ca09a97cac98db764f2df42475ae12c8a1943fe702b1d63ce8554c83a65da,179536,1,potolki/kassetnye/hook-on/index.html,Перфорация ПК-7,0,0
 img/perf_pk8-600.png,3b3e4a9e18d140854ce15b0120a0144a9915a138e18a7b13d22a5a9d11a9f6cb,76000,1,potolki/kassetnye/hook-on/index.html,Перфорация ПК-8,0,0
 img/perf_pk9-600.png,6ec84f0bf8c1aaee0313106e4fb36c4144b18d9cb0a15ad05aec5ef84b003b77,132903,1,potolki/kassetnye/hook-on/index.html,Перфорация ПК-9,0,0
+img/perforirovannye-ekrany-fasad-1600.webp,4122e10543ce5c840e0bc2f9c8b3bbc82ae23299260d4704662f3c17cc7eb5e0,442636,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,Белые перфорированные экраны поверх тёмных фасадных кассет,0,0
+img/perforirovannye-ekrany-fasad-360.webp,093127c7b19d8ab62332596d000235008dc311c1e16cc32dadc61bfc005f0084,27778,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,Белые перфорированные экраны поверх тёмных фасадных кассет,0,1
+img/perforirovannye-ekrany-fasad-800.webp,8959ac33d1c5fc598a3e599e897ec91f4251014695f3ad86ab0566c7d9ae0a0e,137794,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,Белые перфорированные экраны поверх тёмных фасадных кассет,0,0
+img/perforirovannye-ekrany-fragment-1600.webp,b31f04bf614d5944fc7678dd3cf9b9a3b61eba826805852fde385581f9d450cb,562490,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,Узор лазерной резки на экранах у входа в здание,0,0
+img/perforirovannye-ekrany-fragment-360.webp,05bb7f030d1f2fee8b69d12a9aa4fd27a0d66e16145ce1e004a8552fafebe1de,36958,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,Узор лазерной резки на экранах у входа в здание,0,1
+img/perforirovannye-ekrany-fragment-800.webp,45317bc583517f0842f3b0290b7571838e3db37b55b38cc4b97ccef3e539c98e,180860,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,Узор лазерной резки на экранах у входа в здание,0,0
 img/ph_airport-1000.webp,9c25ee0f4fb8926449b448266af7975d6995c534f456a5c6d689dd1a2df3366b,82200,1,index.html,Чёрные колонны с металлической облицовкой в зале аэропорта,0,0
 img/ph_airport-1200.webp,c1f37f615fab4acb20ceac21a1e1711b3a3608cb10348ec2a52b91f322494b0f,108174,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — Аэропорт «Толмачёво», г. Новосибирск · металл по обмеру",0,0
 img/ph_airport-1600.webp,57e378c709fec69d211ff9cbcdc3230316b92ca58199afee0734eb67bd85bad4,165044,1,steny-i-kolonny/oblicovka-kolonn/index.html,,0,0
@@ -6463,7 +6649,7 @@ img/ph_clean_corridor-800.webp,c5a1fda9ed79a24bcab175dbca8c41c912532af26f8eac6aa
 img/ph_fasad_dark-1600.webp,832db82543020405c75394d865a95cd94d24625c9a0e9d6ab361bdd96d1f2de3,103348,1,fasady/lineynye-paneli/index.html,,0,0
 img/ph_fasad_dark-1920.webp,e94510dac086517e3632e0579a577dc7e9795b36ce7e888aeb6ea8a1936e5fbb,129324,1,fasady/lineynye-paneli/index.html,Реечный фасад — фасад · линеарные панели · порошковая окраска,0,0
 img/ph_fasad_dark-800.webp,f95a3f6122137ee6c1f92735220a8d350e8619bfa2fc941678b108eca3b5b9e7,40646,1,fasady/index.html,Реечный фасад — фасад · линеарные панели · порошковая окраска,0,0
-img/ph_fasad_perf-1600.webp,60a4b35c0ae0be861fef66e98ba7bb92c1db2a6cc1083a556b4517259975acda,301424,1,fasady/perforirovannye-paneli/index.html,"Перфорированные фасадные панели — Фасад с перфорированными экранами, фасадные кассеты · перфорированные экраны",0,0
+img/ph_fasad_perf-1600.webp,60a4b35c0ae0be861fef66e98ba7bb92c1db2a6cc1083a556b4517259975acda,301424,1,fasady/perforirovannye-paneli/index.html,,0,0
 img/ph_fasad_perf-1920.webp,e69d30f63ad4de025d59adbef8887ab44029e702d62dc67c365f06336046f959,417010,1,fasady/perforirovannye-paneli/index.html,Перфорированные фасадные панели — фасад · перфорированные экраны поверх тёмной кассеты,0,0
 img/ph_fasad_perf-800.webp,373ea7e60907579232fdb245166834e72158bb1b47b70ff0dcc6e3136244d2ea,78726,1,fasady/index.html,Перфорированные фасадные панели — фасад · перфорированные экраны поверх тёмной кассеты,0,0
 img/ph_fasad_zk1-1200.webp,30f00b77b85642ca0ca997e464a1cd4cada2556e3dfe3103d07dbe6ad962f1d2,133874,2,fasady/index.html | fasady/kassety/index.html,"ЖК Freedom, Новосибирск — фасадные кассеты | Фасадные кассеты — ЖК Freedom, г. Новосибирск · два цвета",0,0
@@ -6981,7 +7167,7 @@ img/portfolio-project-soldat-tara-dec02-1-360.webp,5c1a2da93e98948d9dd9710f33968
 img/portfolio-project-soldat-tara-dec02-1-800.webp,04c9c8b69fed88a96bf598b8cb2e1a6ed7e565d5f1cacd3d697ed14204ce7a28,67014,1,obekty/index.html,"Памятник солдату — Тара. Фигура солдата у мемориальной стены | Памятник солдату, Тара",0,0
 img/portfolio-project-sportivnaya-1-1600.webp,b0180c74879e57b96d8ae00b0826eadd5fac3d883f6ab3d26e7becde4a840234,274344,2,o-zavode/index.html | obekty/index.html,Декоративный металлический элемент на колонне станции | Станция метро «Спортивная» · Новосибирск,0,0
 img/portfolio-project-sportivnaya-1-360.webp,0055655be142197afc4aecb18c93f32adfc8348b8694d0053fd77d3562f9d082,22780,2,o-zavode/index.html | obekty/index.html,,0,2
-img/portfolio-project-sportivnaya-1-800.webp,aac40ab61038ca4011c6f2f1555aaf47ce8091033f0ec521c02a16db22f14406,85920,1,obekty/index.html,"Декоративный металлический элемент на колонне станции | Станция метро «Спортивная», Новосибирск",0,0
+img/portfolio-project-sportivnaya-1-800.webp,aac40ab61038ca4011c6f2f1555aaf47ce8091033f0ec521c02a16db22f14406,85920,1,obekty/index.html,Декоративный металлический элемент на колонне станции,0,0
 img/portfolio-project-sportivnaya-2-1600.webp,738a0efb1bf389956c89be68ef39095b1c7d55291b9deddd5170286277bc2a1a,145472,1,obekty/index.html,Силуэт спортсмена в облицовке,0,0
 img/portfolio-project-sportivnaya-2-360.webp,138a41e67e5270a454621ca5cb2ad1b1fc4b5e9887b5b148fa1cc1a3e79f2cf1,15070,1,obekty/index.html,,0,1
 img/portfolio-project-sportivnaya-2-800.webp,1bddd9da9a4ba102d7129aef7f99461521dc4842656d664676b3e00e99036d37,46018,1,obekty/index.html,Силуэт спортсмена в облицовке,0,0
@@ -7209,8 +7395,8 @@ img/product-previews/st3-dtech-dm2pod-0-ral7035-m-1200.webp,d6fb513f0704bcfee93b
 img/product-previews/st3-dtech-dm2pod-0-ral7035-m-640.webp,43779a37d76ae0f1e1ce045fc137c017082fba1ade7723ba98b72d5c713d0d23,4674,0,,,0,0
 img/product-previews/st3-dtech-lm-0-ral7035-m-1200.webp,4287e9724af646595ce5efb9738d391901c6c9785dc29aa9cb7f7015305baa46,12898,0,,,0,0
 img/product-previews/st3-dtech-lm-0-ral7035-m-640.webp,8ec9e271681b087defafd631e3fcf491dd93fe338e4e8e73d951798723912065,5686,0,,,0,0
-img/product-previews/st3-fkass-smooth-0-ral9003-m-1200.webp,7e8a67d2a483decc6841af0e43a9ab32c5429545484f914cf6679c5c6b3652b3,8690,1,fasady/kassety/index.html,"Скрытое крепление, RAL 9003 белый",0,0
-img/product-previews/st3-fkass-smooth-0-ral9003-m-640.webp,399934c012ff41e5509974c6e6d6b98b9edeaac1aaaba2e23d353f26475bb0a7,3822,1,fasady/kassety/index.html,"Скрытое крепление, RAL 9003 белый",0,0
+img/product-previews/st3-fkass-smooth-0-ral9003-m-1200.webp,7e8a67d2a483decc6841af0e43a9ab32c5429545484f914cf6679c5c6b3652b3,8690,0,,,0,0
+img/product-previews/st3-fkass-smooth-0-ral9003-m-640.webp,399934c012ff41e5509974c6e6d6b98b9edeaac1aaaba2e23d353f26475bb0a7,3822,0,,,0,0
 img/product-previews/st3-flin-horizontal-0-ral9003-m-1200.webp,cc58227fed2f64a7eaafef7198f6056a168066a2a614c46afaf0cbdc01745d07,25330,1,fasady/lineynye-paneli/index.html,"Горизонтальная рейка, жалюзи, RAL 9003 белый",0,0
 img/product-previews/st3-flin-horizontal-0-ral9003-m-640.webp,9231a3768bdbd0016e0efc9ac76dc0b42b46a2d8c4a789dd1a4e70b61b80aa57,12956,1,fasady/lineynye-paneli/index.html,"Горизонтальная рейка, жалюзи, RAL 9003 белый",0,0
 img/product-previews/st3-flin-vertical-0-ral9003-m-1200.webp,c9de5bd399aa6b534a3a07052311f14814689489394e4a6e7faeb709b2c768e3,15692,1,fasady/lineynye-paneli/index.html,"Вертикальная рейка, RAL 9003 белый",0,0
@@ -7482,6 +7668,9 @@ img/sendvich-paneli-chistyh-pomeshcheniy-400.webp,b8a4005270cf3d54f4495742719e4d
 img/sendvich-paneli-chistyh-pomeshcheniy-800.webp,ac4048e9042c1736436dc21c1e2b00f871aec4e92f55277f74a510b41e7a0c0c,40748,0,,,0,0
 img/skruglyayushchie-profili-chistogo-pomeshcheniya-640.webp,1425815d26c53c43da885f5278ddb45c8d621067f0326b51daccbce07258fa99,20552,1,chistye-pomeshcheniya/index.html,Скругляющие профили и внутренний угол для примыканий,0,0
 img/soyuz-320.png,64b000a7298b8fb7fae00903f1bef0e8c444e2e96023849fd47c45476e62d2ff,2852,0,,,0,0
+img/sportivnaya-perforirovannye-kassety-1600.webp,5e2fceb1e887bc3e6b312c047e6c4b732d4f7e6a4727a1b2feeb5b3f0d29ab65,299450,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,"Треугольные кассеты с перфорацией на фасаде станции «Спортивная», Новосибирск",0,0
+img/sportivnaya-perforirovannye-kassety-360.webp,ba4199edb6e9e5c9a2839477c6b2c01a30d08a009874cc434667fc41d1ada1c8,21820,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,"Треугольные кассеты с перфорацией на фасаде станции «Спортивная», Новосибирск",0,1
+img/sportivnaya-perforirovannye-kassety-800.webp,75dbb4e43de9375e67e63adebc74afae4fafb1ddff9b4124d23e7242378509e1,85564,4,fasady/index.html | fasady/kassety/index.html | fasady/perforirovannye-paneli/index.html | obekty/index.html,"Треугольные кассеты с перфорацией на фасаде станции «Спортивная», Новосибирск",0,0
 img/stainless-textures/akvastil-chaotic-1448.webp,6e5dd0b19ac28a7b15e3e54dbb780275658ee0fb63e09bd734e98802a9097bac,476222,2,k3d/nerzhst-brush.html | steny-i-kolonny/nerzhaveyushchaya-stal/index.html,"Декоративная нержавеющая сталь, фактура «Хаотичная шлифовка»",0,0
 img/stainless-textures/akvastil-chaotic-640.webp,09b04c96b66bd51e45e70830327e00a6c8091f7ba682476ad2f6dd631e517c83,66874,2,k3d/nerzhst-brush.html | steny-i-kolonny/nerzhaveyushchaya-stal/index.html,"Декоративная нержавеющая сталь, фактура «Хаотичная шлифовка»",0,0
 img/stainless-textures/akvastil-circles-1448.webp,f486bfe2d0f5e0a61af5b98b6c58f1611db5b4040febb54497597d2848235f9c,447046,2,k3d/nerzhst-circles.html | steny-i-kolonny/nerzhaveyushchaya-stal/index.html,"Декоративная нержавеющая сталь, фактура «Круги»",0,0
@@ -7634,9 +7823,9 @@ img/v07_d2-1200.webp,ce9f69b7feb42683492a239054b80b82e9eab0c45934188de4e6c53e57e
 img/v07_gen-1200.webp,9a3005e1a22458447bdfe0502843d92f8f64292a1f95b69ea42e2ba3ef24db17,66868,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — Круглая колонна в галерее, Обшивка круглых и прямоугольных колонн",0,0
 img/v07_t1-1200.webp,5ab341a5bcee2dfbef5615310c65c87312968df347be554d69992b4a263e930e,249284,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — Прямоугольная колонна, Металлическая облицовка колонн",0,0
 img/v07_t2-1200.webp,298f45282a7dcfde8fe98da63ed46a08e4ef8e3f8461b79a43fbfeabff883d26,176174,1,steny-i-kolonny/oblicovka-kolonn/index.html,"Облицовка колонн — Колонна в торговом зале, Металлическая облицовка колонн",0,0
-img/v08_d1-1200.webp,15a57e345477c0eac96aedbc4774a227f3114b11906bfa174261dab03e8af2ea,43314,1,fasady/kassety/index.html,"Фасадные кассеты — Руст между кассетами, Фасадные кассеты · корзины для кондиционеров",0,0
-img/v08_d2-1200.webp,a48fed5e6d197d0dd9c1870a8ca7eac39eeca6b4a1b808c0f6f61a8306373b4d,19186,1,fasady/kassety/index.html,"Фасадные кассеты — Стык кассет на наружном углу, Фасадные кассеты · корзины для кондиционеров",0,0
-img/v08_gen-1200.webp,768e5a80321e5f690a4789a74d7874251d253e112e318532359b4f07bd9531b8,51566,1,fasady/kassety/index.html,"Фасадные кассеты — Кассета на фасаде, Фасадные кассеты · корзины для кондиционеров",0,0
+img/v08_d1-1200.webp,15a57e345477c0eac96aedbc4774a227f3114b11906bfa174261dab03e8af2ea,43314,1,fasady/kassety/index.html,Фасадные кассеты — Руст между кассетами,0,0
+img/v08_d2-1200.webp,a48fed5e6d197d0dd9c1870a8ca7eac39eeca6b4a1b808c0f6f61a8306373b4d,19186,1,fasady/kassety/index.html,Фасадные кассеты — Стык кассет на наружном углу,0,0
+img/v08_gen-1200.webp,768e5a80321e5f690a4789a74d7874251d253e112e318532359b4f07bd9531b8,51566,1,fasady/kassety/index.html,Облицовка фасада прямоугольными кассетами у окна,0,0
 img/v09_d1-1200.webp,7328d43d369b03b4481d966aed6b1503b8dbaa6e6194e2265691e48fe615d8af,16044,0,,,0,0
 img/v09_d2-1200.webp,1ad3aa5805da94ba5ab61e99617cb5629feb8daa505254a938243f26babe153b,7224,0,,,0,0
 img/v09_gen-1600.webp,8955b1472d60b3d06b655708358c3b32c998bc40a08bb492929a205d2217e57f,21906,0,,,0,0
