@@ -1,4 +1,4 @@
-// До согласия на статистику не загружаем виджет с историей переходов автоматически.
+// Загружаем Битрикс24 только по запросу из меню или по нажатию на кнопку чата.
 (function () {
   'use strict';
   if (window.self !== window.top || document.querySelector('[data-nzmo-chat]')) return;
@@ -61,7 +61,9 @@
     clearTimeout(timeout);
     button.remove();
     status.remove();
-    if (requested && !document.querySelector('dialog[open]')) {
+    const shouldOpen = requested && !document.querySelector('dialog[open]');
+    requested = false;
+    if (shouldOpen) {
       if (menuRequest) menuRequest.resolve(Promise.resolve().then(() => widget.open()));
       else widget.open();
     } else menuRequest?.resolve();
@@ -77,6 +79,20 @@
   });
 
   announce();
-  if (window.nzmoConsent) load();
-  else document.addEventListener('nzmo:consent', load, {once: true});
+
+  // Возврат через «Назад» может восстановить документ вместе с открытым чатом.
+  window.addEventListener('pagehide', () => {
+    if (!requested) return;
+    requested = false;
+    clearTimeout(timeout);
+    menuRequest?.resolve();
+    menuRequest = null;
+    button.disabled = false;
+    status.textContent = '';
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && document.querySelector('.bx-livechat-title')?.getClientRects().length) {
+      widget?.close?.();
+    }
+  });
 })();

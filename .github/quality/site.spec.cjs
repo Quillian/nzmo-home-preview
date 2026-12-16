@@ -995,3 +995,30 @@ test('mobile consultation uses live chat only when available and falls back to t
   await page.keyboard.press('Escape');
   await expect(page.locator('.burger')).toBeFocused();
 });
+
+
+test('Bitrix chat stays unloaded until a click, even after consent and navigation', async ({page}) => {
+  let loads = 0;
+  await page.route('https://crm.nzmo.ru/**', route => {
+    loads++;
+    return route.fulfill({
+      contentType: 'application/javascript',
+      body: `window.dispatchEvent(new CustomEvent('onBitrixLiveChat', {detail:{widget:{
+        open() { document.body.dataset.chatOpened = 'yes'; }
+      }}}));`
+    });
+  });
+  await page.goto('http://127.0.0.1:8765/');
+  await page.locator('[data-cookie-ok]').click();
+  await expect(page.locator('script[src*="crm.nzmo.ru"]')).toHaveCount(0);
+  await page.goto('http://127.0.0.1:8765/potolki/');
+  expect(await page.evaluate(() => window.nzmoConsent)).toBe(true);
+  await expect(page.locator('script[src*="crm.nzmo.ru"]')).toHaveCount(0);
+  expect(loads).toBe(0);
+  await page.getByRole('button', {name:'Открыть онлайн-чат'}).click();
+  await expect(page.locator('body')).toHaveAttribute('data-chat-opened','yes');
+  await page.reload();
+  await expect(page.locator('[data-nzmo-chat]')).toBeVisible();
+  await expect(page.locator('script[src*="crm.nzmo.ru"]')).toHaveCount(0);
+  expect(loads).toBe(1);
+});
