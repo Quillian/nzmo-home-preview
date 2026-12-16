@@ -2,29 +2,18 @@
 (function () {
   "use strict";
 
-  // These frames reserve their size in CSS. Keep the original URLs and native
-  // lazy loading for crawlers and for browsers without IntersectionObserver.
-  if ('IntersectionObserver' in window) {
+  // The head rule keeps native lazy images out of the initial viewport queue.
+  // Frame sizes are reserved in CSS. With no JS, native lazy loading takes over.
+  if (document.documentElement.classList.contains('defer-gallery')) {
     const near = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const box = entry.target;
-        near.unobserve(box);
-        box.querySelectorAll('img[data-nearby]').forEach(img => {
-          img.style.removeProperty('display');
-          img.removeAttribute('data-nearby');
-        });
+        entry.target.classList.add('nearby');
+        near.unobserve(entry.target);
       }
-    }, {rootMargin: '320px 0px'});
-    const frames = document.querySelectorAll('[data-stage], [data-stage-strip], .dg4__ph, .maf-photo');
-    const below = Array.from(frames).filter(box => box.getBoundingClientRect().top > innerHeight + 320);
-    below.forEach(box => {
-      box.querySelectorAll('img[loading="lazy"]:not([style])').forEach(img => {
-        img.dataset.nearby = '';
-        img.style.display = 'none';
-      });
-      near.observe(box);
-    });
+    }, {rootMargin: '240px 0px'});
+    document.querySelectorAll('[data-stage], [data-stage-strip], .dg4__ph, .maf-photo').forEach(box => near.observe(box));
+    window.nzmoGalleryReady = true;
   }
 
   // Бургер и мега-меню
