@@ -652,6 +652,19 @@ for(const route of ['/kontakty/','/o-zavode/']) test('map loads automatically an
   await expect(overview).toHaveCount(0);
  }
  await expect(page.locator('.location-card a[href*="directions"]')).toHaveCount(2);await expect(page.locator('.location-fallback a')).toHaveCount(2);
+ await page.evaluate(()=>document.fonts.ready);
+ for(const width of [1440,761,390]){
+  await page.setViewportSize({width,height:900});
+  const [first,last,map,links]=await page.locator('.location-card,.location-stage,.location-fallback').evaluateAll(nodes=>nodes.map(el=>el.getBoundingClientRect().toJSON()));
+  if(width>760){
+   expect(first.top).toBeCloseTo(map.top,0);
+   expect(last.bottom).toBeCloseTo(map.bottom,0);
+   expect(first.height).toBeCloseTo(last.height,0);
+  }else{
+   expect(map.top).toBeGreaterThan(last.bottom);
+  }
+  expect(links.top).toBeGreaterThan(map.bottom);
+ }
 });
 for(const route of ['/kontakty/','/o-zavode/']) test('map keeps both addresses when 2GIS is unreachable '+route,async({page})=>{
  await page.route('https://widgets.2gis.com/**',r=>r.abort());

@@ -40,13 +40,9 @@
 .av2-story__copy{border-left:1px solid #d1a250;padding-left:clamp(20px,3vw,46px)}
 .av2-story__copy p{margin:0;color:#384a5c;font-size:clamp(16px,1.28vw,20px);line-height:1.65}
 .av2-story__copy p+p{margin-top:1em}
-.av2 .location-map-column{display:contents}
-.av2 .location-card{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.av2 .location-fallback{grid-column:2;margin-top:0}
 @media(max-width:760px){
   .av2-story__grid{grid-template-columns:1fr;gap:28px}
   .av2-story__copy{border-left:0;padding-left:0}
-  .av2 .location-fallback{grid-column:1}
 }
 .factory-growth{padding:0 0 100px;background:#fff}
 .factory-growth__heading{margin-bottom:32px}
