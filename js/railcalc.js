@@ -75,7 +75,7 @@
         ["Замок рейки", base.lock, r.lock],
         ["Торцевая заглушка", base.caps, r.caps],
         ["Соединитель стрингера", base.stringerConn, r.stringerConn]
-      ]);
+      ], r.kg);
       if (cta) cta.dataset.cfg = "рейка " + h + " × " + b + ", шаг " + g + " мм, длина " + f(L) + " мм, " + f(i.area) + " м²";
     }
     box.addEventListener("click", function (e) {

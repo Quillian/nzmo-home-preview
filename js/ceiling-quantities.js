@@ -1,5 +1,7 @@
 // Both columns come from the same product calculator. Per-m² values include lot rounding.
-window.nzmoQuantities = function (box, area, rows) {
+window.nzmoQuantities = function (box, area, rows, kg) {
+  // The calculator hub uses the same order totals as the table, before formatting.
+  if (box.closest('.calc-hub')) box.nzmoBill = { area, totals: rows.map(row => row[2]), kg };
   const target = box.querySelector('[data-quantities]');
   const format = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:3});
   const per = n => n && n / area < 0.001 ? '<0,001' : format.format(n / area);

@@ -287,6 +287,7 @@
       var w = x[1] * (x[2] || 0), v = x[1] * (x[3] || 0); W += w; V += v; N += x[1];
       return "<tr><td>" + x[0] + "</td><td>" + x[1] + "</td><td>" + f(w, 1) + "</td><td>" + f(v, 3) + "</td></tr>";
     }).join("") + "<tr class=\"gc-total\"><td>Итого</td><td>" + N + "</td><td>" + f(W, 1) + "</td><td>" + f(V, 3) + "</td></tr>";
+    return W;
   }
   function calcNum(box, n) { return parseFloat((box.querySelector("[name=" + n + "]").value || "0").replace(",", ".")) || 0; }
   var up = function (x) { return Math.ceil(x - 1e-9); };
@@ -328,7 +329,7 @@
       q("[data-gc-kg]").innerHTML = f(kg) + " <small>кг</small>";
       var quantities = P.map(function (x, i) { return [x[0], base[i][1], x[1]]; });
       quantities.push(["Подвес", up(s * r.podves), up(sf * r.podves)]);
-      window.nzmoQuantities(box, s, quantities);
+      window.nzmoQuantities(box, s, quantities, kg);
       cta.dataset.cfg = "грильято " + c + "×" + c + ", h" + h + ", площадь " + f(s) + " м², периметр " + f(p) + " м";
       cta.href = "/produktsiya/?config=" + encodeURIComponent(cta.dataset.cfg) + "#cta";
     }
@@ -381,8 +382,8 @@
         return parts;
       }
       var parts = bill(sf), base = bill(s);
-      calcTable(rows, parts);
-      window.nzmoQuantities(box, s, parts.map(function (x, i) { return [x[0], base[i][1], x[1]]; }));
+      var frameKg = calcTable(rows, parts);
+      window.nzmoQuantities(box, s, parts.map(function (x, i) { return [x[0], base[i][1], x[1]]; }), frameKg);
       cta.href = "/produktsiya/?config=" + encodeURIComponent("потолок Т24, заполнение: " + t + ", модуль " + dimensions + " мм, площадь " + s + " м², периметр " + p + " м") + "#cta";
     }
     materials.forEach(function (button) {
