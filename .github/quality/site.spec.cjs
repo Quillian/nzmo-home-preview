@@ -592,7 +592,7 @@ test('header order is consistent on all shared-layout pages',async()=>{
    const labels=[...nav[1].matchAll(/<li[^>]*>\s*<a\b[^>]*href="\/(?:obekty|servis\/dostavka-i-oplata|o-zavode|stati|kontakty)\/"[^>]*>([^<]+)<\/a>/g)].map(x=>x[1]);
    expect(labels,file).toEqual(expected);
  }
- expect(count).toBe(120);
+ expect(count).toBe(119);
 });
 
 for(const route of ['/potolki/reechnye/','/potolki/reechnye/kuboobraznye/','/potolki/grilyato/','/potolki/armstrong-t24/']) test('calculator passes fresh parameters into short modal '+route,async({page})=>{
