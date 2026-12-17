@@ -175,17 +175,21 @@
 }
 .maf-contact__person {
   position: relative;
+  overflow: clip;
+  --portrait-top: 106px;
   margin: 0;
   background: radial-gradient(ellipse at 38% 28%, #eeeae3, #ded8ce);
 }
 .maf-contact__person img {
   display: block;
   position: absolute;
-  bottom: 0;
+  top: var(--portrait-top);
   width: 100%;
-  height: calc(100% - 118px);
+  height: calc(100% - var(--portrait-top));
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center top;
+  transform-origin: center top;
+  transform: scale(1.95);
 }
 .maf-contact__person figcaption { padding: clamp(24px, 2.8vw, 40px); display: grid; gap: 5px; }
 .maf-contact__person strong { font: 500 clamp(20px, 2vw, 28px)/1.2 var(--font-display); color: var(--navy-800); }
@@ -208,13 +212,13 @@
   .maf-contact__grid { min-height: clamp(395px, 33.5vw, 483px); }
 }
 @media (min-width: 761px) and (max-width: 1000px) {
-  .maf-contact__person img { width: 120%; max-width: none; left: -10%; }
+  .maf-contact__person { --portrait-top: 98px; }
 }
 @media (max-width: 760px) {
   .maf-contact__grid { max-width: 540px; grid-template-columns: minmax(0,1fr); border-radius: 16px; }
   .maf-contact__person { display: flex; flex-direction: column; }
   .maf-contact__person figcaption { order: -1; padding: 20px 22px 4px; }
-  .maf-contact__person img { position: static; height: clamp(215px, 56vw, 275px); }
+  .maf-contact__person img { position: static; height: auto; aspect-ratio: 960 / 836; }
   .maf-contact__body { padding: 24px 22px 28px; }
 }
 @media (max-width: 1000px) {
