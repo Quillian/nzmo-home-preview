@@ -1,0 +1,14 @@
+.product-examples .product-examples__grid .photo { grid-column:auto }
+.product-examples .photos.product-examples__grid .photo img { display:block; aspect-ratio:3/2; object-position:50% 50% }
+.product-examples .product-examples__grid.photos--2 .photo img { aspect-ratio: 16/9 }
+.product-examples__grid { row-gap:36px }
+.product-examples .photo figcaption { margin-top:16px; font-size:16px; line-height:1.45; color:var(--text-muted) }
+.product-examples .photo b { font-size:19px; line-height:1.25; margin-bottom:6px }
+.product-examples .photo .meta { margin-top:9px; font-size:12px; letter-spacing:.08em }
+.product-examples h2 { hyphens:none; text-wrap:balance }
+.section--white + .product-examples { padding-top:0 }
+@media (max-width:760px) {
+  .product-examples .product-examples__grid { grid-template-columns:1fr; gap:30px }
+  .product-examples .photo figcaption { margin-top:12px; font-size:15px }
+  .product-examples .photo b { font-size:18px }
+}

@@ -15,15 +15,8 @@
 .kd-facade[id^="kd-korz-"] .kd__fig--ph { background:var(--product-preview-bg) }
 .kd-facade .facade-pattern { background:#e4e4e2 }
 .kd-facade .facade-pattern img { object-fit:contain }
-.facade-example { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,5vw,82px); align-items:center }
-.facade-example figure { margin:0 }
-.facade-example img { display:block; width:100%; height:auto; border-radius:var(--radius) }
-.facade-example figcaption { margin-top:12px; font-size:14px; color:var(--text-body) }
-.facade-example p { margin:18px 0 0; line-height:1.55 }
 @media (max-width:820px) {
-  #tipy .facade-type-head h2, .facade-example h2 { hyphens:none; text-wrap:balance; overflow-wrap:anywhere }
-  .facade-example { grid-template-columns:1fr }
-  .facade-example figure { order:1 }
+  #tipy .facade-type-head h2 { hyphens:none; text-wrap:balance; overflow-wrap:anywhere }
 }
 
 #raschet-doborov { padding-bottom:0 }
@@ -59,8 +52,8 @@
   font-size:14px;
   padding:clamp(22px,2.2vw,36px) 6% 0;
 }
-.trim-quote__example span { display:flex; gap:10px; align-items:center; font-weight:600; color:var(--navy-800) }
-.trim-quote__example span::before { content:""; width:4px; height:4px; background:var(--ochre-600); border-radius:50% }
+.trim-quote__example figcaption span { display:flex; gap:10px; align-items:center; font-weight:600; color:var(--navy-800) }
+.trim-quote__example figcaption span::before { content:""; width:4px; height:4px; background:var(--ochre-600); border-radius:50% }
 .trim-quote__drawing { position:relative; width:94%; margin:auto; aspect-ratio:4/3 }
 .trim-quote__drawing img { position:absolute; width:90%; height:90%; inset:5%; filter:drop-shadow(0 16px 10px rgba(27,45,66,.15)) }
 .trim-quote__drawing svg { position:absolute; inset:0; width:100%; height:100%; font:500 46px var(--font-text) }
@@ -88,4 +81,45 @@
 @media (max-width:360px) {
   .trim-quote__drawing svg { font-size:64px; stroke-width:5 }
   .trim-quote__example figcaption { font-size:12px }
+}
+
+.project-guide { padding-bottom:0 }
+.project-guide .trim-quote > * { min-width:0 }
+.project-guide .trim-quote__example { min-height:0 }
+.project-guide h2 { font-size:clamp(25px,2.25vw,40px); overflow-wrap:anywhere }
+.quote-scene { grid-area:drawing; align-self:stretch; position:relative; margin:0; isolation:isolate; color:white; background:var(--navy-800) }
+.quote-scene img { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; z-index:-1 }
+.quote-scene figcaption { position:absolute; inset:auto 0 0; padding:60px 6% 6%; background:linear-gradient(transparent,rgba(11,20,32,.85)); font-size:16px }
+.project-guide .btn { max-width:100%; height:auto; min-height:54px; white-space:normal; padding:14px 22px; line-height:1.25 }
+.pattern-demo, .rail-demo { padding:clamp(22px,3vw,48px); gap:28px; justify-content:space-between }
+.pattern-demo figcaption, .rail-demo figcaption { padding:0; flex-wrap:wrap }
+.pattern-demo div { margin-block:auto; position:relative; filter:drop-shadow(0 14px 12px rgba(27,45,66,.16)) }
+.pattern-demo img { width:100%; height:auto; display:block }
+.pattern-demo div::after { content:""; position:absolute; inset:0 auto 0 50%; width:1%; transform:translateX(-50%); background:linear-gradient(90deg,#09121b,#526274); box-shadow:0 0 0 1px var(--navy-800),0 0 0 .75vw #16304a; clip-path:inset(0 -1vw) }
+.rail-demo__slats {
+  flex:1;
+  min-height:210px;
+  max-height:330px;
+  background:repeating-linear-gradient(90deg,#eee 0%,#d1d6d9 4.7%,#acb8bd 4.9%,#465260 5%,#1b2430 5.3%,#36414e var(--pitch,10%)) center;
+  box-shadow:0 14px 20px -10px rgba(27,45,66,.3);
+}
+.rail-demo__values { display:flex; justify-content:space-between; gap:6px; color:var(--text-muted); font-size:15px }
+.rail-demo__values b { display:block; color:var(--navy-800); font-size:clamp(17px,1.35vw,22px); margin-top:3px; white-space:nowrap }
+.rail-demo__controls { grid-area:list; color:var(--text-body); font-size:17px; line-height:1.5 }
+.rail-demo__controls p { margin:0 }
+.rail-demo__controls label { display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:baseline; margin-top:24px; font-weight:600; color:var(--navy-800) }
+.rail-demo__controls output { font-size:20px; font-variant-numeric:tabular-nums }
+.rail-demo__controls input { display:block; padding:0; width:100%; height:36px; margin:4px 0 20px; cursor:pointer; accent-color:var(--navy-800) }
+.rail-demo__controls input:focus-visible { outline:2px solid var(--ochre-600); outline-offset:3px }
+@media (max-width:820px) {
+  .quote-scene { aspect-ratio:3/2 }
+  .quote-scene figcaption { font-size:14px }
+  .project-guide h2 { font-size:clamp(21px,5.6vw,30px) }
+  .pattern-demo, .rail-demo { gap:18px }
+  .pattern-demo div { width:100%; max-width:500px; margin-inline:auto }
+  .rail-demo__slats { min-height:0; flex:none; height:clamp(130px,38vw,245px) }
+  .rail-demo__controls { margin-inline:var(--inset); font-size:16px }
+  .rail-demo__values { font-size:14px; gap:4px }
+  .rail-demo__controls label { margin-top:18px }
+  .rail-demo__controls input { margin-bottom:14px }
 }
