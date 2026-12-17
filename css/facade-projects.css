@@ -83,7 +83,10 @@
   .trim-quote__example figcaption { font-size:12px }
 }
 
-.project-guide { padding-bottom:0 }
+.project-guide.section--page { padding-bottom:0 }
+.project-guide.section--white { padding-top:0 }
+.project-guide.section--white + .section--white { padding-top:0 }
+.project-guide.section--white .trim-quote { background:color-mix(in srgb, var(--navy-800) 4%, var(--white)); border:1px solid var(--border-hair) }
 .project-guide .trim-quote > * { min-width:0 }
 .project-guide .trim-quote__example { min-height:0 }
 .project-guide h2 { font-size:clamp(25px,2.25vw,40px); overflow-wrap:anywhere }
@@ -123,3 +126,7 @@
   .rail-demo__controls label { margin-top:18px }
   .rail-demo__controls input { margin-bottom:14px }
 }
+
+#kd-fperf-screen .kd__fig--ph img { object-fit:contain; background:var(--product-preview-bg) }
+/* Keep the screens in view above the unfinished paving in the archive photo. */
+.photo img[src$="/ekrany-na-fasade-800.webp"] { object-view-box:inset(5% 7% 21% 9%) }

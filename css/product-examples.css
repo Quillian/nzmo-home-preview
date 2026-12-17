@@ -12,3 +12,10 @@
   .product-examples .photo figcaption { margin-top:12px; font-size:15px }
   .product-examples .photo b { font-size:18px }
 }
+
+@media (min-width:761px) {
+  .product-examples .product-examples__grid--five { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .product-examples .product-examples__grid--five .photo { grid-column:span 2 }
+  .product-examples .product-examples__grid--five .photo:nth-child(-n+2) { grid-column:span 3 }
+  .product-examples .product-examples__grid--five .photo:nth-child(-n+2) img { aspect-ratio:16/9 }
+}
