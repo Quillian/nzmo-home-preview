@@ -1,23 +1,10 @@
 .photos.facade-projects .photo:first-child { grid-column:auto }
 .photos.facade-projects .photo:first-child img { aspect-ratio:3/2;object-position:left center }
-.facade-projects .photo > a { display:block;border-radius:var(--radius);overflow:hidden }
-.facade-projects .photo > a:focus-visible { outline:3px solid var(--navy-900);outline-offset:4px }
-.facade-projects .photo > a img { display:block;transition:transform .4s ease }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .facade-projects .photo > a:hover img { transform:scale(1.03) }
-}
+.facade-projects .photo img { display:block }
 
 @media (min-width:1101px){.k3.facade-cassettes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #tipy:has(.facade-cassettes) .section-head .lead{max-width:none;margin-top:16px}
 
 .photos.facade-details-grid .photo:first-child { grid-column:auto }
 .photos.facade-details-grid .photo:first-child img { aspect-ratio:3/2 }
-@media (min-width:901px) {
-  .kd[id^="kd-fkass-"] .kd__fig[data-w="m"] {
-    display:grid;align-items:center;background:linear-gradient(#11161c,#222933 48%,#292f38 84%,#1c2129)
-  }
-  .kd[id^="kd-fkass-"] .kd__fig[data-w="m"][hidden] { display:none }
-  .kd[id^="kd-fkass-"] .kd__fig[data-w="m"] img {
-    height:auto;max-height:100%;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)
-  }
-}
+.kd[id^="kd-fkass-"] .kd__fig[data-w="m"] { background:var(--product-preview-bg) }
