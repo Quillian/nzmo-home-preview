@@ -37,15 +37,51 @@
 .load-options .load-toggle{display:grid;grid-template-columns:1fr 1fr;background:#f0f2f4}
 .load-options .load-toggle button{padding:5px}
 .load [data-reset]{font-size:14px;margin-top:24px;padding:3px 0;border-bottom:1px dotted currentColor}
-.load [data-reset]:enabled:hover,.load-notes summary:hover{color:#875d20}
-.load [data-pack-note],.load-notes{font-size:14px;line-height:1.5;color:#516174}
+.load [data-reset]:enabled:hover,.load-help:hover{color:#875d20}
+.load [data-pack-note]{font-size:14px;line-height:1.5;color:#516174}
 .load [data-pack-note]:not(:empty){margin-top:14px}
 .load [data-pack-note] div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e8ebee}
 .load [data-pack-note] p{margin:12px 0 0}
-.load-caption{font-size:14px;color:#516174;line-height:1.45;margin:14px 0 0}
-.load-notes{margin:8px 0 0;max-width:84ch}
-.load-notes summary{cursor:pointer;font-size:15px;color:#263b50}
-.load-notes p{margin:10px 0 0}
+.load-fleet{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px clamp(20px,2.5vw,46px);margin-bottom:14px;background:#fcf1da;border-left:5px solid #d1a250;border-radius:4px 14px 14px 4px}
+.load-fleet h3{margin:0 0 6px;font:500 clamp(20px,1.7vw,32px)/1.2 var(--font-display);letter-spacing:-.03em}
+.load-fleet p,.load-foot p{margin:0;line-height:1.45}
+.load-fleet p{font-size:16px}
+.load-fleet .load-nav{flex:none;padding:5px;gap:16px;background:white;border-radius:10px;font-size:16px}
+.load-fleet .load-nav button{background:#1b2d42;color:white;width:44px;height:44px;border-radius:7px;line-height:40px;font-size:30px}
+.load-fleet .load-nav button:enabled:hover{background:#05445e}
+.load-fleet .load-nav button:disabled{background:#eef1f3;color:#7e8993;opacity:1}
+.load-foot{display:flex;gap:12px 30px;flex-wrap:wrap;align-items:center;margin-top:18px;font-size:14px;color:#516174}
+.load-foot .load-help{font-size:16px;font-weight:500;display:inline-flex;align-items:center;gap:9px;color:#1b2d42;padding:6px 0}
+.load-help::before{content:'i';border:1.5px solid currentColor;width:19px;height:19px;line-height:17px;border-radius:50%;font:600 14px/17px var(--font-text);text-align:center}
+.load-foot .load-help:hover{color:#875d20}
+html:has(.load-modal[open]){overflow:hidden}
+.load-modal{padding:0;border:none;background:#fff;margin:auto;color:#1b2d42;border-radius:16px;width:min(670px,94vw);max-width:94vw;max-height:90dvh;overscroll-behavior:contain}
+.load-modal::backdrop{background:rgb(10 27 44 / .56);backdrop-filter:blur(4px)}
+.load-modal-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;gap:12px;padding:24px 28px 14px}
+.load-modal-head h2{margin:0;font:500 clamp(20px,2vw,28px)/1.2 var(--font-display);letter-spacing:-.03em}
+.load-modal-head button{width:42px;height:42px;flex:none;border-radius:50%;background:#eef2f4;font:28px/1 var(--font-text)}
+.load-modal-body{padding:0 28px 26px;color:#344a60;font-size:15px;line-height:1.48}
+.load-modal-body h3{margin:18px 0 6px;color:#1b2d42}
+.load-modal-body p{margin:0}
+.load-modal-body table{width:100%;margin:16px 0;border-collapse:collapse;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.load-modal-body :is(th,td){padding:9px 8px;border-bottom:1px solid #dae1e6;text-align:left;font-weight:400}
+.load-modal-body thead th{background:#f1f4f6;font-weight:500}
+.load-modal-body :is(th,td):last-child{text-align:right;font-weight:500}
+.load-modal-body .load-modal-note{margin-top:18px;border-left:3px solid #d1a250;padding-left:14px}
+@media(max-width:850px){
+  .load-fleet{flex-direction:column;align-items:flex-start}
+  .load-fleet .load-nav{width:100%;justify-content:space-between}
+}
+@media(max-width:640px){
+  .load .load-fleet h3{font-size:19px}
+  .load-fleet{padding:16px;gap:14px}
+  .load-fleet p{font-size:14px}
+  .load-modal-head{padding:16px}
+  .load-modal-body{padding:0 16px 18px;font-size:14px}
+  .load-modal-body table{font-size:12px}
+  .load-modal-body :is(td,th){padding:7px 4px}
+  .load-modal-body td:nth-child(2){min-width:100px}
+}
 @media(max-width:1050px){
   .load-stage,.load-options{padding:20px}
   .load-stats small{font-size:12px}

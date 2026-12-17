@@ -12,19 +12,23 @@
     function add(kind, label, l, w, h, count = 1, tiers = 1) {
       for (let i=0; i<count; i++) items.push({kind,label,l,w,h,tiers});
     }
-    function boxes(count, perLayer, layers, height, length, label) {
+    function boxes(count, perLayer, limit, height, span, label) {
+      // Rebuild shorter pallets when the user specifies a low body.
+      const layers = max(1,min(limit,floor((options.height-150)/height)));
       while (count > 0) {
         const used = min(layers, ceil(count / perLayer));
-        add('pallet',label,length,1200,150 + height * used);
+        add('pallet',label,span,span,150 + height * used);
+        items.at(-1).layers = used;
         count -= layers * perLayer;
       }
     }
     // Combine cartons into strapped bundles, keeping the longest dimension.
     function bundle(count, l, w, h, label) {
       while (count > 0) {
-        const cols = min(3,count);
-        add('bundle',label,l,cols*w,min(4,ceil(count/cols))*h);
-        count -= 12;
+        const cols = min(3, count, max(1,floor(options.width/w)));
+        const tiers = min(4,max(1,floor(options.height/h)));
+        add('bundle',label,l,cols*w,min(tiers,ceil(count/cols))*h);
+        count -= cols*tiers;
       }
     }
     let estimate;
@@ -35,31 +39,38 @@
       const inner = tall ? 1000 : 450;
       const capacity = floor(floor(1000/(b+2)) * floor(inner/(h+2)) * 1.96);
       const hangerBoxes = ceil(hangers/100);
-      const fittings = strings * .00624 + (connectors+locks+joints) * .0004 + caps * .001 + hangerBoxes * .00816;
+      // Nested V stringers in packs of up to 50. Estimate the fittings by volume.
+      const stringVolume = .088 * 3 * (.031 * ceil(strings/50) + .002 * (strings-ceil(strings/50)));
+      const fittings = stringVolume + (connectors+locks+joints) * .0004 + caps * .001 + hangerBoxes * .00816;
       const space = rails / capacity + fittings / (3 * inner / 1000);
       const weight = (kg + 2.8 * hangerBoxes) / (tall ? 670 : 590);
       add('crate','Обрешётка ' + options.crate,3050,1150,tall ? 1250 : 800,
         ceil(max(space,weight)),tall ? 2 : 3);
-      estimate = 'Обрешётка ' + options.crate + ' — ' + dimensions(items[0]) +
-        '. Число мест оцениваем по сечению и количеству реек, объёму комплектующих и массе. На тару оставляем около ' +
-        (tall ? 130 : 110) + ' кг. В штабеле показываем до ' + (tall ? 'двух' : 'трёх') + ' ярусов. Вес заказа указан без тары и подвесов.';
+      estimate = 'В одну обрешётку входит до '+fmt(capacity)+' реек сечением '+h+' × '+b+' мм без комплектующих. '+
+        'Учитываем место для стрингеров и крепежа. На обрешётку отводим около '+
+        (tall ? 130 : 110)+' кг, на содержимое — до '+(tall ? 670 : 590)+' кг. Вес заказа указан без тары и подвесов.';
     } else if (system === 'grilyato') {
       const [a,b,long,mid,short,,wall,hangers] = n;
       const high = options.high;
       const small = ceil(a/(high?156:208)) + ceil(b/(high?156:208)) + ceil(short/(high?156:208));
       const medium = ceil(mid/(high?90:120));
-      // 2 × 603 mm or one 1215 mm carton across; reserve full rows.
-      const rows = ceil(small/8) + ceil(medium/7);
-      boxes(rows,1,7,135,medium ? 1215 : 1206,'Профили грильято');
+      // Potok alternates the layer orientation. Reserve the overhang on both axes.
+      const span = medium ? 1215 : 1200;
+      const perLayer = floor(span/603)*floor(span/(high?270:285));
+      const rows = ceil(small/perLayer) + ceil(medium/7);
+      boxes(rows,1,7,135,span,'Профили грильято');
       bundle(ceil(long/(high?48:64)),2415,high?90:95,135,'Несущие профили');
       bundle(ceil(wall/50),3020,150,150,'Пристенный уголок');
       bundle(ceil(hangers/100),340,240,100,'Подвесы');
-      estimate = 'Короткие профили и поперечины укладываем на палеты, до семи слоёв коробок. Для несущих профилей, уголка и подвесов выделяем отдельные места. Соединители учитываем внутри упаковки профилей. Вес указан без тары, подвесов и соединителей.';
+      estimate = 'На палете чередуем направление коробок. В слой помещается до '+perLayer+' коробок с профилями 0,6 м'+
+        (medium?' или до 7 коробок с профилями 1,2 м. Учитываем выступ коробок за край палеты.':'.')+
+        ' Профили 2,4 м, уголок и подвесы размещаем отдельно. Вес указан без тары, подвесов и соединителей.';
     } else {
       const wide = options.wide;
       const quantity = options.metal ? 18 : 12;
-      const height = quantity * 15;
-      boxes(ceil(n[0]/quantity),wide ? 2 : 4,floor(1500/height),height,1200,
+      // Default T24 packing pitch in Potok; not a claim about a specific Board cassette.
+      const height = quantity * 12;
+      boxes(ceil(n[0]/quantity),wide ? 2 : 4,10,height,1200,
         options.metal ? 'Кассеты' : 'Плиты');
       bundle(ceil(n[1]/25),3620,150,180,'Несущие профили');
       bundle(ceil(n[2]/50),1200,250,120,'Поперечины 1,2 м');
@@ -67,8 +78,10 @@
       bundle(ceil(n.at(-1)/50),3020,150,150,'Пристенный уголок');
       bundle(ceil(n.at(-2)/100),340,240,100,'Подвесы');
       estimate = 'Для оценки берём ' + (options.metal ? '18 кассет' : '12 плит') +
-        ' в коробке высотой ' + height + ' мм и по ' + (wide ? 'две коробки' : 'четыре коробки') +
-        ' в ряду. Высота палеты без груза — 150 мм. Фактическая упаковка зависит от модели. В весе учтены только профили и уголок.';
+        ' в коробке. На поддоне высотой 150 мм размещаем до 10 слоёв по ' + (wide ? '2 коробки' : '4 коробки') +
+        '. Расчётная высота слоя — '+height+' мм. '+
+        (options.hard && !wide ? 'Стандартная плита 600 × 600 × 12 мм весит 1 кг. Плиты — '+fmt(n[0])+' кг. Вместе с профилями и уголком — '+fmt(round((n[0]+kg)*10)/10)+' кг без тары и подвесов.' :
+         'Размер упаковки уточним по модели. В весе учтены только профили и уголок.');
     }
     return { items, estimate };
   }
@@ -77,7 +90,8 @@
   function layout(items, body, stack) {
     const fleet = [];
     const footprint = p => p.l*p.w;
-    const order = items.slice().sort((a,b) => footprint(b)-footprint(a) || b.h-a.h);
+    // Place long cartons before short ones to keep full-length strips available.
+    const order = items.slice().sort((a,b) => b.l-a.l || footprint(b)-footprint(a) || b.h-a.h);
     for (const item of order) {
       if (item.h > body.h || !(item.l <= body.l && item.w <= body.w || item.l <= body.w && item.w <= body.l))
         return { rejected:item };
@@ -103,8 +117,24 @@
           const [l,w] = turn ? [item.w,item.l] : [item.l,item.w];
           truck.cargo.push({...item,l,w,x:r.x,y:r.y,z:0});
           truck.area += l*w;
-          if (r.w>w) truck.free.unshift({x:r.x,y:r.y+w,l,w:r.w-w});
-          if (r.l>l) truck.free.push({x:r.x+l,y:r.y,l:r.l-l,w:r.w});
+          // Keep both maximal free rectangles. Subtract the footprint from every
+          // overlapping candidate before the next placement.
+          const spaces = [...truck.free,r];
+          truck.free = [];
+          for (const s of spaces) {
+            const right=s.x+s.l, end=s.y+s.w, x2=r.x+l, y2=r.y+w;
+            if (s.x>=x2 || s.y>=y2 || right<=r.x || end<=r.y) {
+              truck.free.push(s);
+              continue;
+            }
+            if (s.x<r.x) truck.free.push({...s,l:r.x-s.x});
+            if (s.y<r.y) truck.free.push({...s,w:r.y-s.y});
+            if (x2<right) truck.free.push({...s,x:x2,l:right-x2});
+            if (y2<end) truck.free.push({...s,y:y2,w:end-y2});
+          }
+          truck.free = truck.free.filter((a,j,all)=>!all.some((b,k)=>k!==j &&
+            a.x>=b.x && a.y>=b.y && a.x+a.l<=b.x+b.l && a.y+a.w<=b.y+b.w &&
+            (k<j || footprint(a)<footprint(b)))).sort((a,b)=>a.x-b.x || a.y-b.y);
           placed = true;
         }
         truck.volume += item.l*item.w*item.h;
@@ -150,41 +180,57 @@
       rows(10,i=>disc(.213*Math.cos(i*.6283),.213*Math.sin(i*.6283),.025,'#324355'))+
       disc(0,0,.123,'#586e7f')+disc(0,0,.087,'#abb8c0')+'</g>');
     function cab() {
-      const y = W/2-1.18;
-      if (plan) return solid(-2.87,y,0,2.66,2.36,1,...steel)+
-        face(-2.87,y+.06,0,.42,2.24,glass)+face(-2.34,y+.09,0,1.94,2.18,'#fcfdfd')+
-        rows(3,i=>line([-.92+i*.18,y+.21],[-.92+i*.18,y+2.15],'#c1cbd2',.05));
-      const roof = [[-2.85,y,1.8],[-2.85,y+2.36,1.8],[-2.46,y+2.36,2.47],[-2.46,y,2.47]];
-      return wheel(-2.12,y+.32)+
-        solid(-2.88,y,-.8,2.65,2.36,.98,...dark)+
-        solid(-2.88,y,-.35,2.65,2.36,2.16,...steel)+poly(roof,'#dbe3e9')+
-        face(-2.46,y,2.47,2.23,2.36,'#fbfcfc')+
-        rows(4,i=>line([-1.85,y+.41+i*.52,2.48],[-.45,y+.41+i*.52,2.48],'#cbd5db',.04))+
-        plane(-2.89,y,0,false,
-          path('M0 .77V-1.8H2.36V.77Z','#d4dfe8')+
-          path('M.07 -1.58H2.29V-.6Q1.18 -.43 .07 -.6Z',glass,'#1b3043',.04)+
-          path('M.13 -.72 1.01 -1.5H1.27L.39 -.72Z','#587785','none')+
-          path('M0 -.48L2.36 -.48V-.38H0Z','#f4f6f7','none')+
-          path('M.17 -.3H2.19L1.86 .65H.5Z','#253b50')+
-          rows(6,i=>path('M'+(.25+i*.042)+' '+(-.17+i*.143)+'h'+(1.86-i*.084),'none','#8393a2',.035))+
-          path('M0 .38H.37L.43 .56H0ZM2.36 .38H2L1.93 .56H2.36Z','#fffbea')+
-          path('M0 .6H.38M1.99 .6H2.36','none','#dda342',.046)+
-          path('M.93 .48h.5v.12h-.5Z','#f1f3f1'))+
-        plane(-2.88,y+2.36,0,true,
-          path('M0 -1.79L.42 -2.47H2.65V.51H1.52Q1.36 -.08 .79 -.08Q.2 -.08 .13 .77H0Z','#f7f9fa')+
-          path('M.08 -1.79H1.58V-.16H.13Z','#e7edf1')+
-          path('M.15 -1.56H1.49V-.91L.47 -.63H.15Z',glass,'#132b40',.034)+
-          path('M.32 -1.5H.67L.2 -.88V-1.27Z','#638291','none')+
-          path('M1.69 -1.78H2.47V.18H1.69Z','#f6f9fa','#9dabb8')+
-          path('M0 -.35H1.04L1.32 -.59H2.65V-.43H1.39L1.12 -.19H0Z','#1b3853','none')+
-          path('M1.52 -.25H2.65','none','#d1a250',.064)+
-          path('M1.24 -.76h.24','none','#243d52',.065)+
-          path('M.12 -1.45L-.17 -1.34V-.82','none','#273a4d',.045)+
-          path('M-.22 -1.37h.18v.48h-.18Z','#324659')+
-          path('M1.52 .25H2.63V.67H1.52Z','#aab9c5')+
-          path('M1.7 .43H2.44','none','#f8fafc',.037)+
-          '<image href="/img/logo/04_gorizont_gold-navy.svg" transform="translate(1.73 -1.35) scale(.004)" width="177" height="34"/>')+
-        wheel(-2.08,y+2.39);
+      const y=W/2-1.18;
+      const decal=(name,x,y,scale)=>`<image href="/img/logo/${name}.svg" transform="translate(${x} ${y}) scale(${scale})" width="177" height="34"/>`;
+      if (plan) return '<g transform="translate(-3.1 '+y+')">'+
+        path('M0 .33Q0 0 .48 0H2.9V2.36H.48Q0 2.36 0 2.03Z','#1b2d42')+
+        path('M.13 .21Q.55 -.05 1.8 .07H2.8V2.29H1.8Q.55 2.41 .13 2.15Z',glass)+
+        path('M.48 .23Q1.05 0 2.87 .04V2.32Q1.05 2.36 .48 2.13Z','#f4f7f9')+
+        path('M.56 .41L2.87 .14M.56 1.95L2.87 2.22','none','#acbdc8',.06)+
+        decal('04_gorizont_gold-navy',1,.98,.009)+'</g>';
+      // Convex wind deflector, wraparound glass and a continuous navy side skirt.
+      const edge='#334a5e', navy='#122b45', gold='#d8a64d';
+      const mirror=path('M0 0l-.22 -.1q-.1 -.04 -.1 .08v.47l.29 .16','none',edge,.05)+
+        path('M-.42 -.15q.24 -.09 .25 .09v.51q-.06 .09 -.25 .02Z',navy,edge)+
+        path('M-.41 .29h.21','none',gold,.032);
+      const roof=plane(-3.1,y,0,true,
+        path('M.23 -1.66C.58 -2.49 1.42 -2.86 2.84 -2.78L4.35 -1.257C2.93 -1.337 2.09 -.967 1.74 -.137Z','url(#load-pearl)',edge)+
+        rows(2,i=>path('M'+(.51+i*1.12)+' '+(-1.65+i*1.13)+'q.63 -.96 2.27 -.93','none','#aabcc9',.045))+
+        path('M1.3 -2.04l.62 -.18 .49 .49 -.65 .16Z','#94aaba','#d3dee6',.04));
+      const front=plane(-3.10,y,0,false,
+        path('M0 -.53L.35 -1.9H2.71L2.36 -.53Z',glass,edge)+
+        path('M.23 -.72L.53 -1.78H1.22L.61 -.7Z','#7191a4','none')+
+        path('M.76 -.7L1.39 -1.78H1.51L.87 -.70Z','#6a879b','none')+
+        path('M.16 -.58l.88 -.2m.06 .18l.92 -.2','none','#152b40',.028)+
+        path('M.35 -1.93H2.71L2.65 -1.77H.30Z',navy,edge)+
+        rows(5,i=>path('M'+(.46+i*.48)+' -1.83h.16','none','#ffda8f',.034))+
+        path('M0 -.58Q1.15 -.45 2.36 -.58V.65Q2.32 .83 2.07 .83H.3Q.04 .83 0 .65Z','url(#load-paint)',edge)+
+        path('M0 -.55Q1.17 -.32 2.36 -.55V-.29Q1.18 -.09 0 -.29Z','#ecf2f5','none')+
+        path('M.19 -.18Q1.17 -.02 2.18 -.18L1.84 .69H.52Z','#0a1c2c','#94a9bb',.036)+
+        rows(5,i=>path('M'+(.27+i*.061)+' '+(-.074+i*.149)+'q'+(.91-i*.061)+' .13 '+(1.82-i*.122)+' 0','none','#516c85',.052))+
+        path('M.02 .06L.35 .17L.43 .34L.04 .23ZM2.34 .06L2.01 .17L1.93 .34L2.32 .23Z','#f2fbff','#85afc7',.024)+
+        path('M.05 .31L.35 .4M2.31 .31L2.01 .4','none',gold,.052)+
+        path('M.02 .62Q1.15 .85 2.34 .62','none','#91a3b4',.05)+
+        path('M.93 .54h.51v.105H.93Z','#e7eef4')+
+        '<image href="/img/logo/01_znak_solid_gold.svg" transform="translate(.93 -.51) scale(.0049)" width="100" height="62"/>');
+      const side=plane(-3.1,y+2.36,0,true,
+        path('M0 -.54L.23 -1.66Q.69 -2.81 2.84 -2.78L2.96 -1.78V.65H1.62C1.58 -.23 .36 -.3 .24 .69H0Z','url(#load-paint)',edge)+
+        path('M.19 -1.56Q.73 -2.26 2.08 -2.29L2.83 -2.31L2.92 -1.87Q1.4 -1.98 .19 -1.56Z','#244963','none')+
+        path('M.3 -1.67Q1.1 -2.54 2.79 -2.46','none',gold,.047)+
+        path('M.09 -.56L.29 -1.56Q.67 -1.74 1.53 -1.76L1.51 -.94L.46 -.54Z',glass,'#071c31',.046)+
+        path('M.17 -.66L.35 -1.47L.84 -1.6L.33 -.68Z','#7794a7','none')+
+        path('M.31 -1.51L.6 -.63','none',navy,.035)+
+        path('M1.63 -1.77V.15M2.83 -1.78V.17','none','#738ea3',.02)+
+        path('M0 -.53L.52 -.5L1.54 -.86V-.44L.72 -.2H0Z','#f4f7fa','none')+
+        path('M0 -.21H.71L1.56 -.5L1.95 -.84L2.19 -.73L2.88 -1.22V-.86L2.21 -.37L1.98 -.49L1.53 -.21L.72 -.12H0Z',gold,'none')+
+        path('M1.17 -.65h.26','none',navy,.054)+
+        decal('04_gorizont_gold-white',1.72,-1.62,.006)+
+        path('M1.68 .03H2.94V.58H1.68Z','#2e4b64')+
+        rows(2,i=>path('M1.78 '+(.21+.21*i)+'h.68','none','#b7c8d3',.044))+
+        path('M.23 .53C.3 -.24 1.48 -.32 1.62 .53','none','#9bacb9',.068)+
+        '<g transform="translate(.29 -1.47)">'+mirror+'</g>');
+      return wheel(-2.16,y+.28)+solid(-2.96,y,-.68,2.77,2.34,.9,...dark)+
+        plane(-2.85,y,1.61,true,mirror)+roof+front+side+wheel(-2.16,y+2.39);
     }
     function parcel(p) {
       const [x,y,z,l,w,h]=[p.x,p.y,p.z,p.l,p.w,p.h].map(v=>v/1000);
@@ -209,7 +255,7 @@
         }
         art+=solid(x,y,z+a,l,w,h-a,'#f5e4ce','#d7bb99','#c6a786','#876e54',.012);
         if (!plan && a) {
-          const layers=round((h-a)/.17);
+          const layers=p.layers;
           art+=rows(layers-1,i=>line([x,y+w,z+a+(i+1)*(h-a)/layers],[x+l,y+w,z+a+(i+1)*(h-a)/layers],'#876e54',.011)+
             line([x,y,z+a+(i+1)*(h-a)/layers],[x,y+w,z+a+(i+1)*(h-a)/layers],'#876e54',.011));
         }
@@ -238,11 +284,14 @@
       [0,L].map(x=>[0,W].map(y=>line([x,y],[x,y,H],'#849ba9',.018)).join('')).join('')+'</g>';
     const pieces = cargo.filter(p=>!plan||!p.covered).sort((a,b)=>b.x-a.x||a.y-b.y||a.z-b.z);
     const shadow = face(-2.95,0,-1.2,L+3,W+.12,'#233c55','none');
-    const top = plan ? -.52 : -max(2.6,.29*L+H)-.23;
+    const top = plan ? -.52 : -max(3.2,.29*L+H)-.23;
     const bottom = plan ? W+.52 : .46*max(W,2.4)+2.12;
-    const view = [-3.48,top,L+4.04+(plan?0:.64*W),bottom-top].join(' ');
+    const view = [-3.9,top,L+4.46+(plan?0:.64*W),bottom-top].join(' ');
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <defs><linearGradient id="load-glass" x2=".28" y2="1"><stop stop-color="#6b8797"/><stop offset="1" stop-color="#19344d"/></linearGradient>
+      <defs>
+      <linearGradient id="load-paint" x2=".28" y2="1"><stop stop-color="#41667e"/><stop offset=".37" stop-color="#203e59"/><stop offset="1" stop-color="#10263e"/></linearGradient>
+      <linearGradient id="load-pearl" x2=".38" y2=".75"><stop stop-color="#bdcbd5"/><stop offset=".48" stop-color="#f8fbfc"/><stop offset="1" stop-color="#cfdce6"/></linearGradient>
+      <linearGradient id="load-glass" x2=".28" y2="1"><stop stop-color="#6b8797"/><stop offset="1" stop-color="#19344d"/></linearGradient>
       <filter id="load-blur" x="-35%" width="170%" y="-70%" height="240%"><feGaussianBlur stdDeviation=".21"/></filter></defs>`+
       '<g opacity=".17" filter="url(#load-blur)">'+shadow+'</g>'+frame+
       face(0,0,0,L,W,'#e7edf0','#51677c',.028)+grid+
@@ -255,8 +304,16 @@
   const q = s => root.querySelector(s);
   const sizes = [...root.querySelectorAll('[data-size]')];
   const chosen = key => q('[data-'+key+'][aria-pressed=true]').dataset[key];
-  const info = q('[data-order]'), nav=q('.load-nav'), notes=q('[data-pack-note]');
-  const art=q('.load-art'), stats=q('.load-stats'), details=q('.load-notes');
+  const info = q('[data-order]'), nav=q('.load-fleet'), notes=q('[data-pack-note]');
+  const art=q('.load-art'), stats=q('.load-stats'), details=q('.load-help');
+  const dialog=q('.load-modal');
+  details.addEventListener('click',()=>dialog.showModal());
+  q('[data-dismiss]').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if (event.target===dialog) dialog.close();
+  });
+  const plurals = new Intl.PluralRules('ru');
+  const machines = n => fmt(n)+' '+({one:'машина',few:'машины',many:'машин'})[plurals.select(n)];
   let page=0;
   function showError(text) {
     art.textContent = text;
@@ -284,7 +341,8 @@
       if (!input.validity.valid) return showError(input.parentNode.firstChild.textContent+' кузова — от '+fmt(+input.min)+' до '+fmt(+input.max)+' м. Укажите размер с точностью до миллиметра.');
       body[input.dataset.size]=round(input.valueAsNumber*1000);
     }
-    const options = {section:val('sec')?.split('x').map(Number),crate:chosen('crate'),
+    if (rail && !bill.totals[0]) return showError('Для этой площади расчёт даёт 0 реек. Уточните количество и длину реек.');
+    const options = {height:body.h,width:body.w,hard:val('t')==='минераловолоконная',section:val('sec')?.split('x').map(Number),crate:chosen('crate'),
       high:val('h')==='40',wide:val('module')==='600x1200',metal:val('t')==='металлическая кассета'};
     const {items,estimate} = packages(system,bill,options);
     const stack = rail && chosen('stack')==='1';
@@ -309,6 +367,12 @@
     const plan = chosen('view')==='top';
     art.innerHTML=illustration(body,cargo,plan);
     nav.hidden=fleet.length===1;
+    if (!nav.hidden) {
+      const first=fleet[0].cargo.length;
+      q('[data-fleet-count]').textContent='На весь заказ — '+machines(fleet.length);
+      q('[data-fleet-extra]').textContent='В первой машине — '+fmt(first)+' из '+fmt(items.length)+' грузовых мест. '+
+        (plurals.select(fleet.length-1)==='one'?'Нужна':'Нужны')+' ещё '+machines(fleet.length-1)+'.';
+    }
     q('[data-shift="-1"]').disabled=page===0;
     q('[data-shift="1"]').disabled=page===fleet.length-1;
     q('[data-page]').textContent='Машина '+(page+1)+' из '+fleet.length;
@@ -318,12 +382,26 @@
       '<div><small>Объём груза</small><strong>'+fmt(volume/1e9)+' м³</strong><small>'+percent(volume/(body.l*body.w*body.h))+' кузова</small></div>'+
       '<div><small>Грузовых мест</small><strong>'+fmt(cargo.length)+'</strong><small>'+(fleet.length>1?'из '+fmt(items.length)+' в заказе':rail?'в обрешётке':'на полу')+'</small></div>';
     details.hidden=false;
-    q('[data-estimate]').textContent=estimate;
+    q('[data-estimate]').textContent=estimate.replace(/ (кг|мм|м)(?=[\s,.]|$)/gu,'\u00a0$1');
+    q('[data-modal-order]').textContent=(info.textContent+' · '+machines(fleet.length)).replace(/ (кг|м²|машин)/g,'\u00a0$1');
+    const packs=new Map();
+    items.forEach(item=>{
+      const key=item.label+dimensions(item);
+      if (!packs.has(key)) packs.set(key,{item,count:0});
+      packs.get(key).count++;
+    });
+    q('[data-packages]').innerHTML=Array.from(packs.values(),({item,count})=>
+      '<tr><th scope="row">'+item.label+'</th><td>'+dimensions(item).replace(' мм','')+'</td><td>'+fmt(count)+'</td></tr>').join('');
+    q('[data-modal-page]').textContent=fleet.length>1 ? q('[data-page]').textContent : 'Сколько места займёт груз';
+    const floorSize=body.l*body.w/1e6;
+    q('[data-modal-fill]').textContent='На полу занято '+fmt(area/1e6)+' из '+fmt(floorSize)+' м² ('+percent(ratio)+'). '+
+      (stack?'У штабеля считаем площадь основания один раз. ':'')+
+      'Объём всех мест в этой машине — '+fmt(volume/1e9)+' из '+fmt(floorSize*body.h/1000)+' м³. Учитываем внешние размеры упаковки.';
   }
   function refresh() { page=0; update(); }
   hub.addEventListener('click',event=>{
     const button=event.target.closest('button');
-    if (!button) return;
+    if (!button || button===details || dialog.contains(button)) return;
     if (button.hasAttribute('data-shift')) { page+=Number(button.dataset.shift); update(); return; }
     if (button.hasAttribute('data-reset')) sizes.forEach(el=>el.value=el.defaultValue);
     if (button.closest('.load-toggle')) {
@@ -333,7 +411,7 @@
     refresh();
   });
   hub.addEventListener('input',refresh);
-  hub.addEventListener('change',refresh);
+  hub.addEventListener('change',update);
   window.addEventListener('hashchange',refresh);
   update();
 })();

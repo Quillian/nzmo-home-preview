@@ -28,7 +28,7 @@
 <script src="/js/ceiling-quantities.js?v=1217-cargo" defer></script>
 <script src="/js/railcalc.js?v=1217-cargo" defer></script>
 <link rel="stylesheet" href="/css/bitrix-chat.css?v=24aefef66">
-<link rel="stylesheet" href="/css/truck-load.css?v=1217-cargo">
+<link rel="stylesheet" href="/css/truck-load.css?v=1217-fleet">
 </head>
 <body>
 <header class="header">
@@ -266,15 +266,21 @@
         <button type="button" aria-pressed="false" data-view="top">Сверху</button>
       </div>
     </div>
+    <div class="load-fleet" hidden>
+      <div role="status" aria-atomic="true">
+        <h3 data-fleet-count></h3>
+        <p data-fleet-extra></p>
+      </div>
+          <div class="load-nav">
+            <button type="button" aria-label="Предыдущая машина" data-shift="-1">‹</button>
+            <b data-page aria-live="polite"></b>
+            <button type="button" aria-label="Следующая машина" data-shift="1">›</button>
+          </div>
+    </div>
     <div class="load-body">
       <div class="load-stage">
         <div class="load-info">
           <span data-order></span>
-          <div class="load-nav" hidden>
-            <button type="button" aria-label="Предыдущая машина" data-shift="-1">‹</button>
-            <b data-page></b>
-            <button type="button" aria-label="Следующая машина" data-shift="1">›</button>
-          </div>
         </div>
         <div class="load-art"></div>
         <div class="load-stats" aria-live="polite" aria-atomic="true"></div>
@@ -302,12 +308,27 @@
         <button type="button" data-reset>Вернуть размеры фуры</button>
       </div>
     </div>
-    <p class="load-caption">Предварительная схема по габаритам груза. Грузоподъёмность машины в расчёт не входит.</p>
-    <details class="load-notes">
-      <summary>Как рассчитана загрузка</summary>
-      <p data-estimate></p>
-      <p>Перед отправкой уточним упаковку и подберём машину с учётом веса груза, нагрузки на оси и места для креплений.</p>
-    </details>
+    <div class="load-foot">
+      <button type="button" class="load-help" aria-haspopup="dialog" aria-controls="load-info">Как рассчитана загрузка</button>
+      <p class="load-caption">Предварительная схема по габаритам, без учёта грузоподъёмности.</p>
+    </div>
+    <dialog id="load-info" class="load-modal" aria-labelledby="load-info-title">
+      <div class="load-modal-head">
+        <h2 id="load-info-title">Как рассчитана загрузка</h2>
+        <button type="button" aria-label="Закрыть" data-dismiss autofocus>×</button>
+      </div>
+      <div class="load-modal-body">
+        <p data-modal-order></p>
+        <table aria-label="Упаковка на весь заказ">
+          <thead><tr><th>Груз</th><th>Размер, мм</th><th>Мест</th></tr></thead>
+          <tbody data-packages></tbody>
+        </table>
+        <p data-estimate></p>
+        <h3 data-modal-page></h3>
+        <p data-modal-fill></p>
+        <p class="load-modal-note">Перед отправкой уточним упаковку, вес груза, распределение нагрузки по осям и место для креплений.</p>
+      </div>
+    </dialog>
   </section>
  </div>
 </main>
@@ -357,7 +378,7 @@
   <div class="cookie__btns"><button type="button" class="btn btn--ochre btn--sm" data-cookie-ok>Принять</button><button type="button" class="btn btn--sm cookie__no" data-cookie-no>Отклонить</button></div>
 </div>
 <script src="/js/main.js?v=1217-cargo" defer></script>
-<script src="/js/truck-load.js?v=1217-cargo" defer></script>
+<script src="/js/truck-load.js?v=1217-fleet" defer></script>
 <script src="/js/calculator-lead-20261109.js?v=fa39df18b" defer></script>
 <script defer src="/js/site-attribution.js?v=1216-help"></script>
 <script defer src="/js/bitrix-chat.js?v=1216-manual"></script>
