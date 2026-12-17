@@ -1354,21 +1354,21 @@ h3.card__title { margin-block-start: 0; }
   .menu-card--cassettes small{
     display:block;margin-top:4px;font-size:.81em;font-weight:400;letter-spacing:0
   }
-  /* The hover target stays fixed as the seam moves across the two photos. */
+  /* Fixed thirds keep the hover targets stable while the diagonal seams move. */
+  .menu-card--cassettes .mega2__tile{--first-seam:33.33%;--second-seam:66.67%}
   .menu-card--cassettes .mega2__tile::after,.menu-card--cassettes>span{pointer-events:none}
-  .menu-card__reveal{position:absolute;inset:0 0 0 50%}
+  .menu-card__reveal{position:absolute;inset:0 auto 0 33.3333%;width:33.3333%;--cut:var(--first-seam)}
+  .menu-card__reveal:last-child{left:66.6667%;--cut:var(--second-seam)}
   .mega2__tile .menu-card__reveal img{
-    left:-100%;width:200%;max-width:none;pointer-events:none;
-    clip-path:polygon(59% 0,100% 0,100% 100%,41% 100%);
+    left:-100%;width:300%;max-width:none;pointer-events:none;
+    clip-path:polygon(calc(var(--cut) + 7%) 0,100% 0,100% 100%,calc(var(--cut) - 7%) 100%);
     transition:clip-path .5s cubic-bezier(.22,.7,.22,1),transform .6s ease
   }
+  .mega2__tile .menu-card__reveal:last-child img{left:-200%}
   @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-    .menu-card--cassettes .mega2__tile:hover .menu-card__reveal img{
-      clip-path:polygon(78% 0,100% 0,100% 100%,60% 100%)
-    }
-    .menu-card--cassettes .mega2__tile:hover .menu-card__reveal:hover img{
-      clip-path:polygon(40% 0,100% 0,100% 100%,22% 100%)
-    }
+    .menu-card--cassettes .mega2__tile:has(>img:hover){--first-seam:56%;--second-seam:78%}
+    .menu-card--cassettes .mega2__tile:has(.menu-card__reveal:hover){--first-seam:22%;--second-seam:78%}
+    .menu-card--cassettes .mega2__tile:has(.menu-card__reveal:last-child:hover){--first-seam:22%;--second-seam:44%}
   }
   .header .mega2 .mega2__grid a.menu-card{
     position:relative;display:block;padding:0;min-width:0;min-height:0;
