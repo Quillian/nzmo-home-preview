@@ -93,3 +93,15 @@
 @media(max-width:420px){
  .light-choice:has([data-office-option])>div{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Мощность переключает два исполнения. Положение выбора не зависит от текста и наличия. */
+.kd--power[open].is-switching-power{animation:none}
+.kd--power .light-family{margin:6px 0 0}
+.kd--power .light-family :is(a,[aria-current]){min-width:60px;text-align:center;font-weight:500;white-space:nowrap}
+.kd--power .light-choice{margin:6px 0}
+.kd--power .kd__info>*{flex-shrink:0}
+.kd--power .kd__price:has(.kd__tag){flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:12px}
+.kd--power .kd__price .kd__tag{align-self:center;color:white;font-size:12px;flex-shrink:0}
+.kd--power .kd__price>span:not(.kd__tag){flex-basis:100%}
+@media(min-width:901px){.kd--power .kd__info{scrollbar-gutter:stable}}
+@media(max-width:900px){.kd--power .kd__in{display:block;scrollbar-gutter:stable}}

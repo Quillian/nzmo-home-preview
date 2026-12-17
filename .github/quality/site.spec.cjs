@@ -936,6 +936,37 @@ test('installation and journal requests open on the same page with their own con
     await expect(page.locator(selector)).toBeFocused();
   }
 });
+test('Grilyato wattage changes keep the same controls under the pointer', async ({page}) => {
+  await page.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:8765/') ? route.continue() : route.abort());
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  for (const [width,height] of [[1440,900],[390,844]]) {
+    await page.setViewportSize({width,height});
+    await page.goto('http://127.0.0.1:8765/osveshchenie/dlya-grilyato/');
+    await page.evaluate(() => document.fonts.ready);
+    for (const size of [100,75,50]) {
+      await page.locator('a.k3__card[data-kd="kd-led-grid-' + size + '"]').click();
+      const dialog = page.locator('dialog.kd[open]');
+      await dialog.evaluate(d => Promise.all(d.getAnimations().map(a => a.finished)));
+      const position = () => dialog.evaluate(d => [scrollY, d, d.querySelector('.light-family'), d.querySelector('.light-choice'), d.querySelector('.kd__price:not([hidden])')]
+        .map(el => typeof el === 'number' ? el : el.getBoundingClientRect().top));
+      for (const product of ['lgrill-c' + size, 'led-grid-' + size]) {
+        if (product.startsWith('led-')) {
+          await dialog.locator(width > 900 ? '.kd__info' : '.kd__in').evaluate((el,px) => el.scrollTop = px, width > 900 ? 65 : 180);
+        }
+        const before = await position();
+        await dialog.locator('.light-family a').click();
+        await expect(dialog).toHaveAttribute('id','kd-' + product);
+        expect(new URL(page.url()).searchParams.get('product')).toBe(product);
+        expect(await dialog.evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+        const after = await position();
+        after.forEach((v,i) => expect(Math.abs(v - before[i])).toBeLessThan(1));
+      }
+      await page.keyboard.press('Escape');
+      await expect(page).not.toHaveURL(/product=/);
+    }
+  }
+});
+
 test('ceiling previews and priced lighting variants retain visible amounts and units', async ({page}) => {
   const base = 'http://127.0.0.1:8765';
   await page.goto(base + '/potolki/');

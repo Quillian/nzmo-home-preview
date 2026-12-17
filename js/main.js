@@ -730,12 +730,29 @@
     });
     // картинки с размерами, план и сечение лежат отдельным файлом — грузим при первом открытии
     var kst = dlg.querySelector("[data-kd-src]");
-    dlg._open = function (params) {
+    dlg._open = function (params, powerScroll) {
       if (ws[0] === "grid") {
         st.w = ws[0]; st.v = "0"; st.c = dlg.dataset.c;
       }
       restoreSelection(params || new URLSearchParams());
-      info.scrollTop = 0; dlg.showModal(); sync();
+      dlg.classList.toggle("is-switching-power", !!powerScroll);
+      info.scrollTop = 0;
+      dlg.showModal();
+      sync();
+      if (dlg.classList.contains("kd--power")) {
+        const frame = dlg.querySelector(".kd__in");
+        const scroller = getComputedStyle(info).overflowY === "auto" ? info : frame;
+        info.style.removeProperty("padding-bottom");
+        scroller.scrollTop = 0;
+        if (powerScroll) {
+          // A shorter spec sheet needs just enough trailing space to keep the controls in place.
+          const missing = powerScroll.top - (scroller.scrollHeight - scroller.clientHeight);
+          if (missing > 0) info.style.paddingBottom = (parseFloat(getComputedStyle(info).paddingBottom) + missing) + "px";
+          scroller.scrollTop = powerScroll.top;
+          dlg.querySelector(".light-family a").focus({preventScroll:true});
+        }
+        more();
+      }
       if (!kst || !kst.dataset.kdSrc) return;
       var url = kst.dataset.kdSrc; kst.removeAttribute("data-kd-src");
       fetch(url).then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
@@ -749,9 +766,16 @@
       document.getElementById(id.replace(/^kd-[a-z]+-(office|grid|rail)-/, "kd-led-$1-"));
     if (!dlg?._open || grilyatoDialog(dlg)) return;
     const active = document.querySelector("dialog.kd[open]");
+    // Power options have separate product URLs but share one position in the catalogue.
+    let powerScroll;
+    if (active?.querySelector(".light-family a")?.dataset.kd === dlg.id && dlg.matches(".kd--power")) {
+      powerScroll = {top: active.querySelector(".kd__in").scrollTop + active.querySelector(".kd__info").scrollTop};
+      // restoreSelection keeps only options supported by the new model.
+      params ??= new URLSearchParams(location.search);
+    }
     if (active && active !== dlg) active.close();
     if (push && !active) history.pushState({productDialog:true}, "", location.href);
-    dlg._open(params);
+    dlg._open(params, powerScroll);
   }
   document.querySelectorAll("[data-kd]").forEach(a => a.addEventListener("click", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
