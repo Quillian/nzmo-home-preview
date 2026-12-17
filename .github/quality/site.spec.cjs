@@ -1001,7 +1001,10 @@ test('product menu opens a question with the selected category', async ({page}) 
     if (key === 'potolki') {
       const cassette = pane.getByRole('link',{name:/Кассетные потолки/});
       await expect(cassette).toHaveAttribute('href','/potolki/kassetnye/');
-      await expect(cassette.locator('img')).toHaveCount(2);
+      await expect(cassette.locator('img')).toHaveCount(3);
+      await expect(cassette).toContainText('Hook-on · Aquastil · Clip-in');
+      await expect(cassette.locator('img').nth(1)).toHaveAttribute('src','/img/kassetnye/nerzhaveyushchaya-stal-volna.webp');
+      await expect(cassette.locator('img').last()).toHaveAttribute('src','/img/kassetnye/clip-in-belyy.webp');
       await expect(pane.locator('a[href^="/potolki/kassetnye/"]')).toHaveCount(1);
       await expect(page.locator('.mobile-systems a[href^="/potolki/kassetnye/"]')).toHaveAttribute('href','/potolki/kassetnye/');
       await expect(pane.getByRole('button',{name:'Написать в чат'})).toBeVisible();
