@@ -8,3 +8,20 @@
 .photos.facade-details-grid .photo:first-child { grid-column:auto }
 .photos.facade-details-grid .photo:first-child img { aspect-ratio:3/2 }
 .kd[id^="kd-fkass-"] .kd__fig[data-w="m"] { background:var(--product-preview-bg) }
+
+#tipy .facade-type-head .lead { max-width:none; margin-top:16px }
+.kd-facade .kd__fig[data-w="m"] { background:var(--product-preview-bg) }
+.kd-facade[id^="kd-korz-"] .kd__fig--ph img { object-fit:contain }
+.kd-facade[id^="kd-korz-"] .kd__fig--ph { background:var(--product-preview-bg) }
+.kd-facade .facade-pattern { background:#e4e4e2 }
+.kd-facade .facade-pattern img { object-fit:contain }
+.facade-example { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,5vw,82px); align-items:center }
+.facade-example figure { margin:0 }
+.facade-example img { display:block; width:100%; height:auto; border-radius:var(--radius) }
+.facade-example figcaption { margin-top:12px; font-size:14px; color:var(--text-body) }
+.facade-example p { margin:18px 0 0; line-height:1.55 }
+@media (max-width:820px) {
+  #tipy .facade-type-head h2, .facade-example h2 { hyphens:none; text-wrap:balance; overflow-wrap:anywhere }
+  .facade-example { grid-template-columns:1fr }
+  .facade-example figure { order:1 }
+}
