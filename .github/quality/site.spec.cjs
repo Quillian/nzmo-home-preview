@@ -991,7 +991,7 @@ test('product menu opens a question with the selected category', async ({page}) 
   await page.setViewportSize({width:1440,height:900});
   await page.goto('http://127.0.0.1:8765/');
   const trigger = page.locator('.nav__prod');
-  for (const [key, count, topic] of [['potolki',7,'Подвесные потолки'], ['fasady',5,'Фасадные системы']]) {
+  for (const [key, count, topic] of [['potolki',6,'Подвесные потолки'], ['fasady',5,'Фасадные системы']]) {
     await trigger.click();
     await page.locator('.mega2__nav [data-pane="'+key+'"]').hover();
     const pane = page.locator('.mega2__pane[data-pane="'+key+'"]');
@@ -999,6 +999,11 @@ test('product menu opens a question with the selected category', async ({page}) 
     await expect(pane.locator('.menu-card')).toHaveCount(count);
     await expect(pane.getByRole('link',{name:'Позвонить'})).toHaveAttribute('href','tel:+73832349152');
     if (key === 'potolki') {
+      const cassette = pane.getByRole('link',{name:/Кассетные потолки/});
+      await expect(cassette).toHaveAttribute('href','/potolki/kassetnye/');
+      await expect(cassette.locator('img')).toHaveCount(2);
+      await expect(pane.locator('a[href^="/potolki/kassetnye/"]')).toHaveCount(1);
+      await expect(page.locator('.mobile-systems a[href^="/potolki/kassetnye/"]')).toHaveAttribute('href','/potolki/kassetnye/');
       await expect(pane.getByRole('button',{name:'Написать в чат'})).toBeVisible();
       await page.evaluate(() => window.dispatchEvent(new Event('nzmo:chat-unavailable')));
     }

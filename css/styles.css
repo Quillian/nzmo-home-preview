@@ -1339,7 +1339,37 @@ h3.card__title { margin-block-start: 0; }
   .mega2>.mega2__panes{max-height:none;padding:18px 26px 24px}
   .mega2__pane.is-active{gap:18px}
   .mega2__grid{gap:16px;grid-auto-rows:minmax(128px,1fr)}
-  .mega2__grid--ceilings{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mega2__grid--ceilings{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mega2__head .menu-help {
+    container-type:normal;flex-direction:row;gap:18px;padding:0;background:none
+  }
+  .mega2__head .menu-help strong{max-width:none;font:inherit;font-size:15px;letter-spacing:normal;color:var(--text-muted)}
+  .mega2__head .menu-help__actions{display:flex;width:auto;margin:0;gap:10px}
+  .header .mega2 .mega2__head .menu-help__actions :is(a,button){
+    min-height:38px;padding:0 12px;width:auto;gap:7px;background:#f3f5f6;
+    font-size:14px;color:var(--navy-800)
+  }
+  .header .mega2 .mega2__head .menu-help__actions :is(a,button):is(:hover,:focus-visible){background:#e6ebef}
+  .mega2__head .menu-help__actions svg{width:18px;height:18px}
+  .menu-card--cassettes small{
+    display:block;margin-top:4px;font-size:.81em;font-weight:400;letter-spacing:0
+  }
+  /* The hover target stays fixed as the seam moves across the two photos. */
+  .menu-card--cassettes .mega2__tile::after,.menu-card--cassettes>span{pointer-events:none}
+  .menu-card__reveal{position:absolute;inset:0 0 0 50%}
+  .mega2__tile .menu-card__reveal img{
+    left:-100%;width:200%;max-width:none;pointer-events:none;
+    clip-path:polygon(59% 0,100% 0,100% 100%,41% 100%);
+    transition:clip-path .5s cubic-bezier(.22,.7,.22,1),transform .6s ease
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .menu-card--cassettes .mega2__tile:hover .menu-card__reveal img{
+      clip-path:polygon(78% 0,100% 0,100% 100%,60% 100%)
+    }
+    .menu-card--cassettes .mega2__tile:hover .menu-card__reveal:hover img{
+      clip-path:polygon(40% 0,100% 0,100% 100%,22% 100%)
+    }
+  }
   .header .mega2 .mega2__grid a.menu-card{
     position:relative;display:block;padding:0;min-width:0;min-height:0;
     border:0;border-radius:10px;background:var(--navy-900);color:white;
@@ -1357,6 +1387,9 @@ h3.card__title { margin-block-start: 0; }
   }
   .menu-card:is(:hover,:focus-visible) .mega2__tile img{transform:scale(1.035)}
   .menu-card:focus-visible{outline:3px solid var(--navy-800);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){
+    .menu-card--cassettes:is(:hover,:focus-visible) .mega2__tile img{transform:none}
+  }
 }
 /* Консультация в меню продукции */
 .menu-help {
